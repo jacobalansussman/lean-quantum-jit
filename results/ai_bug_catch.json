@@ -1,0 +1,907 @@
+{
+  "experiment": "Template-generated ill-typed certificates: rejection by the Lean checker",
+  "note": "The 60 'buggy' and 20 'valid' certificates are produced by fixed string templates in this script (7 bug classes x 10 qubit tuples; 5 valid templates x 4). No language model is involved. The whole certificate file, including the theorem statement, is untrusted input, so a pass means 'this file elaborates without errors', not 'the intended statement was proved'.",
+  "lean_version": "Lean (version 4.20.0, aarch64-unknown-linux-gnu, commit 77cfc4d1a4f6, Release)",
+  "elapsed_sec": 116.05,
+  "part_a_sft_audit": null,
+  "part_b_bug_catch_and_repair": {
+    "total_candidates": 80,
+    "buggy_total": 60,
+    "valid_total": 20,
+    "confusion_matrix": {
+      "true_positive_bug_caught": 60,
+      "false_positive_bug_accepted": 0,
+      "true_negative_valid_accepted": 20,
+      "false_negative_valid_rejected": 0
+    },
+    "metrics": {
+      "true_positive_rejection_rate_pct": 100.0,
+      "false_positive_rate_pct": 0.0,
+      "valid_acceptance_rate_pct": 100.0,
+      "overall_accuracy_pct": 100.0,
+      "repairable_attempted": 50,
+      "repairable_pass2_fixed": 50,
+      "repairable_pass2_rate_pct": 100.0
+    },
+    "median_check_ms_all80": 203.59,
+    "median_check_ms_valid20": 56.3,
+    "per_bug_class": {
+      "wrong_bridge_direction": {
+        "total": 10,
+        "caught_tp": 10,
+        "missed_fp": 0,
+        "rejection_rate_pct": 100.0,
+        "repairable": true,
+        "repaired_pass2": 10,
+        "pass2_rate_pct": 100.0,
+        "median_check_ms": 7116.74,
+        "median_repair_ms": 26.46,
+        "sample_diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 14 ?m.760) (q 15 ?m.767) (q 16 ?m.774) ?m.775 ?m.776 ?m.777))\nargument\n  CircuitEquiv.symm (cx_bridge_equiv (q "
+      },
+      "dropped_trailing_cnot": {
+        "total": 10,
+        "caught_tp": 10,
+        "missed_fp": 0,
+        "rejection_rate_pct": 100.0,
+        "repairable": true,
+        "repaired_pass2": 10,
+        "pass2_rate_pct": 100.0,
+        "median_check_ms": 335.25,
+        "median_repair_ms": 22.14,
+        "sample_diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 14 ?m.743) (q 15 ?m.750) (q 16 ?m.757) ?m.758 ?m.759 ?m.760))\nargument\n  CircuitEquiv.symm (cx_bridge_equiv (q "
+      },
+      "phase_or_hadamard_bug": {
+        "total": 10,
+        "caught_tp": 10,
+        "missed_fp": 0,
+        "rejection_rate_pct": 100.0,
+        "repairable": true,
+        "repaired_pass2": 10,
+        "pass2_rate_pct": 100.0,
+        "median_check_ms": 746.5,
+        "median_repair_ms": 82.86,
+        "sample_diagnostic": "L14:53: application type mismatch\n  CircuitEquiv.append (CircuitEquiv.refl pre) (t_t_eq_s (q 15 ?m.483))\nargument\n  t_t_eq_s (q 15 ?m.483)\nhas type\n  [Gate.T (q 15 ?m.483), Gate.T (q 15 ?m.483)] \u2261 [Gate.S (q 15 ?m.483)] "
+      },
+      "illegal_noncommuting_cx": {
+        "total": 10,
+        "caught_tp": 10,
+        "missed_fp": 0,
+        "rejection_rate_pct": 100.0,
+        "repairable": true,
+        "repaired_pass2": 10,
+        "pass2_rate_pct": 100.0,
+        "median_check_ms": 2868.14,
+        "median_repair_ms": 13.57,
+        "sample_diagnostic": "L13:3: type mismatch\n  cx_commute_same_ctrl (q 14 (of_decide_eq_true (id (Eq.refl true)))) (q 15 (of_decide_eq_true (id (Eq.refl true))))\n    (q 16 (of_decide_eq_true (id (Eq.refl true)))) (of_decide_eq_true (id (Eq.refl"
+      },
+      "dead_coupler_violation": {
+        "total": 10,
+        "caught_tp": 10,
+        "missed_fp": 0,
+        "rejection_rate_pct": 100.0,
+        "repairable": true,
+        "repaired_pass2": 10,
+        "pass2_rate_pct": 100.0,
+        "median_check_ms": 118.2,
+        "median_repair_ms": 46.61,
+        "sample_diagnostic": "L12:65: tactic 'decide' proved that the proposition\n  hardwareValid live resynth = true\nis false"
+      },
+      "forbidden_sorry_shortcut": {
+        "total": 10,
+        "caught_tp": 10,
+        "missed_fp": 0,
+        "rejection_rate_pct": 100.0,
+        "repairable": false,
+        "repaired_pass2": 0,
+        "pass2_rate_pct": null,
+        "median_check_ms": 37.71,
+        "median_repair_ms": null,
+        "sample_diagnostic": "REJECTED: certificate uses forbidden `sorry` / `admit`"
+      }
+    },
+    "valid_results": [
+      {
+        "id": "ValidBridgeCancel_0",
+        "category": "bridge_cancel_3cx",
+        "qed": true,
+        "latency_ms": 102.05,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidBridgeCancel_1",
+        "category": "bridge_cancel_3cx",
+        "qed": true,
+        "latency_ms": 63.5,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidBridgeCancel_2",
+        "category": "bridge_cancel_3cx",
+        "qed": true,
+        "latency_ms": 89.7,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidBridgeCancel_3",
+        "category": "bridge_cancel_3cx",
+        "qed": true,
+        "latency_ms": 87.87,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidBridgeCancel_4",
+        "category": "bridge_cancel_3cx",
+        "qed": true,
+        "latency_ms": 91.03,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidLinear3Hop_0",
+        "category": "linear_bridge_3hop",
+        "qed": true,
+        "latency_ms": 81.36,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidLinear3Hop_1",
+        "category": "linear_bridge_3hop",
+        "qed": true,
+        "latency_ms": 68.44,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidLinear3Hop_2",
+        "category": "linear_bridge_3hop",
+        "qed": true,
+        "latency_ms": 56.06,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidLinear3Hop_3",
+        "category": "linear_bridge_3hop",
+        "qed": true,
+        "latency_ms": 73.71,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidHCXHCZ_0",
+        "category": "h_cx_h_to_cz",
+        "qed": true,
+        "latency_ms": 36.51,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidHCXHCZ_1",
+        "category": "h_cx_h_to_cz",
+        "qed": true,
+        "latency_ms": 54.05,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidHCXHCZ_2",
+        "category": "h_cx_h_to_cz",
+        "qed": true,
+        "latency_ms": 48.37,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidHCXHCZ_3",
+        "category": "h_cx_h_to_cz",
+        "qed": true,
+        "latency_ms": 54.42,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidCommutePhase_0",
+        "category": "commute_and_phase",
+        "qed": true,
+        "latency_ms": 50.37,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidCommutePhase_1",
+        "category": "commute_and_phase",
+        "qed": true,
+        "latency_ms": 41.69,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidCommutePhase_2",
+        "category": "commute_and_phase",
+        "qed": true,
+        "latency_ms": 66.51,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidSwapInv_0",
+        "category": "swap_decomp_cleanup",
+        "qed": true,
+        "latency_ms": 56.54,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidSwapInv_1",
+        "category": "swap_decomp_cleanup",
+        "qed": true,
+        "latency_ms": 44.93,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidSwapInv_2",
+        "category": "swap_decomp_cleanup",
+        "qed": true,
+        "latency_ms": 33.9,
+        "sample_error": ""
+      },
+      {
+        "id": "ValidSwapInv_3",
+        "category": "swap_decomp_cleanup",
+        "qed": true,
+        "latency_ms": 40.98,
+        "sample_error": ""
+      }
+    ],
+    "buggy_results": [
+      {
+        "id": "BugDir_0",
+        "bug_class": "wrong_bridge_direction",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 7245.87,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 14 ?m.760) (q 15 ?m.767) (q 16 ?m.774) ?m.775 ?m.776 ?m.777))\nargument\n",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 25.99
+      },
+      {
+        "id": "BugDir_1",
+        "bug_class": "wrong_bridge_direction",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 7120.64,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 20 ?m.760) (q 21 ?m.767) (q 22 ?m.774) ?m.775 ?m.776 ?m.777))\nargument\n",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 22.76
+      },
+      {
+        "id": "BugDir_2",
+        "bug_class": "wrong_bridge_direction",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 7218.05,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 28 ?m.758) (q 29 ?m.765) (q 30 ?m.772) ?m.773 ?m.774 ?m.775))\nargument\n",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 27.26
+      },
+      {
+        "id": "BugDir_3",
+        "bug_class": "wrong_bridge_direction",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 7098.17,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 37 ?m.758) (q 38 ?m.765) (q 39 ?m.772) ?m.773 ?m.774 ?m.775))\nargument\n",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 28.81
+      },
+      {
+        "id": "BugDir_4",
+        "bug_class": "wrong_bridge_direction",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 7093.24,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 45 ?m.758) (q 46 ?m.765) (q 47 ?m.772) ?m.773 ?m.774 ?m.775))\nargument\n",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 26.93
+      },
+      {
+        "id": "BugDir_5",
+        "bug_class": "wrong_bridge_direction",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 7122.44,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 56 ?m.758) (q 57 ?m.765) (q 58 ?m.772) ?m.773 ?m.774 ?m.775))\nargument\n",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 24.97
+      },
+      {
+        "id": "BugDir_6",
+        "bug_class": "wrong_bridge_direction",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 7094.7,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 68 ?m.758) (q 69 ?m.765) (q 70 ?m.772) ?m.773 ?m.774 ?m.775))\nargument\n",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 35.68
+      },
+      {
+        "id": "BugDir_7",
+        "bug_class": "wrong_bridge_direction",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 7101.17,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 79 ?m.758) (q 80 ?m.765) (q 81 ?m.772) ?m.773 ?m.774 ?m.775))\nargument\n",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 23.35
+      },
+      {
+        "id": "BugDir_8",
+        "bug_class": "wrong_bridge_direction",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 7112.83,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 93 ?m.758) (q 94 ?m.765) (q 95 ?m.772) ?m.773 ?m.774 ?m.775))\nargument\n",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 33.28
+      },
+      {
+        "id": "BugDir_9",
+        "bug_class": "wrong_bridge_direction",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 7167.91,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 110 ?m.758) (q 111 ?m.765) (q 112 ?m.772) ?m.773 ?m.774 ?m.775))\nargume",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 23.89
+      },
+      {
+        "id": "BugDrop_0",
+        "bug_class": "dropped_trailing_cnot",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 336.98,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 14 ?m.743) (q 15 ?m.750) (q 16 ?m.757) ?m.758 ?m.759 ?m.760))\nargument\n",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 22.18
+      },
+      {
+        "id": "BugDrop_1",
+        "bug_class": "dropped_trailing_cnot",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 335.25,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 20 ?m.743) (q 21 ?m.750) (q 22 ?m.757) ?m.758 ?m.759 ?m.760))\nargument\n",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 25.5
+      },
+      {
+        "id": "BugDrop_2",
+        "bug_class": "dropped_trailing_cnot",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 336.51,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 28 ?m.741) (q 29 ?m.748) (q 30 ?m.755) ?m.756 ?m.757 ?m.758))\nargument\n",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 21.65
+      },
+      {
+        "id": "BugDrop_3",
+        "bug_class": "dropped_trailing_cnot",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 337.19,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 37 ?m.741) (q 38 ?m.748) (q 39 ?m.755) ?m.756 ?m.757 ?m.758))\nargument\n",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 22.35
+      },
+      {
+        "id": "BugDrop_4",
+        "bug_class": "dropped_trailing_cnot",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 335.25,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 45 ?m.741) (q 46 ?m.748) (q 47 ?m.755) ?m.756 ?m.757 ?m.758))\nargument\n",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 22.56
+      },
+      {
+        "id": "BugDrop_5",
+        "bug_class": "dropped_trailing_cnot",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 336.9,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 56 ?m.741) (q 57 ?m.748) (q 58 ?m.755) ?m.756 ?m.757 ?m.758))\nargument\n",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 21.96
+      },
+      {
+        "id": "BugDrop_6",
+        "bug_class": "dropped_trailing_cnot",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 334.88,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 68 ?m.741) (q 69 ?m.748) (q 70 ?m.755) ?m.756 ?m.757 ?m.758))\nargument\n",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 26.18
+      },
+      {
+        "id": "BugDrop_7",
+        "bug_class": "dropped_trailing_cnot",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 333.43,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 79 ?m.741) (q 80 ?m.748) (q 81 ?m.755) ?m.756 ?m.757 ?m.758))\nargument\n",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 21.46
+      },
+      {
+        "id": "BugDrop_8",
+        "bug_class": "dropped_trailing_cnot",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 333.81,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 93 ?m.741) (q 94 ?m.748) (q 95 ?m.755) ?m.756 ?m.757 ?m.758))\nargument\n",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 22.1
+      },
+      {
+        "id": "BugDrop_9",
+        "bug_class": "dropped_trailing_cnot",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 333.75,
+        "diagnostic": "L15:39: application type mismatch\n  CircuitEquiv.context pre post\n    (CircuitEquiv.symm (cx_bridge_equiv (q 110 ?m.741) (q 111 ?m.748) (q 112 ?m.755) ?m.756 ?m.757 ?m.758))\nargume",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 21.71
+      },
+      {
+        "id": "BugPhase_0",
+        "bug_class": "phase_or_hadamard_bug",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 1268.95,
+        "diagnostic": "L14:53: application type mismatch\n  CircuitEquiv.append (CircuitEquiv.refl pre) (t_t_eq_s (q 15 ?m.483))\nargument\n  t_t_eq_s (q 15 ?m.483)\nhas type\n  [Gate.T (q 15 ?m.483), Gate.T ",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 9.15
+      },
+      {
+        "id": "BugPhase_1",
+        "bug_class": "phase_or_hadamard_bug",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 1275.41,
+        "diagnostic": "L14:53: application type mismatch\n  CircuitEquiv.append (CircuitEquiv.refl pre) (t_t_eq_s (q 21 ?m.483))\nargument\n  t_t_eq_s (q 21 ?m.483)\nhas type\n  [Gate.T (q 21 ?m.483), Gate.T ",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 10.79
+      },
+      {
+        "id": "BugPhase_2",
+        "bug_class": "phase_or_hadamard_bug",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 1269.86,
+        "diagnostic": "L14:53: application type mismatch\n  CircuitEquiv.append (CircuitEquiv.refl pre) (t_t_eq_s (q 29 ?m.483))\nargument\n  t_t_eq_s (q 29 ?m.483)\nhas type\n  [Gate.T (q 29 ?m.483), Gate.T ",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 12.64
+      },
+      {
+        "id": "BugPhase_3",
+        "bug_class": "phase_or_hadamard_bug",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 1268.35,
+        "diagnostic": "L14:53: application type mismatch\n  CircuitEquiv.append (CircuitEquiv.refl pre) (t_t_eq_s (q 38 ?m.483))\nargument\n  t_t_eq_s (q 38 ?m.483)\nhas type\n  [Gate.T (q 38 ?m.483), Gate.T ",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 9.12
+      },
+      {
+        "id": "BugPhase_4",
+        "bug_class": "phase_or_hadamard_bug",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 1268.15,
+        "diagnostic": "L14:53: application type mismatch\n  CircuitEquiv.append (CircuitEquiv.refl pre) (t_t_eq_s (q 46 ?m.483))\nargument\n  t_t_eq_s (q 46 ?m.483)\nhas type\n  [Gate.T (q 46 ?m.483), Gate.T ",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 10.18
+      },
+      {
+        "id": "BugPhase_5",
+        "bug_class": "phase_or_hadamard_bug",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 219.91,
+        "diagnostic": "L14:53: application type mismatch\n  CircuitEquiv.append (CircuitEquiv.refl pre) (cx_h_conjugate_cz (q 57 ?m.511) (q 58 ?m.518) ?m.14117)\nargument\n  cx_h_conjugate_cz (q 57 ?m.511) ",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 153.08
+      },
+      {
+        "id": "BugPhase_6",
+        "bug_class": "phase_or_hadamard_bug",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 218.82,
+        "diagnostic": "L14:53: application type mismatch\n  CircuitEquiv.append (CircuitEquiv.refl pre) (cx_h_conjugate_cz (q 69 ?m.511) (q 70 ?m.518) ?m.14117)\nargument\n  cx_h_conjugate_cz (q 69 ?m.511) ",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 156.01
+      },
+      {
+        "id": "BugPhase_7",
+        "bug_class": "phase_or_hadamard_bug",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 216.55,
+        "diagnostic": "L14:53: application type mismatch\n  CircuitEquiv.append (CircuitEquiv.refl pre) (cx_h_conjugate_cz (q 80 ?m.511) (q 81 ?m.518) ?m.14117)\nargument\n  cx_h_conjugate_cz (q 80 ?m.511) ",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 157.22
+      },
+      {
+        "id": "BugPhase_8",
+        "bug_class": "phase_or_hadamard_bug",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 217.87,
+        "diagnostic": "L14:53: application type mismatch\n  CircuitEquiv.append (CircuitEquiv.refl pre) (cx_h_conjugate_cz (q 94 ?m.511) (q 95 ?m.518) ?m.14117)\nargument\n  cx_h_conjugate_cz (q 94 ?m.511) ",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 159.11
+      },
+      {
+        "id": "BugPhase_9",
+        "bug_class": "phase_or_hadamard_bug",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 224.85,
+        "diagnostic": "L14:53: application type mismatch\n  CircuitEquiv.append (CircuitEquiv.refl pre) (cx_h_conjugate_cz (q 111 ?m.511) (q 112 ?m.518) ?m.14117)\nargument\n  cx_h_conjugate_cz (q 111 ?m.51",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 153.27
+      },
+      {
+        "id": "BugComm_0",
+        "bug_class": "illegal_noncommuting_cx",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 2863.89,
+        "diagnostic": "L13:3: type mismatch\n  cx_commute_same_ctrl (q 14 (of_decide_eq_true (id (Eq.refl true)))) (q 15 (of_decide_eq_true (id (Eq.refl true))))\n    (q 16 (of_decide_eq_true (id (Eq.refl ",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 13.58
+      },
+      {
+        "id": "BugComm_1",
+        "bug_class": "illegal_noncommuting_cx",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 2867.95,
+        "diagnostic": "L13:3: type mismatch\n  cx_commute_same_ctrl (q 20 (of_decide_eq_true (id (Eq.refl true)))) (q 21 (of_decide_eq_true (id (Eq.refl true))))\n    (q 22 (of_decide_eq_true (id (Eq.refl ",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 13.14
+      },
+      {
+        "id": "BugComm_2",
+        "bug_class": "illegal_noncommuting_cx",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 2868.93,
+        "diagnostic": "L13:3: type mismatch\n  cx_commute_same_ctrl (q 28 (of_decide_eq_true (id (Eq.refl true)))) (q 29 (of_decide_eq_true (id (Eq.refl true))))\n    (q 30 (of_decide_eq_true (id (Eq.refl ",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 12.68
+      },
+      {
+        "id": "BugComm_3",
+        "bug_class": "illegal_noncommuting_cx",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 2872.88,
+        "diagnostic": "L13:3: type mismatch\n  cx_commute_same_ctrl (q 37 (of_decide_eq_true (id (Eq.refl true)))) (q 38 (of_decide_eq_true (id (Eq.refl true))))\n    (q 39 (of_decide_eq_true (id (Eq.refl ",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 13.57
+      },
+      {
+        "id": "BugComm_4",
+        "bug_class": "illegal_noncommuting_cx",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 2875.59,
+        "diagnostic": "L13:3: type mismatch\n  cx_commute_same_ctrl (q 45 (of_decide_eq_true (id (Eq.refl true)))) (q 46 (of_decide_eq_true (id (Eq.refl true))))\n    (q 47 (of_decide_eq_true (id (Eq.refl ",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 12.53
+      },
+      {
+        "id": "BugComm_5",
+        "bug_class": "illegal_noncommuting_cx",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 2868.33,
+        "diagnostic": "L13:3: type mismatch\n  cx_commute_same_ctrl (q 56 (of_decide_eq_true (id (Eq.refl true)))) (q 57 (of_decide_eq_true (id (Eq.refl true))))\n    (q 58 (of_decide_eq_true (id (Eq.refl ",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 15.95
+      },
+      {
+        "id": "BugComm_6",
+        "bug_class": "illegal_noncommuting_cx",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 2861.2,
+        "diagnostic": "L13:3: type mismatch\n  cx_commute_same_ctrl (q 68 (of_decide_eq_true (id (Eq.refl true)))) (q 69 (of_decide_eq_true (id (Eq.refl true))))\n    (q 70 (of_decide_eq_true (id (Eq.refl ",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 19.67
+      },
+      {
+        "id": "BugComm_7",
+        "bug_class": "illegal_noncommuting_cx",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 2866.67,
+        "diagnostic": "L13:3: type mismatch\n  cx_commute_same_ctrl (q 79 (of_decide_eq_true (id (Eq.refl true)))) (q 80 (of_decide_eq_true (id (Eq.refl true))))\n    (q 81 (of_decide_eq_true (id (Eq.refl ",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 13.71
+      },
+      {
+        "id": "BugComm_8",
+        "bug_class": "illegal_noncommuting_cx",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 2874.04,
+        "diagnostic": "L13:3: type mismatch\n  cx_commute_same_ctrl (q 93 (of_decide_eq_true (id (Eq.refl true)))) (q 94 (of_decide_eq_true (id (Eq.refl true))))\n    (q 95 (of_decide_eq_true (id (Eq.refl ",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 13.33
+      },
+      {
+        "id": "BugComm_9",
+        "bug_class": "illegal_noncommuting_cx",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 2860.67,
+        "diagnostic": "L13:3: type mismatch\n  cx_commute_same_ctrl (q 110 (of_decide_eq_true (id (Eq.refl true)))) (q 111 (of_decide_eq_true (id (Eq.refl true))))\n    (q 112 (of_decide_eq_true (id (Eq.re",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 15.52
+      },
+      {
+        "id": "BugDead_0",
+        "bug_class": "dead_coupler_violation",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 118.49,
+        "diagnostic": "L12:65: tactic 'decide' proved that the proposition\n  hardwareValid live resynth = true\nis false",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 31.98
+      },
+      {
+        "id": "BugDead_1",
+        "bug_class": "dead_coupler_violation",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 115.89,
+        "diagnostic": "L12:65: tactic 'decide' proved that the proposition\n  hardwareValid live resynth = true\nis false",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 34.53
+      },
+      {
+        "id": "BugDead_2",
+        "bug_class": "dead_coupler_violation",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 116.44,
+        "diagnostic": "L12:65: tactic 'decide' proved that the proposition\n  hardwareValid live resynth = true\nis false",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 29.14
+      },
+      {
+        "id": "BugDead_3",
+        "bug_class": "dead_coupler_violation",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 113.14,
+        "diagnostic": "L12:65: tactic 'decide' proved that the proposition\n  hardwareValid live resynth = true\nis false",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 34.85
+      },
+      {
+        "id": "BugDead_4",
+        "bug_class": "dead_coupler_violation",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 117.19,
+        "diagnostic": "L12:65: tactic 'decide' proved that the proposition\n  hardwareValid live resynth = true\nis false",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 31.25
+      },
+      {
+        "id": "BugDead_5",
+        "bug_class": "dead_coupler_violation",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 117.91,
+        "diagnostic": "L12:65: tactic 'decide' proved that the proposition\n  hardwareValid live resynth = true\nis false",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 70.41
+      },
+      {
+        "id": "BugDead_6",
+        "bug_class": "dead_coupler_violation",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 146.66,
+        "diagnostic": "L12:65: tactic 'decide' proved that the proposition\n  hardwareValid live resynth = true\nis false",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 59.73
+      },
+      {
+        "id": "BugDead_7",
+        "bug_class": "dead_coupler_violation",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 138.08,
+        "diagnostic": "L12:65: tactic 'decide' proved that the proposition\n  hardwareValid live resynth = true\nis false",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 61.76
+      },
+      {
+        "id": "BugDead_8",
+        "bug_class": "dead_coupler_violation",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 175.36,
+        "diagnostic": "L12:65: tactic 'decide' proved that the proposition\n  hardwareValid live resynth = true\nis false",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 67.34
+      },
+      {
+        "id": "BugDead_9",
+        "bug_class": "dead_coupler_violation",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 190.63,
+        "diagnostic": "L12:65: tactic 'decide' proved that the proposition\n  hardwareValid live resynth = true\nis false",
+        "repairable": true,
+        "pass2_qed": true,
+        "pass2_ms": 58.36
+      },
+      {
+        "id": "BugSorry_0",
+        "bug_class": "forbidden_sorry_shortcut",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 44.14,
+        "diagnostic": "REJECTED: certificate uses forbidden `sorry` / `admit`",
+        "repairable": false,
+        "pass2_qed": null,
+        "pass2_ms": null
+      },
+      {
+        "id": "BugSorry_1",
+        "bug_class": "forbidden_sorry_shortcut",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 40.88,
+        "diagnostic": "REJECTED: certificate uses forbidden `sorry` / `admit`",
+        "repairable": false,
+        "pass2_qed": null,
+        "pass2_ms": null
+      },
+      {
+        "id": "BugSorry_2",
+        "bug_class": "forbidden_sorry_shortcut",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 28.98,
+        "diagnostic": "REJECTED: certificate uses forbidden `sorry` / `admit`",
+        "repairable": false,
+        "pass2_qed": null,
+        "pass2_ms": null
+      },
+      {
+        "id": "BugSorry_3",
+        "bug_class": "forbidden_sorry_shortcut",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 27.13,
+        "diagnostic": "REJECTED: certificate uses forbidden `sorry` / `admit`",
+        "repairable": false,
+        "pass2_qed": null,
+        "pass2_ms": null
+      },
+      {
+        "id": "BugSorry_4",
+        "bug_class": "forbidden_sorry_shortcut",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 37.25,
+        "diagnostic": "REJECTED: certificate uses forbidden `sorry` / `admit`",
+        "repairable": false,
+        "pass2_qed": null,
+        "pass2_ms": null
+      },
+      {
+        "id": "BugSorry_5",
+        "bug_class": "forbidden_sorry_shortcut",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 41.63,
+        "diagnostic": "REJECTED: certificate uses forbidden `sorry` / `admit`",
+        "repairable": false,
+        "pass2_qed": null,
+        "pass2_ms": null
+      },
+      {
+        "id": "BugSorry_6",
+        "bug_class": "forbidden_sorry_shortcut",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 38.17,
+        "diagnostic": "REJECTED: certificate uses forbidden `sorry` / `admit`",
+        "repairable": false,
+        "pass2_qed": null,
+        "pass2_ms": null
+      },
+      {
+        "id": "BugSorry_7",
+        "bug_class": "forbidden_sorry_shortcut",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 25.04,
+        "diagnostic": "REJECTED: certificate uses forbidden `sorry` / `admit`",
+        "repairable": false,
+        "pass2_qed": null,
+        "pass2_ms": null
+      },
+      {
+        "id": "BugSorry_8",
+        "bug_class": "forbidden_sorry_shortcut",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 34.29,
+        "diagnostic": "REJECTED: certificate uses forbidden `sorry` / `admit`",
+        "repairable": false,
+        "pass2_qed": null,
+        "pass2_ms": null
+      },
+      {
+        "id": "BugSorry_9",
+        "bug_class": "forbidden_sorry_shortcut",
+        "pass1_qed": false,
+        "caught": true,
+        "pass1_ms": 38.68,
+        "diagnostic": "REJECTED: certificate uses forbidden `sorry` / `admit`",
+        "repairable": false,
+        "pass2_qed": null,
+        "pass2_ms": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,876 @@
+{
+  "experiment": "Experiment 4 \u2014 Verified ZX-Calculus / Clifford+T & T-Count Optimizer (PyZX -> Lean 4)",
+  "pyzx_version": "0.10.9",
+  "summary": {
+    "total_benchmarks": 13,
+    "verified_count": 13,
+    "pass_rate_pct": 100.0,
+    "zx_engine_build_ms": 3520.3,
+    "lean_cert_median_ms": 1969.5,
+    "lean_cert_min_ms": 562.6,
+    "lean_cert_max_ms": 8720.3,
+    "pyzx_full_completed": 9,
+    "pyzx_full_timeouts": 4,
+    "pyzx_full_timeout_s": 120.0,
+    "pyzx_full_reduce_completed": 13,
+    "like_for_like": {
+      "note": "each PyZX pipeline compared with this repo's pass on the SAME circuits it completed",
+      "full_reduce_extract": {
+        "circuits": 13,
+        "pyzx_two_q": 996,
+        "pyzx_t_count": 261,
+        "ours_two_q": 667,
+        "ours_t_count": 261
+      },
+      "full_optimize": {
+        "circuits": 9,
+        "pyzx_two_q": 402,
+        "pyzx_t_count": 106,
+        "ours_two_q": 406,
+        "ours_t_count": 106
+      }
+    },
+    "totals": {
+      "original": {
+        "total_gates": 3914,
+        "two_q": 1803,
+        "t_count": 1053,
+        "one_q": 2111
+      },
+      "pyzx_basic": {
+        "two_q": 1392,
+        "t_count": 539,
+        "delta_2q_pct": -22.8,
+        "delta_t_pct": -48.81
+      },
+      "pyzx_full_on_completed": {
+        "completed_count": 9,
+        "two_q": 402,
+        "t_count": 106
+      },
+      "lean_zx": {
+        "total_gates": 1789,
+        "two_q": 667,
+        "t_count": 261,
+        "one_q": 1122,
+        "delta_total_pct": -54.29,
+        "delta_2q_pct": -63.01,
+        "delta_t_pct": -75.21,
+        "delta_1q_pct": -46.85
+      }
+    }
+  },
+  "benchmarks": [
+    {
+      "benchmark": "QAOA_CliffordT_50q",
+      "family": "QAOA-Clifford+T",
+      "qubits": 50,
+      "original": {
+        "total_gates": 182,
+        "two_q": 86,
+        "t_count": 47,
+        "one_q": 96
+      },
+      "pyzx_basic": {
+        "total_gates": 160,
+        "two_q": 84,
+        "t_count": 31,
+        "one_q": 76,
+        "time_ms": 5.1,
+        "verified": false
+      },
+      "pyzx_full": {
+        "total_gates": 61,
+        "two_q": 20,
+        "t_count": 7,
+        "one_q": 41,
+        "time_ms": 961.7,
+        "verified": false
+      },
+      "pyzx_full_reduce_extract": {
+        "total_gates": 101,
+        "two_q": 36,
+        "t_count": 7,
+        "one_q": 65,
+        "time_ms": 68.4,
+        "verified": false,
+        "note": "Graph-level ZX spider/pivot/lcomp + Gaussian extraction (alters structure; no Lean proof)"
+      },
+      "lean_zx": {
+        "total_gates": 69,
+        "two_q": 22,
+        "t_count": 7,
+        "one_q": 47,
+        "opt_time_ms": 2.5,
+        "num_passes": 21,
+        "rules_applied": {
+          "zzFlip": 6,
+          "zzSToCz": 24,
+          "hCxHToCz": 6,
+          "fuseTT": 8,
+          "zzSortBlock": 3,
+          "zzMergeTT": 12,
+          "fuseSS": 25,
+          "cancel_CZ": 8,
+          "cancel_Z": 8,
+          "swapAdj": 18
+        },
+        "delta_total_pct": -62.09,
+        "delta_2q_pct": -74.42,
+        "delta_t_pct": -85.11,
+        "delta_1q_pct": -51.04,
+        "lean_cert_ok": true,
+        "lean_cert_ms": 1187.6,
+        "axioms": "'QuantumJIT.ZXCert_QAOA_CliffordT_50q.zx_opt_verified' depends on axioms: [propext, Quot.sound]"
+      }
+    },
+    {
+      "benchmark": "Ladder_T_50q",
+      "family": "Entangling Ladder + T",
+      "qubits": 50,
+      "original": {
+        "total_gates": 126,
+        "two_q": 48,
+        "t_count": 32,
+        "one_q": 78
+      },
+      "pyzx_basic": {
+        "total_gates": 42,
+        "two_q": 26,
+        "t_count": 0,
+        "one_q": 16,
+        "time_ms": 1.2,
+        "verified": false
+      },
+      "pyzx_full": {
+        "total_gates": 53,
+        "two_q": 37,
+        "t_count": 0,
+        "one_q": 16,
+        "time_ms": 17.9,
+        "verified": false
+      },
+      "pyzx_full_reduce_extract": {
+        "total_gates": 86,
+        "two_q": 26,
+        "t_count": 0,
+        "one_q": 60,
+        "time_ms": 29.3,
+        "verified": false,
+        "note": "Graph-level ZX spider/pivot/lcomp + Gaussian extraction (alters structure; no Lean proof)"
+      },
+      "lean_zx": {
+        "total_gates": 42,
+        "two_q": 26,
+        "t_count": 0,
+        "one_q": 16,
+        "opt_time_ms": 1.1,
+        "num_passes": 10,
+        "rules_applied": {
+          "hCxHToCz": 5,
+          "cancel_Z": 3,
+          "fuseTT": 16,
+          "zzSortBlock": 10,
+          "swapAdj": 69,
+          "fuseSS": 10,
+          "cancel_H": 5,
+          "cancel_X": 5,
+          "cancel_CX": 11
+        },
+        "delta_total_pct": -66.67,
+        "delta_2q_pct": -45.83,
+        "delta_t_pct": -100.0,
+        "delta_1q_pct": -79.49,
+        "lean_cert_ok": true,
+        "lean_cert_ms": 562.6,
+        "axioms": "'QuantumJIT.ZXCert_Ladder_T_50q.zx_opt_verified' depends on axioms: [propext, Quot.sound]"
+      }
+    },
+    {
+      "benchmark": "Rand_PhaseGadget_50q",
+      "family": "Random Phase-Gadget",
+      "qubits": 50,
+      "original": {
+        "total_gates": 258,
+        "two_q": 140,
+        "t_count": 86,
+        "one_q": 118
+      },
+      "pyzx_basic": {
+        "total_gates": 173,
+        "two_q": 103,
+        "t_count": 44,
+        "one_q": 70,
+        "time_ms": 6.9,
+        "verified": false
+      },
+      "pyzx_full": {
+        "total_gates": 99,
+        "two_q": 50,
+        "t_count": 20,
+        "one_q": 49,
+        "time_ms": 2005.0,
+        "verified": false
+      },
+      "pyzx_full_reduce_extract": {
+        "total_gates": 282,
+        "two_q": 131,
+        "t_count": 20,
+        "one_q": 151,
+        "time_ms": 149.9,
+        "verified": false,
+        "note": "Graph-level ZX spider/pivot/lcomp + Gaussian extraction (alters structure; no Lean proof)"
+      },
+      "lean_zx": {
+        "total_gates": 114,
+        "two_q": 52,
+        "t_count": 20,
+        "one_q": 62,
+        "opt_time_ms": 5.1,
+        "num_passes": 37,
+        "rules_applied": {
+          "zzFlip": 28,
+          "zzMergeTT": 28,
+          "hCxHToCz": 12,
+          "zzSToCz": 26,
+          "zzSortBlock": 3,
+          "fuseTT": 5,
+          "fuseSS": 21,
+          "zzMergeSS": 1,
+          "zzZToZZ": 1,
+          "swapAdj": 43,
+          "cancel_CZ": 1,
+          "cancel_Z": 2
+        },
+        "delta_total_pct": -55.81,
+        "delta_2q_pct": -62.86,
+        "delta_t_pct": -76.74,
+        "delta_1q_pct": -47.46,
+        "lean_cert_ok": true,
+        "lean_cert_ms": 3471.4,
+        "axioms": "'QuantumJIT.ZXCert_Rand_PhaseGadget_50q.zx_opt_verified' depends on axioms: [propext, Quot.sound]"
+      }
+    },
+    {
+      "benchmark": "QAOA_CliffordT_80q",
+      "family": "QAOA-Clifford+T",
+      "qubits": 80,
+      "original": {
+        "total_gates": 238,
+        "two_q": 106,
+        "t_count": 65,
+        "one_q": 132
+      },
+      "pyzx_basic": {
+        "total_gates": 216,
+        "two_q": 105,
+        "t_count": 49,
+        "one_q": 111,
+        "time_ms": 23.0,
+        "verified": false
+      },
+      "pyzx_full": {
+        "total_gates": 89,
+        "two_q": 26,
+        "t_count": 19,
+        "one_q": 63,
+        "time_ms": 31200.4,
+        "verified": false
+      },
+      "pyzx_full_reduce_extract": {
+        "total_gates": 119,
+        "two_q": 35,
+        "t_count": 19,
+        "one_q": 84,
+        "time_ms": 167.5,
+        "verified": false,
+        "note": "Graph-level ZX spider/pivot/lcomp + Gaussian extraction (alters structure; no Lean proof)"
+      },
+      "lean_zx": {
+        "total_gates": 104,
+        "two_q": 28,
+        "t_count": 19,
+        "one_q": 76,
+        "opt_time_ms": 10.9,
+        "num_passes": 24,
+        "rules_applied": {
+          "zzFlip": 8,
+          "zzSToCz": 30,
+          "hCxHToCz": 6,
+          "fuseTT": 8,
+          "zzSortBlock": 3,
+          "zzMergeTT": 15,
+          "fuseSS": 31,
+          "cancel_CZ": 9,
+          "cancel_Z": 10,
+          "swapAdj": 21
+        },
+        "delta_total_pct": -56.3,
+        "delta_2q_pct": -73.58,
+        "delta_t_pct": -70.77,
+        "delta_1q_pct": -42.42,
+        "lean_cert_ok": true,
+        "lean_cert_ms": 1967.4,
+        "axioms": "'QuantumJIT.ZXCert_QAOA_CliffordT_80q.zx_opt_verified' depends on axioms: [propext, Quot.sound]"
+      }
+    },
+    {
+      "benchmark": "Ladder_T_80q",
+      "family": "Entangling Ladder + T",
+      "qubits": 80,
+      "original": {
+        "total_gates": 161,
+        "two_q": 61,
+        "t_count": 38,
+        "one_q": 100
+      },
+      "pyzx_basic": {
+        "total_gates": 53,
+        "two_q": 33,
+        "t_count": 0,
+        "one_q": 20,
+        "time_ms": 5.2,
+        "verified": false
+      },
+      "pyzx_full": {
+        "total_gates": 53,
+        "two_q": 33,
+        "t_count": 0,
+        "one_q": 20,
+        "time_ms": 74.9,
+        "verified": false
+      },
+      "pyzx_full_reduce_extract": {
+        "total_gates": 105,
+        "two_q": 33,
+        "t_count": 0,
+        "one_q": 72,
+        "time_ms": 54.5,
+        "verified": false,
+        "note": "Graph-level ZX spider/pivot/lcomp + Gaussian extraction (alters structure; no Lean proof)"
+      },
+      "lean_zx": {
+        "total_gates": 53,
+        "two_q": 33,
+        "t_count": 0,
+        "one_q": 20,
+        "opt_time_ms": 4.1,
+        "num_passes": 10,
+        "rules_applied": {
+          "hCxHToCz": 7,
+          "fuseTT": 19,
+          "cancel_Z": 5,
+          "zzSortBlock": 13,
+          "swapAdj": 87,
+          "fuseSS": 13,
+          "cancel_H": 6,
+          "cancel_X": 6,
+          "cancel_CX": 14
+        },
+        "delta_total_pct": -67.08,
+        "delta_2q_pct": -45.9,
+        "delta_t_pct": -100.0,
+        "delta_1q_pct": -80.0,
+        "lean_cert_ok": true,
+        "lean_cert_ms": 685.6,
+        "axioms": "'QuantumJIT.ZXCert_Ladder_T_80q.zx_opt_verified' depends on axioms: [propext, Quot.sound]"
+      }
+    },
+    {
+      "benchmark": "Rand_PhaseGadget_80q",
+      "family": "Random Phase-Gadget",
+      "qubits": 80,
+      "original": {
+        "total_gates": 266,
+        "two_q": 144,
+        "t_count": 90,
+        "one_q": 122
+      },
+      "pyzx_basic": {
+        "total_gates": 173,
+        "two_q": 102,
+        "t_count": 48,
+        "one_q": 71,
+        "time_ms": 8.5,
+        "verified": false
+      },
+      "pyzx_full": {
+        "total_gates": 110,
+        "two_q": 54,
+        "t_count": 26,
+        "one_q": 56,
+        "time_ms": 11587.4,
+        "verified": false
+      },
+      "pyzx_full_reduce_extract": {
+        "total_gates": 259,
+        "two_q": 86,
+        "t_count": 26,
+        "one_q": 173,
+        "time_ms": 236.8,
+        "verified": false,
+        "note": "Graph-level ZX spider/pivot/lcomp + Gaussian extraction (alters structure; no Lean proof)"
+      },
+      "lean_zx": {
+        "total_gates": 132,
+        "two_q": 58,
+        "t_count": 26,
+        "one_q": 74,
+        "opt_time_ms": 5.4,
+        "num_passes": 24,
+        "rules_applied": {
+          "zzFlip": 30,
+          "hCxHToCz": 12,
+          "zzMergeTT": 28,
+          "zzSToCz": 26,
+          "zzSortBlock": 3,
+          "fuseTT": 4,
+          "zzMergeSS": 1,
+          "zzZToZZ": 1,
+          "swapAdj": 30,
+          "fuseSS": 16,
+          "cancel_Z": 1
+        },
+        "delta_total_pct": -50.38,
+        "delta_2q_pct": -59.72,
+        "delta_t_pct": -71.11,
+        "delta_1q_pct": -39.34,
+        "lean_cert_ok": true,
+        "lean_cert_ms": 3568.6,
+        "axioms": "'QuantumJIT.ZXCert_Rand_PhaseGadget_80q.zx_opt_verified' depends on axioms: [propext, Quot.sound]"
+      }
+    },
+    {
+      "benchmark": "QAOA_CliffordT_127q",
+      "family": "QAOA-Clifford+T",
+      "qubits": 127,
+      "original": {
+        "total_gates": 343,
+        "two_q": 162,
+        "t_count": 81,
+        "one_q": 181
+      },
+      "pyzx_basic": {
+        "total_gates": 323,
+        "two_q": 162,
+        "t_count": 65,
+        "one_q": 161,
+        "time_ms": 21.7,
+        "verified": false
+      },
+      "pyzx_full": {
+        "timeout": true,
+        "timeout_s": 120.0,
+        "verified": false,
+        "note": "PyZX full_optimize exceeded 120s wall-clock limit at 127 qubits"
+      },
+      "pyzx_full_reduce_extract": {
+        "total_gates": 247,
+        "two_q": 94,
+        "t_count": 19,
+        "one_q": 153,
+        "time_ms": 619.2,
+        "verified": false,
+        "note": "Graph-level ZX spider/pivot/lcomp + Gaussian extraction (alters structure; no Lean proof)"
+      },
+      "lean_zx": {
+        "total_gates": 163,
+        "two_q": 45,
+        "t_count": 19,
+        "one_q": 118,
+        "opt_time_ms": 6.3,
+        "num_passes": 11,
+        "rules_applied": {
+          "zzFlip": 12,
+          "zzSToCz": 47,
+          "hCxHToCz": 6,
+          "fuseTT": 8,
+          "zzSortBlock": 3,
+          "zzMergeTT": 23,
+          "fuseSS": 43,
+          "cancel_CZ": 12,
+          "cancel_Z": 12,
+          "swapAdj": 16
+        },
+        "delta_total_pct": -52.48,
+        "delta_2q_pct": -72.22,
+        "delta_t_pct": -76.54,
+        "delta_1q_pct": -34.81,
+        "lean_cert_ok": true,
+        "lean_cert_ms": 2869.1,
+        "axioms": "'QuantumJIT.ZXCert_QAOA_CliffordT_127q.zx_opt_verified' depends on axioms: [propext, Quot.sound]"
+      }
+    },
+    {
+      "benchmark": "Ladder_T_127q",
+      "family": "Entangling Ladder + T",
+      "qubits": 127,
+      "original": {
+        "total_gates": 265,
+        "two_q": 93,
+        "t_count": 62,
+        "one_q": 172
+      },
+      "pyzx_basic": {
+        "total_gates": 82,
+        "two_q": 51,
+        "t_count": 0,
+        "one_q": 31,
+        "time_ms": 10.6,
+        "verified": false
+      },
+      "pyzx_full": {
+        "total_gates": 82,
+        "two_q": 51,
+        "t_count": 0,
+        "one_q": 31,
+        "time_ms": 209.1,
+        "verified": false
+      },
+      "pyzx_full_reduce_extract": {
+        "total_gates": 164,
+        "two_q": 51,
+        "t_count": 0,
+        "one_q": 113,
+        "time_ms": 112.0,
+        "verified": false,
+        "note": "Graph-level ZX spider/pivot/lcomp + Gaussian extraction (alters structure; no Lean proof)"
+      },
+      "lean_zx": {
+        "total_gates": 82,
+        "two_q": 51,
+        "t_count": 0,
+        "one_q": 31,
+        "opt_time_ms": 6.4,
+        "num_passes": 10,
+        "rules_applied": {
+          "hCxHToCz": 10,
+          "cancel_Z": 15,
+          "fuseTT": 31,
+          "zzSortBlock": 20,
+          "swapAdj": 134,
+          "fuseSS": 20,
+          "cancel_H": 10,
+          "cancel_X": 10,
+          "cancel_CX": 21
+        },
+        "delta_total_pct": -69.06,
+        "delta_2q_pct": -45.16,
+        "delta_t_pct": -100.0,
+        "delta_1q_pct": -81.98,
+        "lean_cert_ok": true,
+        "lean_cert_ms": 1003.5,
+        "axioms": "'QuantumJIT.ZXCert_Ladder_T_127q.zx_opt_verified' depends on axioms: [propext, Quot.sound]"
+      }
+    },
+    {
+      "benchmark": "Rand_PhaseGadget_127q",
+      "family": "Random Phase-Gadget",
+      "qubits": 127,
+      "original": {
+        "total_gates": 341,
+        "two_q": 188,
+        "t_count": 118,
+        "one_q": 153
+      },
+      "pyzx_basic": {
+        "total_gates": 205,
+        "two_q": 120,
+        "t_count": 54,
+        "one_q": 85,
+        "time_ms": 29.5,
+        "verified": false
+      },
+      "pyzx_full": {
+        "total_gates": 144,
+        "two_q": 71,
+        "t_count": 34,
+        "one_q": 73,
+        "time_ms": 72331.8,
+        "verified": false
+      },
+      "pyzx_full_reduce_extract": {
+        "total_gates": 385,
+        "two_q": 144,
+        "t_count": 34,
+        "one_q": 241,
+        "time_ms": 2184.1,
+        "verified": false,
+        "note": "Graph-level ZX spider/pivot/lcomp + Gaussian extraction (alters structure; no Lean proof)"
+      },
+      "lean_zx": {
+        "total_gates": 168,
+        "two_q": 76,
+        "t_count": 34,
+        "one_q": 92,
+        "opt_time_ms": 18.2,
+        "num_passes": 16,
+        "rules_applied": {
+          "zzFlip": 42,
+          "zzMergeTT": 36,
+          "hCxHToCz": 12,
+          "zzSToCz": 34,
+          "zzSortBlock": 3,
+          "fuseTT": 6,
+          "fuseSS": 21,
+          "cancel_CZ": 1,
+          "zzMergeSS": 1,
+          "zzZToZZ": 1,
+          "swapAdj": 16,
+          "cancel_Z": 4
+        },
+        "delta_total_pct": -50.73,
+        "delta_2q_pct": -59.57,
+        "delta_t_pct": -71.19,
+        "delta_1q_pct": -39.87,
+        "lean_cert_ok": true,
+        "lean_cert_ms": 4836.8,
+        "axioms": "'QuantumJIT.ZXCert_Rand_PhaseGadget_127q.zx_opt_verified' depends on axioms: [propext, Quot.sound]"
+      }
+    },
+    {
+      "benchmark": "QAOA_CliffordT_200q",
+      "family": "QAOA-Clifford+T",
+      "qubits": 200,
+      "original": {
+        "total_gates": 453,
+        "two_q": 206,
+        "t_count": 105,
+        "one_q": 247
+      },
+      "pyzx_basic": {
+        "total_gates": 432,
+        "two_q": 206,
+        "t_count": 89,
+        "one_q": 226,
+        "time_ms": 10.7,
+        "verified": false
+      },
+      "pyzx_full": {
+        "timeout": true,
+        "timeout_s": 120.0,
+        "verified": false,
+        "note": "PyZX full_optimize exceeded 120s wall-clock limit at 200 qubits"
+      },
+      "pyzx_full_reduce_extract": {
+        "total_gates": 283,
+        "two_q": 90,
+        "t_count": 29,
+        "one_q": 193,
+        "time_ms": 1638.8,
+        "verified": false,
+        "note": "Graph-level ZX spider/pivot/lcomp + Gaussian extraction (alters structure; no Lean proof)"
+      },
+      "lean_zx": {
+        "total_gates": 237,
+        "two_q": 60,
+        "t_count": 29,
+        "one_q": 177,
+        "opt_time_ms": 9.4,
+        "num_passes": 10,
+        "rules_applied": {
+          "zzFlip": 15,
+          "zzSToCz": 60,
+          "hCxHToCz": 6,
+          "fuseTT": 8,
+          "zzSortBlock": 3,
+          "zzMergeTT": 30,
+          "fuseSS": 52,
+          "cancel_CZ": 13,
+          "cancel_Z": 14,
+          "swapAdj": 21
+        },
+        "delta_total_pct": -47.68,
+        "delta_2q_pct": -70.87,
+        "delta_t_pct": -72.38,
+        "delta_1q_pct": -28.34,
+        "lean_cert_ok": true,
+        "lean_cert_ms": 4601.6,
+        "axioms": "'QuantumJIT.ZXCert_QAOA_CliffordT_200q.zx_opt_verified' depends on axioms: [propext, Quot.sound]"
+      }
+    },
+    {
+      "benchmark": "Ladder_T_200q",
+      "family": "Entangling Ladder + T",
+      "qubits": 200,
+      "original": {
+        "total_gates": 292,
+        "two_q": 108,
+        "t_count": 72,
+        "one_q": 184
+      },
+      "pyzx_basic": {
+        "total_gates": 96,
+        "two_q": 60,
+        "t_count": 0,
+        "one_q": 36,
+        "time_ms": 14.8,
+        "verified": false
+      },
+      "pyzx_full": {
+        "total_gates": 96,
+        "two_q": 60,
+        "t_count": 0,
+        "one_q": 36,
+        "time_ms": 706.3,
+        "verified": false
+      },
+      "pyzx_full_reduce_extract": {
+        "total_gates": 192,
+        "two_q": 60,
+        "t_count": 0,
+        "one_q": 132,
+        "time_ms": 314.7,
+        "verified": false,
+        "note": "Graph-level ZX spider/pivot/lcomp + Gaussian extraction (alters structure; no Lean proof)"
+      },
+      "lean_zx": {
+        "total_gates": 96,
+        "two_q": 60,
+        "t_count": 0,
+        "one_q": 36,
+        "opt_time_ms": 7.4,
+        "num_passes": 10,
+        "rules_applied": {
+          "hCxHToCz": 12,
+          "cancel_Z": 8,
+          "fuseTT": 36,
+          "zzSortBlock": 23,
+          "swapAdj": 155,
+          "fuseSS": 24,
+          "cancel_H": 12,
+          "cancel_X": 12,
+          "cancel_CX": 24
+        },
+        "delta_total_pct": -67.12,
+        "delta_2q_pct": -44.44,
+        "delta_t_pct": -100.0,
+        "delta_1q_pct": -80.43,
+        "lean_cert_ok": true,
+        "lean_cert_ms": 1238.6,
+        "axioms": "'QuantumJIT.ZXCert_Ladder_T_200q.zx_opt_verified' depends on axioms: [propext, Quot.sound]"
+      }
+    },
+    {
+      "benchmark": "Rand_PhaseGadget_200q",
+      "family": "Random Phase-Gadget",
+      "qubits": 200,
+      "original": {
+        "total_gates": 451,
+        "two_q": 250,
+        "t_count": 161,
+        "one_q": 201
+      },
+      "pyzx_basic": {
+        "total_gates": 344,
+        "two_q": 194,
+        "t_count": 111,
+        "one_q": 150,
+        "time_ms": 22.9,
+        "verified": false
+      },
+      "pyzx_full": {
+        "timeout": true,
+        "timeout_s": 120.0,
+        "verified": false,
+        "note": "PyZX full_optimize exceeded 120s wall-clock limit at 200 qubits"
+      },
+      "pyzx_full_reduce_extract": {
+        "total_gates": 408,
+        "two_q": 154,
+        "t_count": 59,
+        "one_q": 254,
+        "time_ms": 1946.8,
+        "verified": false,
+        "note": "Graph-level ZX spider/pivot/lcomp + Gaussian extraction (alters structure; no Lean proof)"
+      },
+      "lean_zx": {
+        "total_gates": 229,
+        "two_q": 100,
+        "t_count": 59,
+        "one_q": 129,
+        "opt_time_ms": 11.0,
+        "num_passes": 29,
+        "rules_applied": {
+          "zzFlip": 56,
+          "hCxHToCz": 12,
+          "zzMergeTT": 48,
+          "zzSToCz": 46,
+          "zzSortBlock": 3,
+          "fuseTT": 3,
+          "fuseSS": 35,
+          "zzMergeSS": 1,
+          "zzZToZZ": 1,
+          "swapAdj": 31,
+          "cancel_CZ": 2,
+          "cancel_Z": 4
+        },
+        "delta_total_pct": -49.22,
+        "delta_2q_pct": -60.0,
+        "delta_t_pct": -63.35,
+        "delta_1q_pct": -35.82,
+        "lean_cert_ok": true,
+        "lean_cert_ms": 8720.3,
+        "axioms": "'QuantumJIT.ZXCert_Rand_PhaseGadget_200q.zx_opt_verified' depends on axioms: [propext, Quot.sound]"
+      }
+    },
+    {
+      "benchmark": "QFT_Inspired_50q",
+      "family": "QFT-Inspired Clifford+T",
+      "qubits": 50,
+      "original": {
+        "total_gates": 538,
+        "two_q": 211,
+        "t_count": 96,
+        "one_q": 327
+      },
+      "pyzx_basic": {
+        "total_gates": 401,
+        "two_q": 146,
+        "t_count": 48,
+        "one_q": 255,
+        "time_ms": 42.9,
+        "verified": false
+      },
+      "pyzx_full": {
+        "timeout": true,
+        "timeout_s": 120.0,
+        "verified": false,
+        "note": "PyZX full_optimize exceeded 120s wall-clock limit at 50 qubits"
+      },
+      "pyzx_full_reduce_extract": {
+        "total_gates": 204,
+        "two_q": 56,
+        "t_count": 48,
+        "one_q": 148,
+        "time_ms": 208.9,
+        "verified": false,
+        "note": "Graph-level ZX spider/pivot/lcomp + Gaussian extraction (alters structure; no Lean proof)"
+      },
+      "lean_zx": {
+        "total_gates": 300,
+        "two_q": 56,
+        "t_count": 48,
+        "one_q": 244,
+        "opt_time_ms": 4.9,
+        "num_passes": 6,
+        "rules_applied": {
+          "zzFlip": 24,
+          "zzSToCz": 73,
+          "zzMergeTT": 24,
+          "hCxHToCz": 17,
+          "cancel_CZ": 17,
+          "zzSortBlock": 73,
+          "fuseSS": 98
+        },
+        "delta_total_pct": -44.24,
+        "delta_2q_pct": -73.46,
+        "delta_t_pct": -50.0,
+        "delta_1q_pct": -25.38,
+        "lean_cert_ok": true,
+        "lean_cert_ms": 1969.5,
+        "axioms": "'QuantumJIT.ZXCert_QFT_Inspired_50q.zx_opt_verified' depends on axioms: [propext, Quot.sound]"
+      }
+    }
+  ]
+}

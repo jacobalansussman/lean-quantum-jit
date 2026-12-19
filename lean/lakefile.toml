@@ -1,0 +1,6 @@
+name = "QuantumJIT"
+version = "0.1.0"
+defaultTargets = ["QuantumJIT"]
+
+[[lean_lib]]
+name = "QuantumJIT"

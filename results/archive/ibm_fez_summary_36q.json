@@ -1,0 +1,115 @@
+{
+  "mode": "live",
+  "timestamp_utc": "2026-12-19T13:39:25Z",
+  "backend": "ibm_fez",
+  "backend_num_qubits": 156,
+  "native_2q": "cz",
+  "active_qubits": 36,
+  "quarantined_couplers": [
+    {
+      "edge": [
+        26,
+        27
+      ],
+      "calibrated_2q_error": 0.024724917433938703
+    },
+    {
+      "edge": [
+        21,
+        36
+      ],
+      "calibrated_2q_error": 0.006252784520123705
+    }
+  ],
+  "mirror_sanity_8q_p0": 0.9999999999999989,
+  "lean_verify_ms": 1499.49,
+  "shots": 4096,
+  "forward": {
+    "qiskit_o3_free": {
+      "two_q": 113,
+      "one_q": 252,
+      "rz": 155,
+      "depth": 191,
+      "dead_touches": 0,
+      "fidelity": 0.7149521803839519
+    },
+    "qiskit_o3_pinned": {
+      "two_q": 168,
+      "one_q": 345,
+      "rz": 163,
+      "depth": 150,
+      "dead_touches": 0,
+      "fidelity": 0.3559710333940527
+    },
+    "lean_quantum_jit": {
+      "two_q": 158,
+      "one_q": 320,
+      "rz": 666,
+      "depth": 433,
+      "dead_touches": 0,
+      "fidelity": 0.28061082302003326
+    }
+  },
+  "mirror": {
+    "qiskit_o3_free": {
+      "two_q": 226,
+      "one_q": 504,
+      "rz": 1282,
+      "depth": 715,
+      "dead_touches": 0,
+      "fidelity": 0.5111566202357677
+    },
+    "qiskit_o3_pinned": {
+      "two_q": 336,
+      "one_q": 690,
+      "rz": 1682,
+      "depth": 549,
+      "dead_touches": 0,
+      "fidelity": 0.12671537661563032
+    },
+    "lean_quantum_jit": {
+      "two_q": 316,
+      "one_q": 640,
+      "rz": 2612,
+      "depth": 1295,
+      "dead_touches": 0,
+      "fidelity": 0.07874243399598099
+    }
+  },
+  "job_id": "dcj8i3hkg2os73ekmc40",
+  "hardware_results": {
+    "lean_quantum_jit": {
+      "zero_count": 1,
+      "shots": 4096,
+      "p_zero": 0.000244140625,
+      "p_zero_ci95": [
+        4.309811476352224e-05,
+        0.001381703048862432
+      ],
+      "per_qubit_bit_error": 0.2646959092881944,
+      "unique_bitstrings": 4089
+    },
+    "qiskit_o3_pinned": {
+      "zero_count": 26,
+      "shots": 4096,
+      "p_zero": 0.00634765625,
+      "p_zero_ci95": [
+        0.004335565767430794,
+        0.009284828933522641
+      ],
+      "per_qubit_bit_error": 0.16014268663194445,
+      "unique_bitstrings": 3616
+    },
+    "qiskit_o3_free": {
+      "zero_count": 46,
+      "shots": 4096,
+      "p_zero": 0.01123046875,
+      "p_zero_ci95": [
+        0.008430482383124323,
+        0.014946387147691097
+      ],
+      "per_qubit_bit_error": 0.1397976345486111,
+      "unique_bitstrings": 3568
+    }
+  }
+}

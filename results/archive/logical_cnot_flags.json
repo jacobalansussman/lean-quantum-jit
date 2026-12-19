@@ -1,0 +1,1335 @@
+{
+  "experiment": "Wave M3 Moonshot E \u2014 Verified Transversal Logical CNOT & Flag-Qubit Hook Recovery",
+  "versions": {
+    "stim": "1.16.0",
+    "ldpc": "2.4.1",
+    "ortools": "9.15.6755",
+    "osd_method": "OSD_CS",
+    "e1_osd_order": 4,
+    "e2_osd_order": 5,
+    "bp_max_iter": 30
+  },
+  "elapsed_sec": 2797.88,
+  "schedules": {
+    "healthy_good": {
+      "mode": "good",
+      "status": "OPTIMAL",
+      "cycle_depth_T": 7,
+      "cpsat_solve_ms": 2282.73,
+      "audit": {
+        "cycle_depth_T": 7,
+        "total_cnots": 864,
+        "qubit_collisions": 0,
+        "css_commutation_violations": 0,
+        "x_pure_block_hooks_w3plus": 0,
+        "z_pure_block_hooks_w3plus": 0
+      }
+    },
+    "healthy_bad": {
+      "mode": "bad",
+      "status": "OPTIMAL",
+      "cycle_depth_T": 9,
+      "cpsat_solve_ms": 6948.54,
+      "audit": {
+        "cycle_depth_T": 9,
+        "total_cnots": 864,
+        "qubit_collisions": 0,
+        "css_commutation_violations": 0,
+        "x_pure_block_hooks_w3plus": 72,
+        "z_pure_block_hooks_w3plus": 72
+      }
+    },
+    "dead1_good": {
+      "mode": "good",
+      "status": "OPTIMAL",
+      "cycle_depth_T": 11,
+      "cpsat_solve_ms": 1128.24,
+      "audit": {
+        "cycle_depth_T": 11,
+        "total_cnots": 868,
+        "qubit_collisions": 0,
+        "css_commutation_violations": 0,
+        "x_pure_block_hooks_w3plus": 0,
+        "z_pure_block_hooks_w3plus": 0
+      }
+    },
+    "dead1_bad": {
+      "mode": "bad",
+      "status": "OPTIMAL",
+      "cycle_depth_T": 11,
+      "cpsat_solve_ms": 2500.43,
+      "audit": {
+        "cycle_depth_T": 11,
+        "total_cnots": 868,
+        "qubit_collisions": 0,
+        "css_commutation_violations": 0,
+        "x_pure_block_hooks_w3plus": 79,
+        "z_pure_block_hooks_w3plus": 79
+      }
+    },
+    "dead1_super_bad": {
+      "mode": "super_bad",
+      "status": "OPTIMAL",
+      "cycle_depth_T": 12,
+      "cpsat_solve_ms": 1382.59,
+      "audit": {
+        "cycle_depth_T": 12,
+        "total_cnots": 868,
+        "qubit_collisions": 0,
+        "css_commutation_violations": 0,
+        "x_pure_block_hooks_w3plus": 10,
+        "z_pure_block_hooks_w3plus": 10
+      }
+    }
+  },
+  "experiment_e1_transversal_cnot": {
+    "dem_p002": {
+      "dual_gross_healthy_288_ZZ": {
+        "total_live_data_qubits": 288,
+        "total_active_ancillas": 288,
+        "total_active_physical_qubits": 576,
+        "transversal_cnots": 144,
+        "logical_bell_pairs": 12,
+        "good_dem_p002": {
+          "num_detectors": 648,
+          "num_flag_detectors": 0,
+          "num_observables": 12,
+          "dem_total_mechanisms": 5844,
+          "dem_max_syndrome_degree": 9,
+          "dem_max_unflagged_syndrome_degree": 9,
+          "dem_deg_ge4_total": 1972,
+          "dem_deg_ge4_flagged": 0,
+          "dem_deg_ge4_unflagged": 1972,
+          "dem_deg_ge6_total": 302,
+          "dem_deg_ge6_flagged": 0,
+          "dem_deg_ge6_unflagged": 302
+        },
+        "bad_dem_p002": {
+          "num_detectors": 648,
+          "num_flag_detectors": 0,
+          "num_observables": 12,
+          "dem_total_mechanisms": 5904,
+          "dem_max_syndrome_degree": 18,
+          "dem_max_unflagged_syndrome_degree": 18,
+          "dem_deg_ge4_total": 2160,
+          "dem_deg_ge4_flagged": 0,
+          "dem_deg_ge4_unflagged": 2160,
+          "dem_deg_ge6_total": 1872,
+          "dem_deg_ge6_flagged": 0,
+          "dem_deg_ge6_unflagged": 1872
+        }
+      },
+      "dual_gross_healthy_288_XX": {
+        "total_live_data_qubits": 288,
+        "total_active_ancillas": 288,
+        "total_active_physical_qubits": 576,
+        "transversal_cnots": 144,
+        "logical_bell_pairs": 12,
+        "good_dem_p002": {
+          "num_detectors": 648,
+          "num_flag_detectors": 0,
+          "num_observables": 12,
+          "dem_total_mechanisms": 5820,
+          "dem_max_syndrome_degree": 9,
+          "dem_max_unflagged_syndrome_degree": 9,
+          "dem_deg_ge4_total": 1948,
+          "dem_deg_ge4_flagged": 0,
+          "dem_deg_ge4_unflagged": 1948,
+          "dem_deg_ge6_total": 290,
+          "dem_deg_ge6_flagged": 0,
+          "dem_deg_ge6_unflagged": 290
+        },
+        "bad_dem_p002": {
+          "num_detectors": 648,
+          "num_flag_detectors": 0,
+          "num_observables": 12,
+          "dem_total_mechanisms": 5688,
+          "dem_max_syndrome_degree": 9,
+          "dem_max_unflagged_syndrome_degree": 9,
+          "dem_deg_ge4_total": 1944,
+          "dem_deg_ge4_flagged": 0,
+          "dem_deg_ge4_unflagged": 1944,
+          "dem_deg_ge6_total": 1656,
+          "dem_deg_ge6_flagged": 0,
+          "dem_deg_ge6_unflagged": 1656
+        }
+      },
+      "dual_gross_dead1_286_ZZ": {
+        "total_live_data_qubits": 286,
+        "total_active_ancillas": 284,
+        "total_active_physical_qubits": 570,
+        "transversal_cnots": 143,
+        "logical_bell_pairs": 12,
+        "good_dem_p002": {
+          "num_detectors": 639,
+          "num_flag_detectors": 0,
+          "num_observables": 12,
+          "dem_total_mechanisms": 5851,
+          "dem_max_syndrome_degree": 14,
+          "dem_max_unflagged_syndrome_degree": 14,
+          "dem_deg_ge4_total": 2163,
+          "dem_deg_ge4_flagged": 0,
+          "dem_deg_ge4_unflagged": 2163,
+          "dem_deg_ge6_total": 472,
+          "dem_deg_ge6_flagged": 0,
+          "dem_deg_ge6_unflagged": 472
+        },
+        "bad_dem_p002": {
+          "num_detectors": 639,
+          "num_flag_detectors": 0,
+          "num_observables": 12,
+          "dem_total_mechanisms": 5796,
+          "dem_max_syndrome_degree": 18,
+          "dem_max_unflagged_syndrome_degree": 18,
+          "dem_deg_ge4_total": 2161,
+          "dem_deg_ge4_flagged": 0,
+          "dem_deg_ge4_unflagged": 2161,
+          "dem_deg_ge6_total": 1710,
+          "dem_deg_ge6_flagged": 0,
+          "dem_deg_ge6_unflagged": 1710
+        }
+      },
+      "dual_gross_dead1_286_XX": {
+        "total_live_data_qubits": 286,
+        "total_active_ancillas": 284,
+        "total_active_physical_qubits": 570,
+        "transversal_cnots": 143,
+        "logical_bell_pairs": 12,
+        "good_dem_p002": {
+          "num_detectors": 639,
+          "num_flag_detectors": 0,
+          "num_observables": 12,
+          "dem_total_mechanisms": 5864,
+          "dem_max_syndrome_degree": 14,
+          "dem_max_unflagged_syndrome_degree": 14,
+          "dem_deg_ge4_total": 2155,
+          "dem_deg_ge4_flagged": 0,
+          "dem_deg_ge4_unflagged": 2155,
+          "dem_deg_ge6_total": 436,
+          "dem_deg_ge6_flagged": 0,
+          "dem_deg_ge6_unflagged": 436
+        },
+        "bad_dem_p002": {
+          "num_detectors": 639,
+          "num_flag_detectors": 0,
+          "num_observables": 12,
+          "dem_total_mechanisms": 5916,
+          "dem_max_syndrome_degree": 19,
+          "dem_max_unflagged_syndrome_degree": 19,
+          "dem_deg_ge4_total": 2288,
+          "dem_deg_ge4_flagged": 0,
+          "dem_deg_ge4_unflagged": 2288,
+          "dem_deg_ge6_total": 1809,
+          "dem_deg_ge6_flagged": 0,
+          "dem_deg_ge6_unflagged": 1809
+        }
+      }
+    },
+    "benchmarks": [
+      {
+        "chip": "dual_gross_healthy_288",
+        "total_live_data_qubits": 288,
+        "total_active_ancillas": 288,
+        "total_active_physical_qubits": 576,
+        "logical_bell_pairs": 12,
+        "p": 0.001,
+        "shots_per_basis": 2000,
+        "osd_method": "OSD_CS",
+        "osd_order": 4,
+        "ZZ": {
+          "good": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 80.05,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 20.11
+          },
+          "bad": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 53.65,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 46.19
+          },
+          "bad_over_good_block_ler": 1.0
+        },
+        "XX": {
+          "good": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 79.1,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 19.89
+          },
+          "bad": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 55.1,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 42.4
+          },
+          "bad_over_good_block_ler": 1.0
+        },
+        "bell_12pair_infidelity_bound_good": 0.0,
+        "bell_12pair_infidelity_bound_bad": 0.0,
+        "bell_per_pair_fidelity_lb_good": 1.0,
+        "bell_per_pair_fidelity_lb_bad": 1.0,
+        "bad_over_good_combined_infidelity": 1.0
+      },
+      {
+        "chip": "dual_gross_healthy_288",
+        "total_live_data_qubits": 288,
+        "total_active_ancillas": 288,
+        "total_active_physical_qubits": 576,
+        "logical_bell_pairs": 12,
+        "p": 0.002,
+        "shots_per_basis": 2000,
+        "osd_method": "OSD_CS",
+        "osd_order": 4,
+        "ZZ": {
+          "good": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 54.5,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 45.47
+          },
+          "bad": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 2,
+            "qubit_failures": 14,
+            "block_ler": 0.001,
+            "block_stderr": 0.0007067531393633848,
+            "per_logical_qubit_ler": 0.0005833333333333334,
+            "bp_converged_pct": 23.3,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 79.28
+          },
+          "bad_over_good_block_ler": null
+        },
+        "XX": {
+          "good": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 53.1,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 45.53
+          },
+          "bad": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 24.7,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 69.66
+          },
+          "bad_over_good_block_ler": 1.0
+        },
+        "bell_12pair_infidelity_bound_good": 0.0,
+        "bell_12pair_infidelity_bound_bad": 0.001,
+        "bell_per_pair_fidelity_lb_good": 1.0,
+        "bell_per_pair_fidelity_lb_bad": 0.999417,
+        "bad_over_good_combined_infidelity": null
+      },
+      {
+        "chip": "dual_gross_healthy_288",
+        "total_live_data_qubits": 288,
+        "total_active_ancillas": 288,
+        "total_active_physical_qubits": 576,
+        "logical_bell_pairs": 12,
+        "p": 0.003,
+        "shots_per_basis": 2000,
+        "osd_method": "OSD_CS",
+        "osd_order": 4,
+        "ZZ": {
+          "good": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 34.8,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 63.69
+          },
+          "bad": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 15,
+            "qubit_failures": 96,
+            "block_ler": 0.0075,
+            "block_stderr": 0.0019292161620720473,
+            "per_logical_qubit_ler": 0.004,
+            "bp_converged_pct": 10.0,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 93.97
+          },
+          "bad_over_good_block_ler": null
+        },
+        "XX": {
+          "good": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 31.05,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 67.77
+          },
+          "bad": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 12,
+            "qubit_failures": 64,
+            "block_ler": 0.006,
+            "block_stderr": 0.0017268468374467957,
+            "per_logical_qubit_ler": 0.0026666666666666666,
+            "bp_converged_pct": 11.3,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 83.04
+          },
+          "bad_over_good_block_ler": null
+        },
+        "bell_12pair_infidelity_bound_good": 0.0,
+        "bell_12pair_infidelity_bound_bad": 0.0135,
+        "bell_per_pair_fidelity_lb_good": 1.0,
+        "bell_per_pair_fidelity_lb_bad": 0.993333,
+        "bad_over_good_combined_infidelity": null
+      },
+      {
+        "chip": "dual_gross_healthy_288",
+        "total_live_data_qubits": 288,
+        "total_active_ancillas": 288,
+        "total_active_physical_qubits": 576,
+        "logical_bell_pairs": 12,
+        "p": 0.005,
+        "shots_per_basis": 2000,
+        "osd_method": "OSD_CS",
+        "osd_order": 4,
+        "ZZ": {
+          "good": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 15,
+            "qubit_failures": 79,
+            "block_ler": 0.0075,
+            "block_stderr": 0.0019292161620720473,
+            "per_logical_qubit_ler": 0.0032916666666666667,
+            "bp_converged_pct": 10.3,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 87.1
+          },
+          "bad": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 204,
+            "qubit_failures": 1160,
+            "block_ler": 0.102,
+            "block_stderr": 0.0067674219611311365,
+            "per_logical_qubit_ler": 0.04833333333333333,
+            "bp_converged_pct": 1.55,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 111.71
+          },
+          "bad_over_good_block_ler": 13.6
+        },
+        "XX": {
+          "good": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 25,
+            "qubit_failures": 154,
+            "block_ler": 0.0125,
+            "block_stderr": 0.002484325864293974,
+            "per_logical_qubit_ler": 0.006416666666666667,
+            "bp_converged_pct": 7.8,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 89.38
+          },
+          "bad": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 167,
+            "qubit_failures": 940,
+            "block_ler": 0.0835,
+            "block_stderr": 0.006185780063985464,
+            "per_logical_qubit_ler": 0.03916666666666667,
+            "bp_converged_pct": 1.65,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 98.34
+          },
+          "bad_over_good_block_ler": 6.68
+        },
+        "bell_12pair_infidelity_bound_good": 0.02,
+        "bell_12pair_infidelity_bound_bad": 0.1855,
+        "bell_per_pair_fidelity_lb_good": 0.990292,
+        "bell_per_pair_fidelity_lb_bad": 0.9125,
+        "bad_over_good_combined_infidelity": 9.28
+      },
+      {
+        "chip": "dual_gross_dead1_286",
+        "total_live_data_qubits": 286,
+        "total_active_ancillas": 284,
+        "total_active_physical_qubits": 570,
+        "logical_bell_pairs": 12,
+        "p": 0.001,
+        "shots_per_basis": 2000,
+        "osd_method": "OSD_CS",
+        "osd_order": 4,
+        "ZZ": {
+          "good": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 77.95,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 22.88
+          },
+          "bad": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 49.15,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 50.63
+          },
+          "bad_over_good_block_ler": 1.0
+        },
+        "XX": {
+          "good": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 75.25,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 25.32
+          },
+          "bad": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 44.95,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 61.71
+          },
+          "bad_over_good_block_ler": 1.0
+        },
+        "bell_12pair_infidelity_bound_good": 0.0,
+        "bell_12pair_infidelity_bound_bad": 0.0,
+        "bell_per_pair_fidelity_lb_good": 1.0,
+        "bell_per_pair_fidelity_lb_bad": 1.0,
+        "bad_over_good_combined_infidelity": 1.0
+      },
+      {
+        "chip": "dual_gross_dead1_286",
+        "total_live_data_qubits": 286,
+        "total_active_ancillas": 284,
+        "total_active_physical_qubits": 570,
+        "logical_bell_pairs": 12,
+        "p": 0.002,
+        "shots_per_basis": 2000,
+        "osd_method": "OSD_CS",
+        "osd_order": 4,
+        "ZZ": {
+          "good": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 51.7,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 47.96
+          },
+          "bad": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 3,
+            "qubit_failures": 17,
+            "block_ler": 0.0015,
+            "block_stderr": 0.0008653756409791069,
+            "per_logical_qubit_ler": 0.0007083333333333334,
+            "bp_converged_pct": 22.35,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 76.74
+          },
+          "bad_over_good_block_ler": null
+        },
+        "XX": {
+          "good": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 51.05,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 49.89
+          },
+          "bad": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 1,
+            "qubit_failures": 1,
+            "block_ler": 0.0005,
+            "block_stderr": 0.0004998749843710925,
+            "per_logical_qubit_ler": 4.1666666666666665e-05,
+            "bp_converged_pct": 19.25,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 87.27
+          },
+          "bad_over_good_block_ler": null
+        },
+        "bell_12pair_infidelity_bound_good": 0.0,
+        "bell_12pair_infidelity_bound_bad": 0.002,
+        "bell_per_pair_fidelity_lb_good": 1.0,
+        "bell_per_pair_fidelity_lb_bad": 0.99925,
+        "bad_over_good_combined_infidelity": null
+      },
+      {
+        "chip": "dual_gross_dead1_286",
+        "total_live_data_qubits": 286,
+        "total_active_ancillas": 284,
+        "total_active_physical_qubits": 570,
+        "logical_bell_pairs": 12,
+        "p": 0.003,
+        "shots_per_basis": 2000,
+        "osd_method": "OSD_CS",
+        "osd_order": 4,
+        "ZZ": {
+          "good": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 33.55,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 65.72
+          },
+          "bad": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 9,
+            "qubit_failures": 46,
+            "block_ler": 0.0045,
+            "block_stderr": 0.0014966211945579282,
+            "per_logical_qubit_ler": 0.0019166666666666666,
+            "bp_converged_pct": 10.45,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 90.57
+          },
+          "bad_over_good_block_ler": null
+        },
+        "XX": {
+          "good": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 28.05,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 71.36
+          },
+          "bad": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 11,
+            "qubit_failures": 64,
+            "block_ler": 0.0055,
+            "block_stderr": 0.0016537457482938543,
+            "per_logical_qubit_ler": 0.0026666666666666666,
+            "bp_converged_pct": 8.25,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 98.97
+          },
+          "bad_over_good_block_ler": null
+        },
+        "bell_12pair_infidelity_bound_good": 0.0,
+        "bell_12pair_infidelity_bound_bad": 0.01,
+        "bell_per_pair_fidelity_lb_good": 1.0,
+        "bell_per_pair_fidelity_lb_bad": 0.995417,
+        "bad_over_good_combined_infidelity": null
+      },
+      {
+        "chip": "dual_gross_dead1_286",
+        "total_live_data_qubits": 286,
+        "total_active_ancillas": 284,
+        "total_active_physical_qubits": 570,
+        "logical_bell_pairs": 12,
+        "p": 0.005,
+        "shots_per_basis": 2000,
+        "osd_method": "OSD_CS",
+        "osd_order": 4,
+        "ZZ": {
+          "good": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 35,
+            "qubit_failures": 187,
+            "block_ler": 0.0175,
+            "block_stderr": 0.002932042803234632,
+            "per_logical_qubit_ler": 0.007791666666666666,
+            "bp_converged_pct": 8.6,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 89.73
+          },
+          "bad": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 143,
+            "qubit_failures": 832,
+            "block_ler": 0.0715,
+            "block_stderr": 0.005761412587204634,
+            "per_logical_qubit_ler": 0.034666666666666665,
+            "bp_converged_pct": 1.5,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 106.68
+          },
+          "bad_over_good_block_ler": 4.09
+        },
+        "XX": {
+          "good": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 53,
+            "qubit_failures": 295,
+            "block_ler": 0.0265,
+            "block_stderr": 0.0035915003828483716,
+            "per_logical_qubit_ler": 0.012291666666666666,
+            "bp_converged_pct": 5.55,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 94.14
+          },
+          "bad": {
+            "shots": 2000,
+            "k_logical": 12,
+            "block_failures": 199,
+            "qubit_failures": 1106,
+            "block_ler": 0.0995,
+            "block_stderr": 0.006693270874542581,
+            "per_logical_qubit_ler": 0.04608333333333333,
+            "bp_converged_pct": 0.75,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 116.69
+          },
+          "bad_over_good_block_ler": 3.75
+        },
+        "bell_12pair_infidelity_bound_good": 0.044,
+        "bell_12pair_infidelity_bound_bad": 0.171,
+        "bell_per_pair_fidelity_lb_good": 0.979917,
+        "bell_per_pair_fidelity_lb_bad": 0.91925,
+        "bad_over_good_combined_infidelity": 3.89
+      }
+    ]
+  },
+  "experiment_e2_flag_recovery": {
+    "super_x_indices": [
+      69,
+      70
+    ],
+    "dem_p002": {
+      "dead1_bad_unflagged": {
+        "num_detectors": 355,
+        "num_flag_detectors": 0,
+        "num_observables": 12,
+        "dem_total_mechanisms": 3047,
+        "dem_max_syndrome_degree": 12,
+        "dem_max_unflagged_syndrome_degree": 12,
+        "dem_deg_ge4_total": 969,
+        "dem_deg_ge4_flagged": 0,
+        "dem_deg_ge4_unflagged": 969,
+        "dem_deg_ge6_total": 884,
+        "dem_deg_ge6_flagged": 0,
+        "dem_deg_ge6_unflagged": 884,
+        "num_flag_qubits": 0
+      },
+      "dead1_bad_with_super_flags": {
+        "num_detectors": 363,
+        "num_flag_detectors": 8,
+        "num_observables": 12,
+        "dem_total_mechanisms": 3071,
+        "dem_max_syndrome_degree": 12,
+        "dem_max_unflagged_syndrome_degree": 10,
+        "dem_deg_ge4_total": 969,
+        "dem_deg_ge4_flagged": 56,
+        "dem_deg_ge4_unflagged": 913,
+        "dem_deg_ge6_total": 884,
+        "dem_deg_ge6_flagged": 56,
+        "dem_deg_ge6_unflagged": 828,
+        "num_flag_qubits": 2
+      },
+      "dead1_bad_with_all_flags": {
+        "num_detectors": 639,
+        "num_flag_detectors": 284,
+        "num_observables": 12,
+        "dem_total_mechanisms": 3899,
+        "dem_max_syndrome_degree": 12,
+        "dem_max_unflagged_syndrome_degree": 4,
+        "dem_deg_ge4_total": 993,
+        "dem_deg_ge4_flagged": 908,
+        "dem_deg_ge4_unflagged": 85,
+        "dem_deg_ge6_total": 884,
+        "dem_deg_ge6_flagged": 884,
+        "dem_deg_ge6_unflagged": 0,
+        "num_flag_qubits": 71
+      },
+      "dead1_super_bad_unflagged": {
+        "num_detectors": 355,
+        "num_flag_detectors": 0,
+        "num_observables": 12,
+        "dem_total_mechanisms": 3047,
+        "dem_max_syndrome_degree": 12,
+        "dem_max_unflagged_syndrome_degree": 12,
+        "dem_deg_ge4_total": 969,
+        "dem_deg_ge4_flagged": 0,
+        "dem_deg_ge4_unflagged": 969,
+        "dem_deg_ge6_total": 116,
+        "dem_deg_ge6_flagged": 0,
+        "dem_deg_ge6_unflagged": 116,
+        "num_flag_qubits": 0
+      },
+      "dead1_super_bad_with_2flags": {
+        "num_detectors": 363,
+        "num_flag_detectors": 8,
+        "num_observables": 12,
+        "dem_total_mechanisms": 3071,
+        "dem_max_syndrome_degree": 12,
+        "dem_max_unflagged_syndrome_degree": 6,
+        "dem_deg_ge4_total": 969,
+        "dem_deg_ge4_flagged": 56,
+        "dem_deg_ge4_unflagged": 913,
+        "dem_deg_ge6_total": 116,
+        "dem_deg_ge6_flagged": 48,
+        "dem_deg_ge6_unflagged": 68,
+        "num_flag_qubits": 2
+      },
+      "dead1_good_cpsat": {
+        "num_detectors": 355,
+        "num_flag_detectors": 0,
+        "num_observables": 12,
+        "dem_total_mechanisms": 3047,
+        "dem_max_syndrome_degree": 8,
+        "dem_max_unflagged_syndrome_degree": 8,
+        "dem_deg_ge4_total": 969,
+        "dem_deg_ge4_flagged": 0,
+        "dem_deg_ge4_unflagged": 969,
+        "dem_deg_ge6_total": 108,
+        "dem_deg_ge6_flagged": 0,
+        "dem_deg_ge6_unflagged": 108,
+        "num_flag_qubits": 0
+      }
+    },
+    "benchmarks": [
+      {
+        "p": 0.001,
+        "rounds": 4,
+        "shots": 3000,
+        "osd_method": "OSD_CS",
+        "osd_order": 5,
+        "variants": {
+          "dead1_bad_unflagged": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 74.13,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 12.95,
+            "num_flag_qubits": 0
+          },
+          "dead1_bad_with_super_flags": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 70.93,
+            "flag_triggered_shot_pct": 5.23,
+            "decode_sec": 14.16,
+            "num_flag_qubits": 2
+          },
+          "dead1_bad_with_all_flags": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 65.6,
+            "flag_triggered_shot_pct": 75.6,
+            "decode_sec": 25.74,
+            "num_flag_qubits": 71
+          },
+          "dead1_super_bad_unflagged": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 94.83,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 2.69,
+            "num_flag_qubits": 0
+          },
+          "dead1_super_bad_with_2flags": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 95.7,
+            "flag_triggered_shot_pct": 5.0,
+            "decode_sec": 2.73,
+            "num_flag_qubits": 2
+          },
+          "dead1_good_cpsat": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 96.77,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 2.27,
+            "num_flag_qubits": 0
+          }
+        },
+        "ratios": {
+          "bad_unflagged_over_bad_with_all_flags": 1.0,
+          "super_bad_unflagged_over_super_bad_with_2flags": 1.0,
+          "bad_unflagged_over_good_cpsat": 1.0
+        }
+      },
+      {
+        "p": 0.002,
+        "rounds": 4,
+        "shots": 3000,
+        "osd_method": "OSD_CS",
+        "osd_order": 5,
+        "variants": {
+          "dead1_bad_unflagged": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 51.3,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 22.66,
+            "num_flag_qubits": 0
+          },
+          "dead1_bad_with_super_flags": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 2,
+            "qubit_failures": 9,
+            "block_ler": 0.0006666666666666666,
+            "block_stderr": 0.00047124735975289457,
+            "per_logical_qubit_ler": 0.00025,
+            "bp_converged_pct": 52.8,
+            "flag_triggered_shot_pct": 11.47,
+            "decode_sec": 23.4,
+            "num_flag_qubits": 2
+          },
+          "dead1_bad_with_all_flags": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 1,
+            "qubit_failures": 2,
+            "block_ler": 0.0003333333333333333,
+            "block_stderr": 0.0003332777731473764,
+            "per_logical_qubit_ler": 5.555555555555556e-05,
+            "bp_converged_pct": 41.5,
+            "flag_triggered_shot_pct": 94.23,
+            "decode_sec": 41.8,
+            "num_flag_qubits": 71
+          },
+          "dead1_super_bad_unflagged": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 1,
+            "qubit_failures": 8,
+            "block_ler": 0.0003333333333333333,
+            "block_stderr": 0.0003332777731473764,
+            "per_logical_qubit_ler": 0.00022222222222222223,
+            "bp_converged_pct": 87.87,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 5.74,
+            "num_flag_qubits": 0
+          },
+          "dead1_super_bad_with_2flags": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 87.73,
+            "flag_triggered_shot_pct": 10.9,
+            "decode_sec": 6.22,
+            "num_flag_qubits": 2
+          },
+          "dead1_good_cpsat": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 90.1,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 4.75,
+            "num_flag_qubits": 0
+          }
+        },
+        "ratios": {
+          "bad_unflagged_over_bad_with_all_flags": 0.0,
+          "super_bad_unflagged_over_super_bad_with_2flags": null,
+          "bad_unflagged_over_good_cpsat": 1.0
+        }
+      },
+      {
+        "p": 0.003,
+        "rounds": 4,
+        "shots": 3000,
+        "osd_method": "OSD_CS",
+        "osd_order": 5,
+        "variants": {
+          "dead1_bad_unflagged": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 4,
+            "qubit_failures": 22,
+            "block_ler": 0.0013333333333333333,
+            "block_stderr": 0.0006662220739752263,
+            "per_logical_qubit_ler": 0.0006111111111111111,
+            "bp_converged_pct": 36.27,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 30.64,
+            "num_flag_qubits": 0
+          },
+          "dead1_bad_with_super_flags": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 6,
+            "qubit_failures": 28,
+            "block_ler": 0.002,
+            "block_stderr": 0.0008156796756897485,
+            "per_logical_qubit_ler": 0.0007777777777777777,
+            "bp_converged_pct": 36.27,
+            "flag_triggered_shot_pct": 15.8,
+            "decode_sec": 30.52,
+            "num_flag_qubits": 2
+          },
+          "dead1_bad_with_all_flags": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 3,
+            "qubit_failures": 11,
+            "block_ler": 0.001,
+            "block_stderr": 0.0005770615218501404,
+            "per_logical_qubit_ler": 0.00030555555555555555,
+            "bp_converged_pct": 27.1,
+            "flag_triggered_shot_pct": 98.8,
+            "decode_sec": 51.86,
+            "num_flag_qubits": 71
+          },
+          "dead1_super_bad_unflagged": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 76.9,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 10.68,
+            "num_flag_qubits": 0
+          },
+          "dead1_super_bad_with_2flags": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 0,
+            "qubit_failures": 0,
+            "block_ler": 0.0,
+            "block_stderr": 0.0,
+            "per_logical_qubit_ler": 0.0,
+            "bp_converged_pct": 77.2,
+            "flag_triggered_shot_pct": 15.9,
+            "decode_sec": 10.34,
+            "num_flag_qubits": 2
+          },
+          "dead1_good_cpsat": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 1,
+            "qubit_failures": 3,
+            "block_ler": 0.0003333333333333333,
+            "block_stderr": 0.0003332777731473764,
+            "per_logical_qubit_ler": 8.333333333333333e-05,
+            "bp_converged_pct": 79.53,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 9.6,
+            "num_flag_qubits": 0
+          }
+        },
+        "ratios": {
+          "bad_unflagged_over_bad_with_all_flags": 1.33,
+          "super_bad_unflagged_over_super_bad_with_2flags": 1.0,
+          "bad_unflagged_over_good_cpsat": 4.0
+        }
+      },
+      {
+        "p": 0.005,
+        "rounds": 4,
+        "shots": 3000,
+        "osd_method": "OSD_CS",
+        "osd_order": 5,
+        "variants": {
+          "dead1_bad_unflagged": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 119,
+            "qubit_failures": 633,
+            "block_ler": 0.03966666666666667,
+            "block_stderr": 0.0035633889404246546,
+            "per_logical_qubit_ler": 0.017583333333333333,
+            "bp_converged_pct": 16.47,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 41.07,
+            "num_flag_qubits": 0
+          },
+          "dead1_bad_with_super_flags": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 117,
+            "qubit_failures": 666,
+            "block_ler": 0.039,
+            "block_stderr": 0.0035345438178073277,
+            "per_logical_qubit_ler": 0.0185,
+            "bp_converged_pct": 16.4,
+            "flag_triggered_shot_pct": 24.83,
+            "decode_sec": 41.93,
+            "num_flag_qubits": 2
+          },
+          "dead1_bad_with_all_flags": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 76,
+            "qubit_failures": 438,
+            "block_ler": 0.025333333333333333,
+            "block_stderr": 0.002868888028229495,
+            "per_logical_qubit_ler": 0.012166666666666666,
+            "bp_converged_pct": 11.2,
+            "flag_triggered_shot_pct": 99.97,
+            "decode_sec": 65.93,
+            "num_flag_qubits": 71
+          },
+          "dead1_super_bad_unflagged": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 20,
+            "qubit_failures": 109,
+            "block_ler": 0.006666666666666667,
+            "block_stderr": 0.0014857346355952692,
+            "per_logical_qubit_ler": 0.0030277777777777777,
+            "bp_converged_pct": 52.33,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 21.59,
+            "num_flag_qubits": 0
+          },
+          "dead1_super_bad_with_2flags": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 23,
+            "qubit_failures": 123,
+            "block_ler": 0.007666666666666666,
+            "block_stderr": 0.0015924707102370713,
+            "per_logical_qubit_ler": 0.003416666666666667,
+            "bp_converged_pct": 50.87,
+            "flag_triggered_shot_pct": 23.73,
+            "decode_sec": 22.31,
+            "num_flag_qubits": 2
+          },
+          "dead1_good_cpsat": {
+            "shots": 3000,
+            "k_logical": 12,
+            "block_failures": 17,
+            "qubit_failures": 91,
+            "block_ler": 0.005666666666666667,
+            "block_stderr": 0.0013704689654221234,
+            "per_logical_qubit_ler": 0.0025277777777777777,
+            "bp_converged_pct": 52.77,
+            "flag_triggered_shot_pct": 0.0,
+            "decode_sec": 21.29,
+            "num_flag_qubits": 0
+          }
+        },
+        "ratios": {
+          "bad_unflagged_over_bad_with_all_flags": 1.57,
+          "super_bad_unflagged_over_super_bad_with_2flags": 0.87,
+          "bad_unflagged_over_good_cpsat": 7.0
+        }
+      }
+    ]
+  },
+  "lean4_verification": {
+    "file": "lean/QuantumJIT/LogicalSurgery.lean",
+    "lean_version": "4.20.0",
+    "host": "cloud VM (8 vCPU, Intel Xeon @ 2.20 GHz)",
+    "build_command": "lake build QuantumJIT.LogicalSurgery",
+    "build_status": "PASSED (0 errors, 0 warnings, 0 sorry, 0 native_decide, 0 Mathlib)",
+    "clean_build_timing_5_runs_ms": [
+      8079.52,
+      8376.16,
+      8175.24,
+      8174.65,
+      8379.72
+    ],
+    "median_ms": 8175.24,
+    "mean_ms": 8237.06,
+    "min_ms": 8079.52,
+    "max_ms": 8379.72,
+    "axioms_audit": {
+      "sorryAx_present": false,
+      "ofReduceBool_present": false,
+      "trustCompiler_present": false,
+      "theorems": {
+        "QuantumJIT.transversalCNOT_maps_X_block1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QuantumJIT.transversalCNOT_maps_Z_block2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QuantumJIT.transversalCNOT_preserves_X_block2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QuantumJIT.transversalCNOT_preserves_Z_block1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QuantumJIT.transversalCNOT_preserves_CSS_and_creates_Bell": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QuantumJIT.transversalCNOT_single_fault_no_intrablock_spread": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QuantumJIT.DualGrossDead1Transversal286.gross_dead1_143_algebraic_valid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QuantumJIT.DualGrossDead1Transversal286.gross_dead1_286_transversalCNOT_verified": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QuantumJIT.GrossDead1Flagged146.unflagged_bad_super_fails_hook_check": [],
+        "QuantumJIT.GrossDead1Flagged146.flagged_super_measures_same_stabilizer": [
+          "propext",
+          "Quot.sound"
+        ],
+        "QuantumJIT.GrossDead1Flagged146.flagged_super_catches_every_bad_hook": [],
+        "QuantumJIT.GrossDead1Flagged146.flagged_super_midpoint_hook_witness": [],
+        "QuantumJIT.GrossDead1Flagged146.flagged_superX_verified": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1504 @@
+{
+  "environment": {
+    "host": "cloud VM (8 vCPU, Intel Xeon @ 2.20 GHz)",
+    "lean_version": "4.20.0",
+    "python_version": "3.13.18",
+    "qiskit_version": "2.6.3",
+    "qiskit_ibm_runtime_version": "0.53.0",
+    "pygridsynth": "installed (exact Ross-Selinger synthesis)",
+    "mathlib": false,
+    "sorry_count": 0,
+    "native_decide_count": 0
+  },
+  "lean_modules": {
+    "QuantumJIT.EndToEndApprox": {
+      "file": "lean/QuantumJIT/EndToEndApprox.lean",
+      "build_status": "PASS",
+      "build_time_s": 1.583,
+      "mathlib": false,
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "warnings": 0,
+      "axioms": {
+        "QuantumJIT.EndToEndApprox.e2e_approx_permuted_sound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "QuantumJIT.EndToEndApprox.cert_127q_e2e_ising_qft": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "concrete_cert": "127-qubit IBM Eagle Trotterized Ising + QFT (eps_total <= 10^-5 AND hardwareValidFast liveEagle143Packed routed127 = true)"
+    },
+    "QuantumJIT.CrossISA": {
+      "file": "lean/QuantumJIT/CrossISA.lean",
+      "build_status": "PASS",
+      "build_time_s": 8.894,
+      "mathlib": false,
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "warnings": 0,
+      "axioms": {
+        "QuantumJIT.CrossISA.cx_to_ecr_exact": [
+          "propext",
+          "Quot.sound"
+        ],
+        "QuantumJIT.CrossISA.ecr_to_cx_exact": [
+          "propext",
+          "Quot.sound"
+        ],
+        "QuantumJIT.CrossISA.h_cx_h_eq_cz": [
+          "propext",
+          "Quot.sound"
+        ],
+        "QuantumJIT.CrossISA.rzz_native_equiv_zz_gadget": [
+          "propext",
+          "Quot.sound"
+        ],
+        "QuantumJIT.CrossISA.cross_isa_3way_equiv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QuantumJIT.CrossISA.cert_100q_cross_isa_3way": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QuantumJIT.CrossISA.qaoa100_2q_counts_verified": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "concrete_cert": "100-qubit QAOA/Trotter 3-way Cross-ISA equivalence (198 Eagle ECR == 198 Heron CZ == 99 Quantinuum RZZ)"
+    }
+  },
+  "summary": {
+    "pillar_c_e2e_certs_verified": 9,
+    "pillar_c_e2e_certs_total": 9,
+    "pillar_c_all_spectral_norms_le_eps": true,
+    "pillar_c_total_dead_coupler_touches": 0,
+    "pillar_c_lean_verify_s_min": 5.868,
+    "pillar_c_lean_verify_s_max": 9.159,
+    "pillar_d_cross_isa_certs_verified": 16,
+    "pillar_d_cross_isa_certs_total": 16,
+    "pillar_d_lean_verify_s_min": 0.557,
+    "pillar_d_lean_verify_s_max": 2.069,
+    "pillar_d_mean_2q_reduction_eagle_to_quantinuum_x": 3.13,
+    "pillar_d_max_2q_reduction_eagle_to_quantinuum_x": 4.04,
+    "pillar_d_127q_qaoa_fidelity": {
+      "ibm_eagle_ecr": 0.0048826013315688595,
+      "ibm_heron_cz": 0.09882068045810344,
+      "quantinuum_h2_rzz": 0.8000436780380179
+    }
+  },
+  "pillar_c": {
+    "gridsynth_precision_sweep": [
+      {
+        "angle_name": "Ising_theta_0.137",
+        "theta_rad": 0.137,
+        "eps_target": "1e-5",
+        "eps_exp": 5,
+        "raw_gates": 132,
+        "t_count_raw": 52,
+        "t_count_after_1q_compress": 52,
+        "spectral_norm_exact": 2.697604141536667e-06,
+        "spectral_norm_proj": 2.6976041398002446e-06,
+        "verified_le_eps": true,
+        "synth_time_ms": 46.26
+      },
+      {
+        "angle_name": "Ising_theta_0.137",
+        "theta_rad": 0.137,
+        "eps_target": "1e-7",
+        "eps_exp": 7,
+        "raw_gates": 176,
+        "t_count_raw": 70,
+        "t_count_after_1q_compress": 70,
+        "spectral_norm_exact": 4.721736449511928e-08,
+        "spectral_norm_proj": 4.721736149820925e-08,
+        "verified_le_eps": true,
+        "synth_time_ms": 58.41
+      },
+      {
+        "angle_name": "Ising_theta_0.137",
+        "theta_rad": 0.137,
+        "eps_target": "1e-9",
+        "eps_exp": 9,
+        "raw_gates": 231,
+        "t_count_raw": 92,
+        "t_count_after_1q_compress": 92,
+        "spectral_norm_exact": 4.06036346732121e-10,
+        "spectral_norm_proj": 4.0603295012715684e-10,
+        "verified_le_eps": true,
+        "synth_time_ms": 76.18
+      },
+      {
+        "angle_name": "QAOA_gamma_0.42",
+        "theta_rad": 0.42,
+        "eps_target": "1e-5",
+        "eps_exp": 5,
+        "raw_gates": 131,
+        "t_count_raw": 52,
+        "t_count_after_1q_compress": 52,
+        "spectral_norm_exact": 4.522911745381773e-06,
+        "spectral_norm_proj": 4.522911743678634e-06,
+        "verified_le_eps": true,
+        "synth_time_ms": 43.86
+      },
+      {
+        "angle_name": "QAOA_gamma_0.42",
+        "theta_rad": 0.42,
+        "eps_target": "1e-7",
+        "eps_exp": 7,
+        "raw_gates": 172,
+        "t_count_raw": 70,
+        "t_count_after_1q_compress": 70,
+        "spectral_norm_exact": 3.1714393022692236e-08,
+        "spectral_norm_proj": 3.1714389828522376e-08,
+        "verified_le_eps": true,
+        "synth_time_ms": 60.61
+      },
+      {
+        "angle_name": "QAOA_gamma_0.42",
+        "theta_rad": 0.42,
+        "eps_target": "1e-9",
+        "eps_exp": 9,
+        "raw_gates": 234,
+        "t_count_raw": 94,
+        "t_count_after_1q_compress": 94,
+        "spectral_norm_exact": 3.655744336867057e-10,
+        "spectral_norm_proj": 3.655707458277385e-10,
+        "verified_le_eps": true,
+        "synth_time_ms": 81.07
+      },
+      {
+        "angle_name": "QAOA_beta_0.27",
+        "theta_rad": 0.27,
+        "eps_target": "1e-5",
+        "eps_exp": 5,
+        "raw_gates": 131,
+        "t_count_raw": 52,
+        "t_count_after_1q_compress": 52,
+        "spectral_norm_exact": 2.877366611497152e-06,
+        "spectral_norm_proj": 2.8773666090910002e-06,
+        "verified_le_eps": true,
+        "synth_time_ms": 50.08
+      },
+      {
+        "angle_name": "QAOA_beta_0.27",
+        "theta_rad": 0.27,
+        "eps_target": "1e-7",
+        "eps_exp": 7,
+        "raw_gates": 181,
+        "t_count_raw": 72,
+        "t_count_after_1q_compress": 72,
+        "spectral_norm_exact": 1.764454382377102e-08,
+        "spectral_norm_proj": 1.764454095943718e-08,
+        "verified_le_eps": true,
+        "synth_time_ms": 62.74
+      },
+      {
+        "angle_name": "QAOA_beta_0.27",
+        "theta_rad": 0.27,
+        "eps_target": "1e-9",
+        "eps_exp": 9,
+        "raw_gates": 226,
+        "t_count_raw": 88,
+        "t_count_after_1q_compress": 88,
+        "spectral_norm_exact": 4.3543101785654395e-10,
+        "spectral_norm_proj": 4.354271644164879e-10,
+        "verified_le_eps": true,
+        "synth_time_ms": 71.93
+      },
+      {
+        "angle_name": "QFT_pi_over_16",
+        "theta_rad": 0.19634954,
+        "eps_target": "1e-5",
+        "eps_exp": 5,
+        "raw_gates": 126,
+        "t_count_raw": 52,
+        "t_count_after_1q_compress": 52,
+        "spectral_norm_exact": 3.7743397007338126e-06,
+        "spectral_norm_proj": 3.774339699150332e-06,
+        "verified_le_eps": true,
+        "synth_time_ms": 51.56
+      },
+      {
+        "angle_name": "QFT_pi_over_16",
+        "theta_rad": 0.19634954,
+        "eps_target": "1e-7",
+        "eps_exp": 7,
+        "raw_gates": 179,
+        "t_count_raw": 70,
+        "t_count_after_1q_compress": 70,
+        "spectral_norm_exact": 4.8697555633306574e-08,
+        "spectral_norm_proj": 4.8697552964719255e-08,
+        "verified_le_eps": true,
+        "synth_time_ms": 64.91
+      },
+      {
+        "angle_name": "QFT_pi_over_16",
+        "theta_rad": 0.19634954,
+        "eps_target": "1e-9",
+        "eps_exp": 9,
+        "raw_gates": 240,
+        "t_count_raw": 94,
+        "t_count_after_1q_compress": 94,
+        "spectral_norm_exact": 2.740022517438948e-10,
+        "spectral_norm_proj": 2.7399824775440486e-10,
+        "verified_le_eps": true,
+        "synth_time_ms": 88.77
+      },
+      {
+        "angle_name": "QFT_pi_over_32",
+        "theta_rad": 0.09817477,
+        "eps_target": "1e-5",
+        "eps_exp": 5,
+        "raw_gates": 129,
+        "t_count_raw": 52,
+        "t_count_after_1q_compress": 52,
+        "spectral_norm_exact": 2.2037939826411438e-06,
+        "spectral_norm_proj": 2.203793980679439e-06,
+        "verified_le_eps": true,
+        "synth_time_ms": 43.48
+      },
+      {
+        "angle_name": "QFT_pi_over_32",
+        "theta_rad": 0.09817477,
+        "eps_target": "1e-7",
+        "eps_exp": 7,
+        "raw_gates": 187,
+        "t_count_raw": 74,
+        "t_count_after_1q_compress": 74,
+        "spectral_norm_exact": 4.731012569462353e-08,
+        "spectral_norm_proj": 4.7310122379255234e-08,
+        "verified_le_eps": true,
+        "synth_time_ms": 65.39
+      },
+      {
+        "angle_name": "QFT_pi_over_32",
+        "theta_rad": 0.09817477,
+        "eps_target": "1e-9",
+        "eps_exp": 9,
+        "raw_gates": 233,
+        "t_count_raw": 94,
+        "t_count_after_1q_compress": 94,
+        "spectral_norm_exact": 2.9069705249072295e-10,
+        "spectral_norm_proj": 2.906925075663481e-10,
+        "verified_le_eps": true,
+        "synth_time_ms": 74.58
+      },
+      {
+        "angle_name": "QFT_pi_over_64",
+        "theta_rad": 0.04908739,
+        "eps_target": "1e-5",
+        "eps_exp": 5,
+        "raw_gates": 138,
+        "t_count_raw": 54,
+        "t_count_after_1q_compress": 54,
+        "spectral_norm_exact": 3.7603092634190866e-06,
+        "spectral_norm_proj": 3.7603092611919125e-06,
+        "verified_le_eps": true,
+        "synth_time_ms": 51.24
+      },
+      {
+        "angle_name": "QFT_pi_over_64",
+        "theta_rad": 0.04908739,
+        "eps_target": "1e-7",
+        "eps_exp": 7,
+        "raw_gates": 188,
+        "t_count_raw": 74,
+        "t_count_after_1q_compress": 74,
+        "spectral_norm_exact": 1.6723449164766054e-08,
+        "spectral_norm_proj": 1.6723446743030967e-08,
+        "verified_le_eps": true,
+        "synth_time_ms": 52.48
+      },
+      {
+        "angle_name": "QFT_pi_over_64",
+        "theta_rad": 0.04908739,
+        "eps_target": "1e-9",
+        "eps_exp": 9,
+        "raw_gates": 234,
+        "t_count_raw": 92,
+        "t_count_after_1q_compress": 92,
+        "spectral_norm_exact": 3.869406488486387e-10,
+        "spectral_norm_proj": 3.869368970743028e-10,
+        "verified_le_eps": true,
+        "synth_time_ms": 69.05
+      }
+    ],
+    "e2e_pipeline_runs": [
+      {
+        "scenario_id": "E2ECert_0_sherbrooke_50q_ising_trotter_e7",
+        "backend": "fake_sherbrooke",
+        "backend_qubits": 127,
+        "active_qubits": 50,
+        "benchmark": "ising_trotter",
+        "dead_couplers": [
+          [
+            2,
+            3
+          ],
+          [
+            21,
+            22
+          ],
+          [
+            28,
+            35
+          ]
+        ],
+        "eps_per_gate": "1e-7",
+        "eps_budget_target": "1e-5",
+        "num_synthesized_rz": 27,
+        "certified_cum_budget_rational": "27 / 10^7",
+        "certified_cum_budget_float": 2.7e-06,
+        "actual_numeric_sum_spectral_norm": 1.2748688413682198e-06,
+        "max_single_gate_spectral_norm": 4.721736449511928e-08,
+        "t_count_before_stage2": 1914,
+        "t_count_after_stage2": 1914,
+        "t_count_saved": 0,
+        "ct_gates_before_stage2": 4800,
+        "ct_gates_after_stage2": 4752,
+        "stage2_verified_rewrites": 24,
+        "orig_2q_gates": 30,
+        "routed_2q_gates": 141,
+        "swaps_inserted": 37,
+        "dead_coupler_touches": 0,
+        "synth_time_ms": 69.07,
+        "route_time_ms": 5.72,
+        "lean_verified": true,
+        "lean_verify_s": 6.465,
+        "lean_axioms": [
+          "'QuantumJIT.E2ECert_0_sherbrooke_50q_ising_trotter_e7.e2e_verified_cert' depends on axioms: [propext, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "E2ECert_1_sherbrooke_127q_ising_trotter_e7",
+        "backend": "fake_sherbrooke",
+        "backend_qubits": 127,
+        "active_qubits": 127,
+        "benchmark": "ising_trotter",
+        "dead_couplers": [
+          [
+            2,
+            3
+          ],
+          [
+            31,
+            32
+          ],
+          [
+            55,
+            68
+          ]
+        ],
+        "eps_per_gate": "1e-7",
+        "eps_budget_target": "1e-5",
+        "num_synthesized_rz": 35,
+        "certified_cum_budget_rational": "35 / 10^7",
+        "certified_cum_budget_float": 3.5e-06,
+        "actual_numeric_sum_spectral_norm": 1.6526077573291732e-06,
+        "max_single_gate_spectral_norm": 4.721736449511928e-08,
+        "t_count_before_stage2": 2490,
+        "t_count_after_stage2": 2490,
+        "t_count_saved": 0,
+        "ct_gates_before_stage2": 6224,
+        "ct_gates_after_stage2": 6176,
+        "stage2_verified_rewrites": 24,
+        "orig_2q_gates": 46,
+        "routed_2q_gates": 136,
+        "swaps_inserted": 30,
+        "dead_coupler_touches": 0,
+        "synth_time_ms": 10.37,
+        "route_time_ms": 8.09,
+        "lean_verified": true,
+        "lean_verify_s": 8.321,
+        "lean_axioms": [
+          "'QuantumJIT.E2ECert_1_sherbrooke_127q_ising_trotter_e7.e2e_verified_cert' depends on axioms: [propext, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "E2ECert_2_sherbrooke_127q_ising_trotter_e9",
+        "backend": "fake_sherbrooke",
+        "backend_qubits": 127,
+        "active_qubits": 127,
+        "benchmark": "ising_trotter",
+        "dead_couplers": [
+          [
+            2,
+            3
+          ],
+          [
+            31,
+            32
+          ],
+          [
+            55,
+            68
+          ]
+        ],
+        "eps_per_gate": "1e-9",
+        "eps_budget_target": "1e-7",
+        "num_synthesized_rz": 35,
+        "certified_cum_budget_rational": "35 / 10^9",
+        "certified_cum_budget_float": 3.5e-08,
+        "actual_numeric_sum_spectral_norm": 1.4211272135624245e-08,
+        "max_single_gate_spectral_norm": 4.06036346732121e-10,
+        "t_count_before_stage2": 3260,
+        "t_count_after_stage2": 3260,
+        "t_count_saved": 0,
+        "ct_gates_before_stage2": 8149,
+        "ct_gates_after_stage2": 8114,
+        "stage2_verified_rewrites": 35,
+        "orig_2q_gates": 46,
+        "routed_2q_gates": 136,
+        "swaps_inserted": 30,
+        "dead_coupler_touches": 0,
+        "synth_time_ms": 96.99,
+        "route_time_ms": 10.03,
+        "lean_verified": true,
+        "lean_verify_s": 9.159,
+        "lean_axioms": [
+          "'QuantumJIT.E2ECert_2_sherbrooke_127q_ising_trotter_e9.e2e_verified_cert' depends on axioms: [propext, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "E2ECert_3_sherbrooke_127q_qaoa_042_e7",
+        "backend": "fake_sherbrooke",
+        "backend_qubits": 127,
+        "active_qubits": 127,
+        "benchmark": "qaoa_042",
+        "dead_couplers": [
+          [
+            2,
+            3
+          ],
+          [
+            31,
+            32
+          ],
+          [
+            55,
+            68
+          ]
+        ],
+        "eps_per_gate": "1e-7",
+        "eps_budget_target": "1e-5",
+        "num_synthesized_rz": 37,
+        "certified_cum_budget_rational": "37 / 10^7",
+        "certified_cum_budget_float": 3.6999999999999997e-06,
+        "actual_numeric_sum_spectral_norm": 9.48314954656874e-07,
+        "max_single_gate_spectral_norm": 3.1714393022692236e-08,
+        "t_count_before_stage2": 2622,
+        "t_count_after_stage2": 2622,
+        "t_count_saved": 0,
+        "ct_gates_before_stage2": 6576,
+        "ct_gates_after_stage2": 6528,
+        "stage2_verified_rewrites": 32,
+        "orig_2q_gates": 42,
+        "routed_2q_gates": 132,
+        "swaps_inserted": 30,
+        "dead_coupler_touches": 0,
+        "synth_time_ms": 145.46,
+        "route_time_ms": 160.98,
+        "lean_verified": true,
+        "lean_verify_s": 8.175,
+        "lean_axioms": [
+          "'QuantumJIT.E2ECert_3_sherbrooke_127q_qaoa_042_e7.e2e_verified_cert' depends on axioms: [propext, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "E2ECert_4_sherbrooke_127q_qft_small_angles_e7",
+        "backend": "fake_sherbrooke",
+        "backend_qubits": 127,
+        "active_qubits": 127,
+        "benchmark": "qft_small_angles",
+        "dead_couplers": [
+          [
+            2,
+            3
+          ],
+          [
+            31,
+            32
+          ],
+          [
+            55,
+            68
+          ]
+        ],
+        "eps_per_gate": "1e-7",
+        "eps_budget_target": "1e-5",
+        "num_synthesized_rz": 24,
+        "certified_cum_budget_rational": "24 / 10^7",
+        "certified_cum_budget_float": 2.4e-06,
+        "actual_numeric_sum_spectral_norm": 9.018490439415691e-07,
+        "max_single_gate_spectral_norm": 4.8697555633306574e-08,
+        "t_count_before_stage2": 1786,
+        "t_count_after_stage2": 1786,
+        "t_count_saved": 0,
+        "ct_gates_before_stage2": 4480,
+        "ct_gates_after_stage2": 4466,
+        "stage2_verified_rewrites": 11,
+        "orig_2q_gates": 48,
+        "routed_2q_gates": 138,
+        "swaps_inserted": 30,
+        "dead_coupler_touches": 0,
+        "synth_time_ms": 193.64,
+        "route_time_ms": 5.96,
+        "lean_verified": true,
+        "lean_verify_s": 7.409,
+        "lean_axioms": [
+          "'QuantumJIT.E2ECert_4_sherbrooke_127q_qft_small_angles_e7.e2e_verified_cert' depends on axioms: [propext, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "E2ECert_5_torino_50q_qft_small_angles_e7",
+        "backend": "fake_torino",
+        "backend_qubits": 133,
+        "active_qubits": 50,
+        "benchmark": "qft_small_angles",
+        "dead_couplers": [
+          [
+            10,
+            11
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            28,
+            29
+          ]
+        ],
+        "eps_per_gate": "1e-7",
+        "eps_budget_target": "1e-5",
+        "num_synthesized_rz": 15,
+        "certified_cum_budget_rational": "15 / 10^7",
+        "certified_cum_budget_float": 1.5e-06,
+        "actual_numeric_sum_spectral_norm": 5.636556524634807e-07,
+        "max_single_gate_spectral_norm": 4.8697555633306574e-08,
+        "t_count_before_stage2": 1114,
+        "t_count_after_stage2": 1114,
+        "t_count_saved": 0,
+        "ct_gates_before_stage2": 2800,
+        "ct_gates_after_stage2": 2789,
+        "stage2_verified_rewrites": 8,
+        "orig_2q_gates": 30,
+        "routed_2q_gates": 141,
+        "swaps_inserted": 37,
+        "dead_coupler_touches": 0,
+        "synth_time_ms": 8.92,
+        "route_time_ms": 5.59,
+        "lean_verified": true,
+        "lean_verify_s": 5.868,
+        "lean_axioms": [
+          "'QuantumJIT.E2ECert_5_torino_50q_qft_small_angles_e7.e2e_verified_cert' depends on axioms: [propext, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "E2ECert_6_torino_127q_ising_trotter_e7",
+        "backend": "fake_torino",
+        "backend_qubits": 133,
+        "active_qubits": 127,
+        "benchmark": "ising_trotter",
+        "dead_couplers": [
+          [
+            28,
+            29
+          ],
+          [
+            49,
+            50
+          ],
+          [
+            75,
+            90
+          ]
+        ],
+        "eps_per_gate": "1e-7",
+        "eps_budget_target": "1e-5",
+        "num_synthesized_rz": 35,
+        "certified_cum_budget_rational": "35 / 10^7",
+        "certified_cum_budget_float": 3.5e-06,
+        "actual_numeric_sum_spectral_norm": 1.6526077573291732e-06,
+        "max_single_gate_spectral_norm": 4.721736449511928e-08,
+        "t_count_before_stage2": 2490,
+        "t_count_after_stage2": 2490,
+        "t_count_saved": 0,
+        "ct_gates_before_stage2": 6224,
+        "ct_gates_after_stage2": 6176,
+        "stage2_verified_rewrites": 24,
+        "orig_2q_gates": 46,
+        "routed_2q_gates": 172,
+        "swaps_inserted": 42,
+        "dead_coupler_touches": 0,
+        "synth_time_ms": 10.36,
+        "route_time_ms": 7.89,
+        "lean_verified": true,
+        "lean_verify_s": 8.124,
+        "lean_axioms": [
+          "'QuantumJIT.E2ECert_6_torino_127q_ising_trotter_e7.e2e_verified_cert' depends on axioms: [propext, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "E2ECert_7_torino_127q_qaoa_042_e5",
+        "backend": "fake_torino",
+        "backend_qubits": 133,
+        "active_qubits": 127,
+        "benchmark": "qaoa_042",
+        "dead_couplers": [
+          [
+            28,
+            29
+          ],
+          [
+            49,
+            50
+          ],
+          [
+            75,
+            90
+          ]
+        ],
+        "eps_per_gate": "1e-5",
+        "eps_budget_target": "1e-3",
+        "num_synthesized_rz": 37,
+        "certified_cum_budget_rational": "37 / 10^5",
+        "certified_cum_budget_float": 0.00037000000000000005,
+        "actual_numeric_sum_spectral_norm": 0.00014101901243697166,
+        "max_single_gate_spectral_norm": 4.522911745381773e-06,
+        "t_count_before_stage2": 1924,
+        "t_count_after_stage2": 1924,
+        "t_count_saved": 0,
+        "ct_gates_before_stage2": 4915,
+        "ct_gates_after_stage2": 4915,
+        "stage2_verified_rewrites": 0,
+        "orig_2q_gates": 42,
+        "routed_2q_gates": 168,
+        "swaps_inserted": 42,
+        "dead_coupler_touches": 0,
+        "synth_time_ms": 109.55,
+        "route_time_ms": 6.84,
+        "lean_verified": true,
+        "lean_verify_s": 8.078,
+        "lean_axioms": [
+          "'QuantumJIT.E2ECert_7_torino_127q_qaoa_042_e5.e2e_verified_cert' depends on axioms: [propext, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "E2ECert_8_torino_127q_qft_small_angles_e9",
+        "backend": "fake_torino",
+        "backend_qubits": 133,
+        "active_qubits": 127,
+        "benchmark": "qft_small_angles",
+        "dead_couplers": [
+          [
+            28,
+            29
+          ],
+          [
+            49,
+            50
+          ],
+          [
+            75,
+            90
+          ]
+        ],
+        "eps_per_gate": "1e-9",
+        "eps_budget_target": "1e-7",
+        "num_synthesized_rz": 24,
+        "certified_cum_budget_rational": "24 / 10^9",
+        "certified_cum_budget_float": 2.4000000000000003e-08,
+        "actual_numeric_sum_spectral_norm": 7.613119624666051e-09,
+        "max_single_gate_spectral_norm": 3.869406488486387e-10,
+        "t_count_before_stage2": 2282,
+        "t_count_after_stage2": 2268,
+        "t_count_saved": 14,
+        "ct_gates_before_stage2": 5704,
+        "ct_gates_after_stage2": 5669,
+        "stage2_verified_rewrites": 33,
+        "orig_2q_gates": 48,
+        "routed_2q_gates": 174,
+        "swaps_inserted": 42,
+        "dead_coupler_touches": 0,
+        "synth_time_ms": 253.14,
+        "route_time_ms": 7.31,
+        "lean_verified": true,
+        "lean_verify_s": 8.67,
+        "lean_axioms": [
+          "'QuantumJIT.E2ECert_8_torino_127q_qft_small_angles_e9.e2e_verified_cert' depends on axioms: [propext, Quot.sound]"
+        ]
+      }
+    ]
+  },
+  "pillar_d": {
+    "architecture_specs": {
+      "ibm_eagle_ecr": {
+        "display_name": "IBM Eagle (ECR, heavy-hex)",
+        "native_2q": "ECR",
+        "topology": "heavy-hex",
+        "err_2q": 0.0085,
+        "err_1q": 0.0003
+      },
+      "ibm_heron_cz": {
+        "display_name": "IBM Heron (CZ, heavy-hex)",
+        "native_2q": "CZ",
+        "topology": "heavy-hex",
+        "err_2q": 0.0035,
+        "err_1q": 0.0002
+      },
+      "quantinuum_h2_rzz": {
+        "display_name": "Quantinuum H-Series (RZZ, all-to-all)",
+        "native_2q": "RZZ",
+        "topology": "all-to-all",
+        "err_2q": 0.0015,
+        "err_1q": 3e-05
+      }
+    },
+    "benchmarks": [
+      {
+        "scenario_id": "CrossISACert_50q_qaoa_maxcut",
+        "num_qubits": 50,
+        "workload": "qaoa_maxcut",
+        "logical_total_gates": 365,
+        "logical_2q_gates": 110,
+        "ibm_eagle_ecr": {
+          "arch": "ibm_eagle_ecr",
+          "native_2q_gate": "ECR",
+          "two_q_count": 203,
+          "one_q_phys_count": 556,
+          "virtual_z_count": 608,
+          "depth_total": 247,
+          "depth_2q": 122,
+          "est_fidelity": 0.14961346324628977
+        },
+        "ibm_heron_cz": {
+          "arch": "ibm_heron_cz",
+          "native_2q_gate": "CZ",
+          "two_q_count": 203,
+          "one_q_phys_count": 556,
+          "virtual_z_count": 1217,
+          "depth_total": 303,
+          "depth_2q": 125,
+          "est_fidelity": 0.43913104374877665
+        },
+        "quantinuum_h2_rzz": {
+          "arch": "quantinuum_h2_rzz",
+          "native_2q_gate": "RZZ",
+          "two_q_count": 55,
+          "one_q_phys_count": 150,
+          "virtual_z_count": 50,
+          "depth_total": 52,
+          "depth_2q": 49,
+          "est_fidelity": 0.9166202593397131
+        },
+        "twoq_reduction_eagle_to_quantinuum_x": 3.69,
+        "twoq_reduction_heron_to_quantinuum_x": 3.69,
+        "fidelity_gain_quant_vs_eagle_x": 6.13,
+        "fidelity_gain_quant_vs_heron_x": 2.09,
+        "lean_verified": true,
+        "lean_verify_s": 1.0,
+        "lean_axioms": [
+          "'QuantumJIT.CrossISACert_50q_qaoa_maxcut.cross_isa_verified' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "CrossISACert_50q_trotter_ising",
+        "num_qubits": 50,
+        "workload": "trotter_ising",
+        "logical_total_gates": 371,
+        "logical_2q_gates": 114,
+        "ibm_eagle_ecr": {
+          "arch": "ibm_eagle_ecr",
+          "native_2q_gate": "ECR",
+          "two_q_count": 159,
+          "one_q_phys_count": 468,
+          "virtual_z_count": 566,
+          "depth_total": 247,
+          "depth_2q": 122,
+          "est_fidelity": 0.2236444652558526
+        },
+        "ibm_heron_cz": {
+          "arch": "ibm_heron_cz",
+          "native_2q_gate": "CZ",
+          "two_q_count": 165,
+          "one_q_phys_count": 480,
+          "virtual_z_count": 1067,
+          "depth_total": 303,
+          "depth_2q": 125,
+          "est_fidelity": 0.509399554695015
+        },
+        "quantinuum_h2_rzz": {
+          "arch": "quantinuum_h2_rzz",
+          "native_2q_gate": "RZZ",
+          "two_q_count": 57,
+          "one_q_phys_count": 150,
+          "virtual_z_count": 50,
+          "depth_total": 52,
+          "depth_2q": 49,
+          "est_fidelity": 0.9138724609572776
+        },
+        "twoq_reduction_eagle_to_quantinuum_x": 2.79,
+        "twoq_reduction_heron_to_quantinuum_x": 2.89,
+        "fidelity_gain_quant_vs_eagle_x": 4.09,
+        "fidelity_gain_quant_vs_heron_x": 1.79,
+        "lean_verified": true,
+        "lean_verify_s": 1.237,
+        "lean_axioms": [
+          "'QuantumJIT.CrossISACert_50q_trotter_ising.cross_isa_verified' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "CrossISACert_50q_ghz_ladder",
+        "num_qubits": 50,
+        "workload": "ghz_ladder",
+        "logical_total_gates": 62,
+        "logical_2q_gates": 57,
+        "ibm_eagle_ecr": {
+          "arch": "ibm_eagle_ecr",
+          "native_2q_gate": "ECR",
+          "two_q_count": 123,
+          "one_q_phys_count": 247,
+          "virtual_z_count": 129,
+          "depth_total": 147,
+          "depth_2q": 73,
+          "est_fidelity": 0.3249513393417234
+        },
+        "ibm_heron_cz": {
+          "arch": "ibm_heron_cz",
+          "native_2q_gate": "CZ",
+          "two_q_count": 129,
+          "one_q_phys_count": 259,
+          "virtual_z_count": 522,
+          "depth_total": 153,
+          "depth_2q": 76,
+          "est_fidelity": 0.6040506939618521
+        },
+        "quantinuum_h2_rzz": {
+          "arch": "quantinuum_h2_rzz",
+          "native_2q_gate": "RZZ",
+          "two_q_count": 53,
+          "one_q_phys_count": 99,
+          "virtual_z_count": 98,
+          "depth_total": 99,
+          "depth_2q": 49,
+          "est_fidelity": 0.9207840632366859
+        },
+        "twoq_reduction_eagle_to_quantinuum_x": 2.32,
+        "twoq_reduction_heron_to_quantinuum_x": 2.43,
+        "fidelity_gain_quant_vs_eagle_x": 2.83,
+        "fidelity_gain_quant_vs_heron_x": 1.52,
+        "lean_verified": true,
+        "lean_verify_s": 0.612,
+        "lean_axioms": [
+          "'QuantumJIT.CrossISACert_50q_ghz_ladder.cross_isa_verified' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "CrossISACert_50q_clifford_t_hybrid",
+        "num_qubits": 50,
+        "workload": "clifford_t_hybrid",
+        "logical_total_gates": 262,
+        "logical_2q_gates": 84,
+        "ibm_eagle_ecr": {
+          "arch": "ibm_eagle_ecr",
+          "native_2q_gate": "ECR",
+          "two_q_count": 162,
+          "one_q_phys_count": 398,
+          "virtual_z_count": 414,
+          "depth_total": 221,
+          "depth_2q": 98,
+          "est_fidelity": 0.22261676262202917
+        },
+        "ibm_heron_cz": {
+          "arch": "ibm_heron_cz",
+          "native_2q_gate": "CZ",
+          "two_q_count": 162,
+          "one_q_phys_count": 398,
+          "virtual_z_count": 900,
+          "depth_total": 253,
+          "depth_2q": 101,
+          "est_fidelity": 0.5232988661136904
+        },
+        "quantinuum_h2_rzz": {
+          "arch": "quantinuum_h2_rzz",
+          "native_2q_gate": "RZZ",
+          "two_q_count": 54,
+          "one_q_phys_count": 122,
+          "virtual_z_count": 122,
+          "depth_total": 98,
+          "depth_2q": 49,
+          "est_fidelity": 0.9187687084537844
+        },
+        "twoq_reduction_eagle_to_quantinuum_x": 3.0,
+        "twoq_reduction_heron_to_quantinuum_x": 3.0,
+        "fidelity_gain_quant_vs_eagle_x": 4.13,
+        "fidelity_gain_quant_vs_heron_x": 1.76,
+        "lean_verified": true,
+        "lean_verify_s": 0.96,
+        "lean_axioms": [
+          "'QuantumJIT.CrossISACert_50q_clifford_t_hybrid.cross_isa_verified' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "CrossISACert_80q_qaoa_maxcut",
+        "num_qubits": 80,
+        "workload": "qaoa_maxcut",
+        "logical_total_gates": 587,
+        "logical_2q_gates": 178,
+        "ibm_eagle_ecr": {
+          "arch": "ibm_eagle_ecr",
+          "native_2q_gate": "ECR",
+          "two_q_count": 349,
+          "one_q_phys_count": 938,
+          "virtual_z_count": 998,
+          "depth_total": 421,
+          "depth_2q": 209,
+          "est_fidelity": 0.03836453763282084
+        },
+        "ibm_heron_cz": {
+          "arch": "ibm_heron_cz",
+          "native_2q_gate": "CZ",
+          "two_q_count": 337,
+          "one_q_phys_count": 914,
+          "virtual_z_count": 1997,
+          "depth_total": 507,
+          "depth_2q": 212,
+          "est_fidelity": 0.2555372119233895
+        },
+        "quantinuum_h2_rzz": {
+          "arch": "quantinuum_h2_rzz",
+          "native_2q_gate": "RZZ",
+          "two_q_count": 89,
+          "one_q_phys_count": 240,
+          "virtual_z_count": 80,
+          "depth_total": 82,
+          "depth_2q": 79,
+          "est_fidelity": 0.868662737457798
+        },
+        "twoq_reduction_eagle_to_quantinuum_x": 3.92,
+        "twoq_reduction_heron_to_quantinuum_x": 3.79,
+        "fidelity_gain_quant_vs_eagle_x": 22.64,
+        "fidelity_gain_quant_vs_heron_x": 3.4,
+        "lean_verified": true,
+        "lean_verify_s": 1.436,
+        "lean_axioms": [
+          "'QuantumJIT.CrossISACert_80q_qaoa_maxcut.cross_isa_verified' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "CrossISACert_80q_trotter_ising",
+        "num_qubits": 80,
+        "workload": "trotter_ising",
+        "logical_total_gates": 596,
+        "logical_2q_gates": 184,
+        "ibm_eagle_ecr": {
+          "arch": "ibm_eagle_ecr",
+          "native_2q_gate": "ECR",
+          "two_q_count": 274,
+          "one_q_phys_count": 788,
+          "virtual_z_count": 926,
+          "depth_total": 421,
+          "depth_2q": 209,
+          "est_fidelity": 0.07612411587050903
+        },
+        "ibm_heron_cz": {
+          "arch": "ibm_heron_cz",
+          "native_2q_gate": "CZ",
+          "two_q_count": 280,
+          "one_q_phys_count": 800,
+          "virtual_z_count": 1772,
+          "depth_total": 507,
+          "depth_2q": 212,
+          "est_fidelity": 0.31926461232240183
+        },
+        "quantinuum_h2_rzz": {
+          "arch": "quantinuum_h2_rzz",
+          "native_2q_gate": "RZZ",
+          "two_q_count": 92,
+          "one_q_phys_count": 240,
+          "virtual_z_count": 80,
+          "depth_total": 82,
+          "depth_2q": 79,
+          "est_fidelity": 0.8647596156809791
+        },
+        "twoq_reduction_eagle_to_quantinuum_x": 2.98,
+        "twoq_reduction_heron_to_quantinuum_x": 3.04,
+        "fidelity_gain_quant_vs_eagle_x": 11.36,
+        "fidelity_gain_quant_vs_heron_x": 2.71,
+        "lean_verified": true,
+        "lean_verify_s": 1.37,
+        "lean_axioms": [
+          "'QuantumJIT.CrossISACert_80q_trotter_ising.cross_isa_verified' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "CrossISACert_80q_ghz_ladder",
+        "num_qubits": 80,
+        "workload": "ghz_ladder",
+        "logical_total_gates": 98,
+        "logical_2q_gates": 91,
+        "ibm_eagle_ecr": {
+          "arch": "ibm_eagle_ecr",
+          "native_2q_gate": "ECR",
+          "two_q_count": 211,
+          "one_q_phys_count": 423,
+          "virtual_z_count": 219,
+          "depth_total": 261,
+          "depth_2q": 130,
+          "est_fidelity": 0.1454264403945028
+        },
+        "ibm_heron_cz": {
+          "arch": "ibm_heron_cz",
+          "native_2q_gate": "CZ",
+          "two_q_count": 211,
+          "one_q_phys_count": 423,
+          "virtual_z_count": 852,
+          "depth_total": 267,
+          "depth_2q": 133,
+          "est_fidelity": 0.4384963199314048
+        },
+        "quantinuum_h2_rzz": {
+          "arch": "quantinuum_h2_rzz",
+          "native_2q_gate": "RZZ",
+          "two_q_count": 85,
+          "one_q_phys_count": 159,
+          "virtual_z_count": 158,
+          "depth_total": 159,
+          "depth_2q": 79,
+          "est_fidelity": 0.8760204949269218
+        },
+        "twoq_reduction_eagle_to_quantinuum_x": 2.48,
+        "twoq_reduction_heron_to_quantinuum_x": 2.48,
+        "fidelity_gain_quant_vs_eagle_x": 6.02,
+        "fidelity_gain_quant_vs_heron_x": 2.0,
+        "lean_verified": true,
+        "lean_verify_s": 0.557,
+        "lean_axioms": [
+          "'QuantumJIT.CrossISACert_80q_ghz_ladder.cross_isa_verified' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "CrossISACert_80q_clifford_t_hybrid",
+        "num_qubits": 80,
+        "workload": "clifford_t_hybrid",
+        "logical_total_gates": 421,
+        "logical_2q_gates": 135,
+        "ibm_eagle_ecr": {
+          "arch": "ibm_eagle_ecr",
+          "native_2q_gate": "ECR",
+          "two_q_count": 276,
+          "one_q_phys_count": 671,
+          "virtual_z_count": 681,
+          "depth_total": 380,
+          "depth_2q": 170,
+          "est_fidelity": 0.07750928346191176
+        },
+        "ibm_heron_cz": {
+          "arch": "ibm_heron_cz",
+          "native_2q_gate": "CZ",
+          "two_q_count": 273,
+          "one_q_phys_count": 665,
+          "virtual_z_count": 1497,
+          "depth_total": 427,
+          "depth_2q": 173,
+          "est_fidelity": 0.3361528409494408
+        },
+        "quantinuum_h2_rzz": {
+          "arch": "quantinuum_h2_rzz",
+          "native_2q_gate": "RZZ",
+          "two_q_count": 87,
+          "one_q_phys_count": 197,
+          "virtual_z_count": 197,
+          "depth_total": 158,
+          "depth_2q": 79,
+          "est_fidelity": 0.872399287264896
+        },
+        "twoq_reduction_eagle_to_quantinuum_x": 3.17,
+        "twoq_reduction_heron_to_quantinuum_x": 3.14,
+        "fidelity_gain_quant_vs_eagle_x": 11.26,
+        "fidelity_gain_quant_vs_heron_x": 2.6,
+        "lean_verified": true,
+        "lean_verify_s": 1.007,
+        "lean_axioms": [
+          "'QuantumJIT.CrossISACert_80q_clifford_t_hybrid.cross_isa_verified' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "CrossISACert_100q_qaoa_maxcut",
+        "num_qubits": 100,
+        "workload": "qaoa_maxcut",
+        "logical_total_gates": 733,
+        "logical_2q_gates": 222,
+        "ibm_eagle_ecr": {
+          "arch": "ibm_eagle_ecr",
+          "native_2q_gate": "ECR",
+          "two_q_count": 423,
+          "one_q_phys_count": 1146,
+          "virtual_z_count": 1234,
+          "depth_total": 519,
+          "depth_2q": 258,
+          "est_fidelity": 0.01916404134096763
+        },
+        "ibm_heron_cz": {
+          "arch": "ibm_heron_cz",
+          "native_2q_gate": "CZ",
+          "two_q_count": 420,
+          "one_q_phys_count": 1140,
+          "virtual_z_count": 2491,
+          "depth_total": 625,
+          "depth_2q": 261,
+          "est_fidelity": 0.1825737055724397
+        },
+        "quantinuum_h2_rzz": {
+          "arch": "quantinuum_h2_rzz",
+          "native_2q_gate": "RZZ",
+          "two_q_count": 111,
+          "one_q_phys_count": 300,
+          "virtual_z_count": 100,
+          "depth_total": 102,
+          "depth_2q": 99,
+          "est_fidelity": 0.838932410782255
+        },
+        "twoq_reduction_eagle_to_quantinuum_x": 3.81,
+        "twoq_reduction_heron_to_quantinuum_x": 3.78,
+        "fidelity_gain_quant_vs_eagle_x": 43.78,
+        "fidelity_gain_quant_vs_heron_x": 4.6,
+        "lean_verified": true,
+        "lean_verify_s": 1.691,
+        "lean_axioms": [
+          "'QuantumJIT.CrossISACert_100q_qaoa_maxcut.cross_isa_verified' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "CrossISACert_100q_trotter_ising",
+        "num_qubits": 100,
+        "workload": "trotter_ising",
+        "logical_total_gates": 748,
+        "logical_2q_gates": 232,
+        "ibm_eagle_ecr": {
+          "arch": "ibm_eagle_ecr",
+          "native_2q_gate": "ECR",
+          "two_q_count": 343,
+          "one_q_phys_count": 986,
+          "virtual_z_count": 1159,
+          "depth_total": 525,
+          "depth_2q": 261,
+          "est_fidelity": 0.03980328153270306
+        },
+        "ibm_heron_cz": {
+          "arch": "ibm_heron_cz",
+          "native_2q_gate": "CZ",
+          "two_q_count": 346,
+          "one_q_phys_count": 992,
+          "virtual_z_count": 2200,
+          "depth_total": 631,
+          "depth_2q": 264,
+          "est_fidelity": 0.2437666044559896
+        },
+        "quantinuum_h2_rzz": {
+          "arch": "quantinuum_h2_rzz",
+          "native_2q_gate": "RZZ",
+          "two_q_count": 116,
+          "one_q_phys_count": 300,
+          "virtual_z_count": 100,
+          "depth_total": 103,
+          "depth_2q": 100,
+          "est_fidelity": 0.8326592653878911
+        },
+        "twoq_reduction_eagle_to_quantinuum_x": 2.96,
+        "twoq_reduction_heron_to_quantinuum_x": 2.98,
+        "fidelity_gain_quant_vs_eagle_x": 20.92,
+        "fidelity_gain_quant_vs_heron_x": 3.42,
+        "lean_verified": true,
+        "lean_verify_s": 2.069,
+        "lean_axioms": [
+          "'QuantumJIT.CrossISACert_100q_trotter_ising.cross_isa_verified' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "CrossISACert_100q_ghz_ladder",
+        "num_qubits": 100,
+        "workload": "ghz_ladder",
+        "logical_total_gates": 124,
+        "logical_2q_gates": 115,
+        "ibm_eagle_ecr": {
+          "arch": "ibm_eagle_ecr",
+          "native_2q_gate": "ECR",
+          "two_q_count": 265,
+          "one_q_phys_count": 531,
+          "virtual_z_count": 275,
+          "depth_total": 319,
+          "depth_2q": 159,
+          "est_fidelity": 0.0887926306426711
+        },
+        "ibm_heron_cz": {
+          "arch": "ibm_heron_cz",
+          "native_2q_gate": "CZ",
+          "two_q_count": 262,
+          "one_q_phys_count": 525,
+          "virtual_z_count": 1058,
+          "depth_total": 325,
+          "depth_2q": 162,
+          "est_fidelity": 0.35929230358508174
+        },
+        "quantinuum_h2_rzz": {
+          "arch": "quantinuum_h2_rzz",
+          "native_2q_gate": "RZZ",
+          "two_q_count": 107,
+          "one_q_phys_count": 199,
+          "virtual_z_count": 198,
+          "depth_total": 199,
+          "depth_2q": 99,
+          "est_fidelity": 0.84654612902821
+        },
+        "twoq_reduction_eagle_to_quantinuum_x": 2.48,
+        "twoq_reduction_heron_to_quantinuum_x": 2.45,
+        "fidelity_gain_quant_vs_eagle_x": 9.53,
+        "fidelity_gain_quant_vs_heron_x": 2.36,
+        "lean_verified": true,
+        "lean_verify_s": 0.745,
+        "lean_axioms": [
+          "'QuantumJIT.CrossISACert_100q_ghz_ladder.cross_isa_verified' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "CrossISACert_100q_clifford_t_hybrid",
+        "num_qubits": 100,
+        "workload": "clifford_t_hybrid",
+        "logical_total_gates": 527,
+        "logical_2q_gates": 169,
+        "ibm_eagle_ecr": {
+          "arch": "ibm_eagle_ecr",
+          "native_2q_gate": "ECR",
+          "two_q_count": 349,
+          "one_q_phys_count": 847,
+          "virtual_z_count": 856,
+          "depth_total": 468,
+          "depth_2q": 209,
+          "est_fidelity": 0.03942647833631289
+        },
+        "ibm_heron_cz": {
+          "arch": "ibm_heron_cz",
+          "native_2q_gate": "CZ",
+          "two_q_count": 337,
+          "one_q_phys_count": 823,
+          "virtual_z_count": 1855,
+          "depth_total": 525,
+          "depth_2q": 212,
+          "est_fidelity": 0.2602310428630646
+        },
+        "quantinuum_h2_rzz": {
+          "arch": "quantinuum_h2_rzz",
+          "native_2q_gate": "RZZ",
+          "two_q_count": 109,
+          "one_q_phys_count": 247,
+          "virtual_z_count": 247,
+          "depth_total": 198,
+          "depth_2q": 99,
+          "est_fidelity": 0.842793879723895
+        },
+        "twoq_reduction_eagle_to_quantinuum_x": 3.2,
+        "twoq_reduction_heron_to_quantinuum_x": 3.09,
+        "fidelity_gain_quant_vs_eagle_x": 21.38,
+        "fidelity_gain_quant_vs_heron_x": 3.24,
+        "lean_verified": true,
+        "lean_verify_s": 1.35,
+        "lean_axioms": [
+          "'QuantumJIT.CrossISACert_100q_clifford_t_hybrid.cross_isa_verified' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "CrossISACert_127q_qaoa_maxcut",
+        "num_qubits": 127,
+        "workload": "qaoa_maxcut",
+        "logical_total_gates": 931,
+        "logical_2q_gates": 282,
+        "ibm_eagle_ecr": {
+          "arch": "ibm_eagle_ecr",
+          "native_2q_gate": "ECR",
+          "two_q_count": 570,
+          "one_q_phys_count": 1521,
+          "virtual_z_count": 1600,
+          "depth_total": 729,
+          "depth_2q": 363,
+          "est_fidelity": 0.0048826013315688595
+        },
+        "ibm_heron_cz": {
+          "arch": "ibm_heron_cz",
+          "native_2q_gate": "CZ",
+          "two_q_count": 573,
+          "one_q_phys_count": 1527,
+          "virtual_z_count": 3322,
+          "depth_total": 886,
+          "depth_2q": 378,
+          "est_fidelity": 0.09882068045810344
+        },
+        "quantinuum_h2_rzz": {
+          "arch": "quantinuum_h2_rzz",
+          "native_2q_gate": "RZZ",
+          "two_q_count": 141,
+          "one_q_phys_count": 381,
+          "virtual_z_count": 127,
+          "depth_total": 129,
+          "depth_2q": 126,
+          "est_fidelity": 0.8000436780380179
+        },
+        "twoq_reduction_eagle_to_quantinuum_x": 4.04,
+        "twoq_reduction_heron_to_quantinuum_x": 4.06,
+        "fidelity_gain_quant_vs_eagle_x": 163.86,
+        "fidelity_gain_quant_vs_heron_x": 8.1,
+        "lean_verified": true,
+        "lean_verify_s": 2.049,
+        "lean_axioms": [
+          "'QuantumJIT.CrossISACert_127q_qaoa_maxcut.cross_isa_verified' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "CrossISACert_127q_trotter_ising",
+        "num_qubits": 127,
+        "workload": "trotter_ising",
+        "logical_total_gates": 949,
+        "logical_2q_gates": 294,
+        "ibm_eagle_ecr": {
+          "arch": "ibm_eagle_ecr",
+          "native_2q_gate": "ECR",
+          "two_q_count": 468,
+          "one_q_phys_count": 1317,
+          "virtual_z_count": 1504,
+          "depth_total": 729,
+          "depth_2q": 363,
+          "est_fidelity": 0.012398718043731589
+        },
+        "ibm_heron_cz": {
+          "arch": "ibm_heron_cz",
+          "native_2q_gate": "CZ",
+          "two_q_count": 498,
+          "one_q_phys_count": 1377,
+          "virtual_z_count": 3028,
+          "depth_total": 898,
+          "depth_2q": 384,
+          "est_fidelity": 0.132458627227115
+        },
+        "quantinuum_h2_rzz": {
+          "arch": "quantinuum_h2_rzz",
+          "native_2q_gate": "RZZ",
+          "two_q_count": 147,
+          "one_q_phys_count": 381,
+          "virtual_z_count": 127,
+          "depth_total": 129,
+          "depth_2q": 126,
+          "est_fidelity": 0.7928702324675784
+        },
+        "twoq_reduction_eagle_to_quantinuum_x": 3.18,
+        "twoq_reduction_heron_to_quantinuum_x": 3.39,
+        "fidelity_gain_quant_vs_eagle_x": 63.95,
+        "fidelity_gain_quant_vs_heron_x": 5.99,
+        "lean_verified": true,
+        "lean_verify_s": 2.03,
+        "lean_axioms": [
+          "'QuantumJIT.CrossISACert_127q_trotter_ising.cross_isa_verified' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "CrossISACert_127q_ghz_ladder",
+        "num_qubits": 127,
+        "workload": "ghz_ladder",
+        "logical_total_gates": 157,
+        "logical_2q_gates": 146,
+        "ibm_eagle_ecr": {
+          "arch": "ibm_eagle_ecr",
+          "native_2q_gate": "ECR",
+          "two_q_count": 377,
+          "one_q_phys_count": 755,
+          "virtual_z_count": 389,
+          "depth_total": 475,
+          "depth_2q": 237,
+          "est_fidelity": 0.031913352688374745
+        },
+        "ibm_heron_cz": {
+          "arch": "ibm_heron_cz",
+          "native_2q_gate": "CZ",
+          "two_q_count": 377,
+          "one_q_phys_count": 755,
+          "virtual_z_count": 1520,
+          "depth_total": 505,
+          "depth_2q": 252,
+          "est_fidelity": 0.22927580094657746
+        },
+        "quantinuum_h2_rzz": {
+          "arch": "quantinuum_h2_rzz",
+          "native_2q_gate": "RZZ",
+          "two_q_count": 136,
+          "one_q_phys_count": 253,
+          "virtual_z_count": 252,
+          "depth_total": 253,
+          "depth_2q": 126,
+          "est_fidelity": 0.8091724121427534
+        },
+        "twoq_reduction_eagle_to_quantinuum_x": 2.77,
+        "twoq_reduction_heron_to_quantinuum_x": 2.77,
+        "fidelity_gain_quant_vs_eagle_x": 25.36,
+        "fidelity_gain_quant_vs_heron_x": 3.53,
+        "lean_verified": true,
+        "lean_verify_s": 0.719,
+        "lean_axioms": [
+          "'QuantumJIT.CrossISACert_127q_ghz_ladder.cross_isa_verified' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      {
+        "scenario_id": "CrossISACert_127q_clifford_t_hybrid",
+        "num_qubits": 127,
+        "workload": "clifford_t_hybrid",
+        "logical_total_gates": 668,
+        "logical_2q_gates": 213,
+        "ibm_eagle_ecr": {
+          "arch": "ibm_eagle_ecr",
+          "native_2q_gate": "ECR",
+          "two_q_count": 465,
+          "one_q_phys_count": 1120,
+          "virtual_z_count": 1110,
+          "depth_total": 664,
+          "depth_2q": 300,
+          "est_fidelity": 0.013494887952381511
+        },
+        "ibm_heron_cz": {
+          "arch": "ibm_heron_cz",
+          "native_2q_gate": "CZ",
+          "two_q_count": 474,
+          "one_q_phys_count": 1138,
+          "virtual_z_count": 2541,
+          "depth_total": 758,
+          "depth_2q": 315,
+          "est_fidelity": 0.15114240530223183
+        },
+        "quantinuum_h2_rzz": {
+          "arch": "quantinuum_h2_rzz",
+          "native_2q_gate": "RZZ",
+          "two_q_count": 138,
+          "one_q_phys_count": 316,
+          "virtual_z_count": 316,
+          "depth_total": 253,
+          "depth_2q": 126,
+          "est_fidelity": 0.8052233814059748
+        },
+        "twoq_reduction_eagle_to_quantinuum_x": 3.37,
+        "twoq_reduction_heron_to_quantinuum_x": 3.43,
+        "fidelity_gain_quant_vs_eagle_x": 59.67,
+        "fidelity_gain_quant_vs_heron_x": 5.33,
+        "lean_verified": true,
+        "lean_verify_s": 1.837,
+        "lean_axioms": [
+          "'QuantumJIT.CrossISACert_127q_clifford_t_hybrid.cross_isa_verified' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      }
+    ]
+  }
+}

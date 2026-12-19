@@ -1,0 +1,210 @@
+{
+  "experiment": "Peephole pass vs PyZX basic_optimization on PyZX's CNOT_HAD_PHASE_circuit generator",
+  "pyzx_version": "0.10.9",
+  "note": "No Lean certificates in this check; equality verified with PyZX on the 20-qubit circuits only.",
+  "summary": {
+    "original": {
+      "two_q": 2524,
+      "t_count": 821,
+      "delta_2q_pct": 0.0,
+      "delta_t_pct": 0.0
+    },
+    "repo_pass": {
+      "two_q": 2476,
+      "t_count": 717,
+      "delta_2q_pct": -1.9,
+      "delta_t_pct": -12.7
+    },
+    "pyzx_basic_optimization": {
+      "two_q": 2524,
+      "t_count": 569,
+      "delta_2q_pct": 0.0,
+      "delta_t_pct": -30.7
+    },
+    "repo_fewer_T_than_basic_optimization": 0,
+    "repo_more_T_than_basic_optimization": 10,
+    "repo_fewer_2q_than_basic_optimization": 8
+  },
+  "circuits": [
+    {
+      "qubits": 20,
+      "gates": 300,
+      "seed": 0,
+      "original": {
+        "two_q": 179,
+        "t_count": 58
+      },
+      "repo_pass": {
+        "two_q": 171,
+        "t_count": 50
+      },
+      "pyzx_basic_optimization": {
+        "two_q": 166,
+        "t_count": 38
+      },
+      "repo_output_equals_input": true
+    },
+    {
+      "qubits": 20,
+      "gates": 300,
+      "seed": 1,
+      "original": {
+        "two_q": 190,
+        "t_count": 56
+      },
+      "repo_pass": {
+        "two_q": 184,
+        "t_count": 46
+      },
+      "pyzx_basic_optimization": {
+        "two_q": 189,
+        "t_count": 44
+      },
+      "repo_output_equals_input": true
+    },
+    {
+      "qubits": 20,
+      "gates": 300,
+      "seed": 2,
+      "original": {
+        "two_q": 172,
+        "t_count": 67
+      },
+      "repo_pass": {
+        "two_q": 164,
+        "t_count": 57
+      },
+      "pyzx_basic_optimization": {
+        "two_q": 173,
+        "t_count": 51
+      },
+      "repo_output_equals_input": true
+    },
+    {
+      "qubits": 20,
+      "gates": 300,
+      "seed": 3,
+      "original": {
+        "two_q": 182,
+        "t_count": 61
+      },
+      "repo_pass": {
+        "two_q": 178,
+        "t_count": 49
+      },
+      "pyzx_basic_optimization": {
+        "two_q": 190,
+        "t_count": 37
+      },
+      "repo_output_equals_input": true
+    },
+    {
+      "qubits": 20,
+      "gates": 300,
+      "seed": 4,
+      "original": {
+        "two_q": 184,
+        "t_count": 57
+      },
+      "repo_pass": {
+        "two_q": 178,
+        "t_count": 41
+      },
+      "pyzx_basic_optimization": {
+        "two_q": 188,
+        "t_count": 35
+      },
+      "repo_output_equals_input": true
+    },
+    {
+      "qubits": 20,
+      "gates": 300,
+      "seed": 5,
+      "original": {
+        "two_q": 172,
+        "t_count": 59
+      },
+      "repo_pass": {
+        "two_q": 162,
+        "t_count": 51
+      },
+      "pyzx_basic_optimization": {
+        "two_q": 165,
+        "t_count": 47
+      },
+      "repo_output_equals_input": true
+    },
+    {
+      "qubits": 50,
+      "gates": 600,
+      "seed": 0,
+      "original": {
+        "two_q": 360,
+        "t_count": 110
+      },
+      "repo_pass": {
+        "two_q": 360,
+        "t_count": 100
+      },
+      "pyzx_basic_optimization": {
+        "two_q": 365,
+        "t_count": 72
+      },
+      "repo_output_equals_input": null
+    },
+    {
+      "qubits": 50,
+      "gates": 600,
+      "seed": 1,
+      "original": {
+        "two_q": 363,
+        "t_count": 119
+      },
+      "repo_pass": {
+        "two_q": 361,
+        "t_count": 113
+      },
+      "pyzx_basic_optimization": {
+        "two_q": 367,
+        "t_count": 85
+      },
+      "repo_output_equals_input": null
+    },
+    {
+      "qubits": 50,
+      "gates": 600,
+      "seed": 2,
+      "original": {
+        "two_q": 344,
+        "t_count": 116
+      },
+      "repo_pass": {
+        "two_q": 344,
+        "t_count": 102
+      },
+      "pyzx_basic_optimization": {
+        "two_q": 348,
+        "t_count": 84
+      },
+      "repo_output_equals_input": null
+    },
+    {
+      "qubits": 50,
+      "gates": 600,
+      "seed": 3,
+      "original": {
+        "two_q": 378,
+        "t_count": 118
+      },
+      "repo_pass": {
+        "two_q": 374,
+        "t_count": 108
+      },
+      "pyzx_basic_optimization": {
+        "two_q": 373,
+        "t_count": 76
+      },
+      "repo_output_equals_input": null
+    }
+  ]
+}

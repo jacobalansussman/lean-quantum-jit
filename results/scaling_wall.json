@@ -1,0 +1,297 @@
+{
+  "experiment": "Experiment 1 \u2014 The 2^n Scaling Wall Benchmark",
+  "lean_version": "Lean (version 4.20.0, aarch64-unknown-linux-gnu, commit 77cfc4d1a4f6, Release)",
+  "trials_per_n": 5,
+  "all_qed_zero_sorry": true,
+  "ratio_1024_over_10": 1.208,
+  "results": [
+    {
+      "n_qubits": 10,
+      "touched_qubits": [
+        0,
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "trials": 5,
+      "trial_ms": [
+        122.55,
+        122.93,
+        123.4,
+        131.37,
+        138.69
+      ],
+      "median_ms": 123.4,
+      "min_ms": 122.55,
+      "max_ms": 138.69,
+      "mean_ms": 127.79,
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0,
+      "zero_sorry": true,
+      "statevector_memory": {
+        "formula": "2^10 * 16 B",
+        "log10_bytes": 4.214,
+        "bytes_scientific": "1.64e+4 B",
+        "bytes_human": "16.0 KiB",
+        "exact_bytes_str": "16384",
+        "feasible_classically": true
+      },
+      "cert_lines": 79
+    },
+    {
+      "n_qubits": 20,
+      "touched_qubits": [
+        0,
+        14,
+        15,
+        16,
+        18,
+        19
+      ],
+      "trials": 5,
+      "trial_ms": [
+        123.38,
+        123.69,
+        132.36,
+        120.68,
+        135.06
+      ],
+      "median_ms": 123.69,
+      "min_ms": 120.68,
+      "max_ms": 135.06,
+      "mean_ms": 127.03,
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0,
+      "zero_sorry": true,
+      "statevector_memory": {
+        "formula": "2^20 * 16 B",
+        "log10_bytes": 7.225,
+        "bytes_scientific": "1.68e+7 B",
+        "bytes_human": "16.0 MiB",
+        "exact_bytes_str": "16777216",
+        "feasible_classically": true
+      },
+      "cert_lines": 79
+    },
+    {
+      "n_qubits": 40,
+      "touched_qubits": [
+        0,
+        14,
+        15,
+        16,
+        38,
+        39
+      ],
+      "trials": 5,
+      "trial_ms": [
+        122.42,
+        122.15,
+        124.96,
+        127.84,
+        121.54
+      ],
+      "median_ms": 122.42,
+      "min_ms": 121.54,
+      "max_ms": 127.84,
+      "mean_ms": 123.78,
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0,
+      "zero_sorry": true,
+      "statevector_memory": {
+        "formula": "2^40 * 16 B",
+        "log10_bytes": 13.245,
+        "bytes_scientific": "1.76e+13 B",
+        "bytes_human": "16.00 TiB",
+        "exact_bytes_str": "17592186044416",
+        "feasible_classically": true
+      },
+      "cert_lines": 79
+    },
+    {
+      "n_qubits": 80,
+      "touched_qubits": [
+        0,
+        14,
+        15,
+        16,
+        78,
+        79
+      ],
+      "trials": 5,
+      "trial_ms": [
+        128.45,
+        128.42,
+        124.33,
+        133.89,
+        128.3
+      ],
+      "median_ms": 128.42,
+      "min_ms": 124.33,
+      "max_ms": 133.89,
+      "mean_ms": 128.68,
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0,
+      "zero_sorry": true,
+      "statevector_memory": {
+        "formula": "2^80 * 16 B",
+        "log10_bytes": 25.287,
+        "bytes_scientific": "1.93e+25 B",
+        "bytes_human": "1.93 \u00d7 10^25 B",
+        "exact_bytes_str": "19342813113834066795298816",
+        "feasible_classically": false
+      },
+      "cert_lines": 79
+    },
+    {
+      "n_qubits": 127,
+      "touched_qubits": [
+        0,
+        14,
+        15,
+        16,
+        125,
+        126
+      ],
+      "trials": 5,
+      "trial_ms": [
+        124.61,
+        123.62,
+        121.88,
+        129.1,
+        132.19
+      ],
+      "median_ms": 124.61,
+      "min_ms": 121.88,
+      "max_ms": 132.19,
+      "mean_ms": 126.28,
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0,
+      "zero_sorry": true,
+      "statevector_memory": {
+        "formula": "2^127 * 16 B",
+        "log10_bytes": 39.435,
+        "bytes_scientific": "2.72e+39 B",
+        "bytes_human": "2.72 \u00d7 10^39 B",
+        "exact_bytes_str": "2722258935367507707706996859454145691648",
+        "feasible_classically": false
+      },
+      "cert_lines": 79
+    },
+    {
+      "n_qubits": 256,
+      "touched_qubits": [
+        0,
+        14,
+        15,
+        16,
+        254,
+        255
+      ],
+      "trials": 5,
+      "trial_ms": [
+        123.58,
+        138.77,
+        145.79,
+        151.68,
+        142.78
+      ],
+      "median_ms": 142.78,
+      "min_ms": 123.58,
+      "max_ms": 151.68,
+      "mean_ms": 140.52,
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0,
+      "zero_sorry": true,
+      "statevector_memory": {
+        "formula": "2^256 * 16 B",
+        "log10_bytes": 78.268,
+        "bytes_scientific": "1.85e+78 B",
+        "bytes_human": "1.85 \u00d7 10^78 B",
+        "exact_bytes_str": null,
+        "feasible_classically": false
+      },
+      "cert_lines": 79
+    },
+    {
+      "n_qubits": 512,
+      "touched_qubits": [
+        0,
+        14,
+        15,
+        16,
+        510,
+        511
+      ],
+      "trials": 5,
+      "trial_ms": [
+        146.51,
+        170.45,
+        146.4,
+        141.55,
+        143.05
+      ],
+      "median_ms": 146.4,
+      "min_ms": 141.55,
+      "max_ms": 170.45,
+      "mean_ms": 149.59,
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0,
+      "zero_sorry": true,
+      "statevector_memory": {
+        "formula": "2^512 * 16 B",
+        "log10_bytes": 155.331,
+        "bytes_scientific": "2.15e+155 B",
+        "bytes_human": "2.15 \u00d7 10^155 B",
+        "exact_bytes_str": null,
+        "feasible_classically": false
+      },
+      "cert_lines": 79
+    },
+    {
+      "n_qubits": 1024,
+      "touched_qubits": [
+        0,
+        14,
+        15,
+        16,
+        1022,
+        1023
+      ],
+      "trials": 5,
+      "trial_ms": [
+        149.11,
+        139.7,
+        166.49,
+        146.15,
+        159.41
+      ],
+      "median_ms": 149.11,
+      "min_ms": 139.7,
+      "max_ms": 166.49,
+      "mean_ms": 152.17,
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0,
+      "zero_sorry": true,
+      "statevector_memory": {
+        "formula": "2^1024 * 16 B",
+        "log10_bytes": 309.459,
+        "bytes_scientific": "2.88e+309 B",
+        "bytes_human": "2.88 \u00d7 10^309 B",
+        "exact_bytes_str": null,
+        "feasible_classically": false
+      },
+      "cert_lines": 79
+    }
+  ]
+}

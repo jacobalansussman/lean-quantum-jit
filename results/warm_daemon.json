@@ -1,0 +1,139 @@
+{
+  "deliverable": "Deliverable 6 \u2014 Warm Persistent Lean 4 Proof-Checking Daemon",
+  "lean_version": "Lean (version 4.20.0, aarch64-unknown-linux-gnu, commit 77cfc4d1a4f6, Release)",
+  "num_certs": 10,
+  "num_valid": 8,
+  "num_buggy": 2,
+  "accuracy_pct": 100.0,
+  "buggy_caught": 2,
+  "valid_accepted": 8,
+  "daemon_startup_ms": 20.33,
+  "daemon_preload_warmup_ms": 246.23,
+  "cold_cli": {
+    "median_ms": 126.76,
+    "mean_ms": 127.08,
+    "min_ms": 104.54,
+    "max_ms": 170.84,
+    "valid_only_median_ms": 126.76
+  },
+  "warm_daemon": {
+    "median_ms": 54.92,
+    "mean_ms": 53.05,
+    "min_ms": 31.32,
+    "max_ms": 93.32,
+    "valid_only_median_ms": 54.92
+  },
+  "median_speedup_x": 2.31,
+  "per_cert": [
+    {
+      "id": "Cert127_1",
+      "description": "Valid 127q bridge+cancel (14->15->16)",
+      "expected_qed": true,
+      "cold_qed": true,
+      "warm_qed": true,
+      "cold_ms": 125.48,
+      "warm_ms": 69.62,
+      "speedup": 1.8,
+      "warm_sample_error": ""
+    },
+    {
+      "id": "Cert127_2",
+      "description": "Valid 127q bridge+cancel (22->23->24)",
+      "expected_qed": true,
+      "cold_qed": true,
+      "warm_qed": true,
+      "cold_ms": 128.04,
+      "warm_ms": 64.7,
+      "speedup": 1.98,
+      "warm_sample_error": ""
+    },
+    {
+      "id": "Cert127_3",
+      "description": "Valid 127q bridge+cancel (45->46->47)",
+      "expected_qed": true,
+      "cold_qed": true,
+      "warm_qed": true,
+      "cold_ms": 131.0,
+      "warm_ms": 60.43,
+      "speedup": 2.17,
+      "warm_sample_error": ""
+    },
+    {
+      "id": "Cert127_4",
+      "description": "Valid 127q bridge+cancel (68->69->70)",
+      "expected_qed": true,
+      "cold_qed": true,
+      "warm_qed": true,
+      "cold_ms": 136.72,
+      "warm_ms": 59.84,
+      "speedup": 2.28,
+      "warm_sample_error": ""
+    },
+    {
+      "id": "Cert127_5",
+      "description": "BUGGY (wrong CNOT direction CX 81 80 vs CX 80 81) on 127q",
+      "expected_qed": false,
+      "cold_qed": false,
+      "warm_qed": false,
+      "cold_ms": 170.84,
+      "warm_ms": 93.32,
+      "speedup": 1.83,
+      "warm_sample_error": "L21:31: application type mismatch\n  CircuitEquiv.trans h1 h2\nargument\n  h2\nhas type\n  [Gate.CX (q 81 \u22ef) (q 82 \u22ef), Gate.CX (q 80 \u22ef) (q 81 \u22ef), Gate.CX (q 81 \u22ef) (q 82 \u22ef)] ++\n      [Gate.CX (q 80 \u22ef) (q 81 \u22ef), Gate.CX (q 80 \u22ef) (q 81 \u22ef)] \u2261\n    [Gate.CX (q 81 \u22ef) (q 82 \u22ef), Gate.CX (q 80 \u22ef) (q 81 \u22ef), Gate.CX (q 81 \u22ef) (q 82 \u22ef)] ++ [] : Prop\nbut is expected to have type\n  [Gate.CX (q 81 \u22ef) (q 82 \u22ef), Gate.CX (q 80 \u22ef) (q 81 \u22ef), Gate.CX (q 81 \u22ef) (q 82 \u22ef), Gate.CX (q 80 \u22ef) (q 81 \u22ef)] ++\n      [Gate.CX (q 80 \u22ef) (q 81 \u22ef)] \u2261\n    [Gate.CX (q 81 live._proof_3) (q 82 live._proof_4), Gate.CX (q 81 live._proof_3) (q 80 live._proof_2),\n      Gate.CX (q 81 live._proof_3) (q 82 live._proof_4)] : Prop"
+    },
+    {
+      "id": "Cert127_6",
+      "description": "Valid 127q H-CX-H->CZ + S-S->Z fusion",
+      "expected_qed": true,
+      "cold_qed": true,
+      "warm_qed": true,
+      "cold_ms": 113.75,
+      "warm_ms": 34.5,
+      "speedup": 3.3,
+      "warm_sample_error": ""
+    },
+    {
+      "id": "Cert127_7",
+      "description": "Valid 127q 3-hop linearBridge (q30->q31->q32->q36)",
+      "expected_qed": true,
+      "cold_qed": true,
+      "warm_qed": true,
+      "cold_ms": 143.84,
+      "warm_ms": 49.99,
+      "speedup": 2.88,
+      "warm_sample_error": ""
+    },
+    {
+      "id": "Cert127_8",
+      "description": "Valid 127q CX same-control commute + T-T->S",
+      "expected_qed": true,
+      "cold_qed": true,
+      "warm_qed": true,
+      "cold_ms": 106.98,
+      "warm_ms": 31.32,
+      "speedup": 3.42,
+      "warm_sample_error": ""
+    },
+    {
+      "id": "Cert127_9",
+      "description": "BUGGY (still touches dead coupler (100, 102)) on 127q",
+      "expected_qed": false,
+      "cold_qed": false,
+      "warm_qed": false,
+      "cold_ms": 109.56,
+      "warm_ms": 34.87,
+      "speedup": 3.14,
+      "warm_sample_error": "L13:65: tactic 'decide' proved that the proposition\n  hardwareValid live resynth = true\nis false"
+    },
+    {
+      "id": "Cert127_10",
+      "description": "Valid 127q SWAP 3-CNOT decomp + CZ symmetry",
+      "expected_qed": true,
+      "cold_qed": true,
+      "warm_qed": true,
+      "cold_ms": 104.54,
+      "warm_ms": 31.9,
+      "speedup": 3.28,
+      "warm_sample_error": ""
+    }
+  ]
+}

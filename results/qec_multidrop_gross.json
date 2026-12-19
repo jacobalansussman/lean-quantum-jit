@@ -1,0 +1,1852 @@
+{
+  "experiment": "Experiment 3 Extended \u2014 Multi-Dropout Surface Codes (d=5,7,9) & IBM [[144,12,12]] Gross qLDPC",
+  "stim_version": "1.16.0",
+  "pymatching_version": "2.4.0",
+  "elapsed_sec": 452.01,
+  "part_a_multidrop_surface": {
+    "configs": [
+      {
+        "name": "d5_1dead",
+        "d": 5,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ]
+        ],
+        "dropout_pct": 4.0
+      },
+      {
+        "name": "d7_2dead",
+        "d": 7,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "dropout_pct": 4.08
+      },
+      {
+        "name": "d9_2dead",
+        "d": 9,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "dropout_pct": 2.47
+      },
+      {
+        "name": "d9_3dead",
+        "d": 9,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "dropout_pct": 3.7
+      }
+    ],
+    "distances": [
+      {
+        "config": "d5_1dead",
+        "d": 5,
+        "num_dead": 1,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ]
+        ],
+        "dropout_pct": 4.0,
+        "scope": "patch",
+        "basis": "Z",
+        "healthy_d_eff": 5,
+        "good_d_eff": 4,
+        "bad_d_eff": 2
+      },
+      {
+        "config": "d5_1dead",
+        "d": 5,
+        "num_dead": 1,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ]
+        ],
+        "dropout_pct": 4.0,
+        "scope": "patch",
+        "basis": "X",
+        "healthy_d_eff": 5,
+        "good_d_eff": 4,
+        "bad_d_eff": 2
+      },
+      {
+        "config": "d5_1dead",
+        "d": 5,
+        "num_dead": 1,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ]
+        ],
+        "dropout_pct": 4.0,
+        "scope": "super_only",
+        "basis": "Z",
+        "healthy_d_eff": 5,
+        "good_d_eff": 4,
+        "bad_d_eff": 3
+      },
+      {
+        "config": "d5_1dead",
+        "d": 5,
+        "num_dead": 1,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ]
+        ],
+        "dropout_pct": 4.0,
+        "scope": "super_only",
+        "basis": "X",
+        "healthy_d_eff": 5,
+        "good_d_eff": 4,
+        "bad_d_eff": 3
+      },
+      {
+        "config": "d7_2dead",
+        "d": 7,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "dropout_pct": 4.08,
+        "scope": "patch",
+        "basis": "Z",
+        "healthy_d_eff": 7,
+        "good_d_eff": 5,
+        "bad_d_eff": 3
+      },
+      {
+        "config": "d7_2dead",
+        "d": 7,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "dropout_pct": 4.08,
+        "scope": "patch",
+        "basis": "X",
+        "healthy_d_eff": 7,
+        "good_d_eff": 6,
+        "bad_d_eff": 3
+      },
+      {
+        "config": "d7_2dead",
+        "d": 7,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "dropout_pct": 4.08,
+        "scope": "super_only",
+        "basis": "Z",
+        "healthy_d_eff": 7,
+        "good_d_eff": 5,
+        "bad_d_eff": 5
+      },
+      {
+        "config": "d7_2dead",
+        "d": 7,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "dropout_pct": 4.08,
+        "scope": "super_only",
+        "basis": "X",
+        "healthy_d_eff": 7,
+        "good_d_eff": 6,
+        "bad_d_eff": 4
+      },
+      {
+        "config": "d9_2dead",
+        "d": 9,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "dropout_pct": 2.47,
+        "scope": "patch",
+        "basis": "Z",
+        "healthy_d_eff": 9,
+        "good_d_eff": 7,
+        "bad_d_eff": 4
+      },
+      {
+        "config": "d9_2dead",
+        "d": 9,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "dropout_pct": 2.47,
+        "scope": "patch",
+        "basis": "X",
+        "healthy_d_eff": 9,
+        "good_d_eff": 8,
+        "bad_d_eff": 4
+      },
+      {
+        "config": "d9_2dead",
+        "d": 9,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "dropout_pct": 2.47,
+        "scope": "super_only",
+        "basis": "Z",
+        "healthy_d_eff": 9,
+        "good_d_eff": 7,
+        "bad_d_eff": 7
+      },
+      {
+        "config": "d9_2dead",
+        "d": 9,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "dropout_pct": 2.47,
+        "scope": "super_only",
+        "basis": "X",
+        "healthy_d_eff": 9,
+        "good_d_eff": 8,
+        "bad_d_eff": 6
+      },
+      {
+        "config": "d9_3dead",
+        "d": 9,
+        "num_dead": 3,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "dropout_pct": 3.7,
+        "scope": "patch",
+        "basis": "Z",
+        "healthy_d_eff": 9,
+        "good_d_eff": 7,
+        "bad_d_eff": 4
+      },
+      {
+        "config": "d9_3dead",
+        "d": 9,
+        "num_dead": 3,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "dropout_pct": 3.7,
+        "scope": "patch",
+        "basis": "X",
+        "healthy_d_eff": 9,
+        "good_d_eff": 7,
+        "bad_d_eff": 4
+      },
+      {
+        "config": "d9_3dead",
+        "d": 9,
+        "num_dead": 3,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "dropout_pct": 3.7,
+        "scope": "super_only",
+        "basis": "Z",
+        "healthy_d_eff": 9,
+        "good_d_eff": 7,
+        "bad_d_eff": 5
+      },
+      {
+        "config": "d9_3dead",
+        "d": 9,
+        "num_dead": 3,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "dropout_pct": 3.7,
+        "scope": "super_only",
+        "basis": "X",
+        "healthy_d_eff": 9,
+        "good_d_eff": 7,
+        "bad_d_eff": 5
+      }
+    ],
+    "ler_points": [
+      {
+        "config": "d5_1dead",
+        "d": 5,
+        "num_dead": 0,
+        "dead_qubits": [],
+        "dropout_pct": 0.0,
+        "rounds": 5,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "healthy",
+        "p": 0.001,
+        "d_eff": 5,
+        "shots": 200000,
+        "failures": 12,
+        "ler": 6e-05,
+        "stderr": 1.7319988452652043e-05
+      },
+      {
+        "config": "d5_1dead",
+        "d": 5,
+        "num_dead": 1,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ]
+        ],
+        "dropout_pct": 4.0,
+        "rounds": 5,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "good",
+        "p": 0.001,
+        "d_eff": 4,
+        "shots": 200000,
+        "failures": 70,
+        "ler": 0.00035,
+        "stderr": 4.182567991079165e-05
+      },
+      {
+        "config": "d5_1dead",
+        "d": 5,
+        "num_dead": 1,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ]
+        ],
+        "dropout_pct": 4.0,
+        "rounds": 5,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "bad",
+        "p": 0.001,
+        "d_eff": 2,
+        "shots": 200000,
+        "failures": 659,
+        "ler": 0.003295,
+        "stderr": 0.00012814333722437543
+      },
+      {
+        "config": "d5_1dead",
+        "d": 5,
+        "num_dead": 0,
+        "dead_qubits": [],
+        "dropout_pct": 0.0,
+        "rounds": 5,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "healthy",
+        "p": 0.002,
+        "d_eff": 5,
+        "shots": 200000,
+        "failures": 73,
+        "ler": 0.000365,
+        "stderr": 4.271222161161837e-05
+      },
+      {
+        "config": "d5_1dead",
+        "d": 5,
+        "num_dead": 1,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ]
+        ],
+        "dropout_pct": 4.0,
+        "rounds": 5,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "good",
+        "p": 0.002,
+        "d_eff": 4,
+        "shots": 200000,
+        "failures": 365,
+        "ler": 0.001825,
+        "stderr": 9.543765962658557e-05
+      },
+      {
+        "config": "d5_1dead",
+        "d": 5,
+        "num_dead": 1,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ]
+        ],
+        "dropout_pct": 4.0,
+        "rounds": 5,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "bad",
+        "p": 0.002,
+        "d_eff": 2,
+        "shots": 200000,
+        "failures": 1896,
+        "ler": 0.00948,
+        "stderr": 0.000216680982091184
+      },
+      {
+        "config": "d5_1dead",
+        "d": 5,
+        "num_dead": 0,
+        "dead_qubits": [],
+        "dropout_pct": 0.0,
+        "rounds": 5,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "healthy",
+        "p": 0.003,
+        "d_eff": 5,
+        "shots": 200000,
+        "failures": 273,
+        "ler": 0.001365,
+        "stderr": 8.255715520171466e-05
+      },
+      {
+        "config": "d5_1dead",
+        "d": 5,
+        "num_dead": 1,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ]
+        ],
+        "dropout_pct": 4.0,
+        "rounds": 5,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "good",
+        "p": 0.003,
+        "d_eff": 4,
+        "shots": 200000,
+        "failures": 896,
+        "ler": 0.00448,
+        "stderr": 0.0001493306666428567
+      },
+      {
+        "config": "d5_1dead",
+        "d": 5,
+        "num_dead": 1,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ]
+        ],
+        "dropout_pct": 4.0,
+        "rounds": 5,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "bad",
+        "p": 0.003,
+        "d_eff": 2,
+        "shots": 200000,
+        "failures": 3435,
+        "ler": 0.017175,
+        "stderr": 0.00029051694765538206
+      },
+      {
+        "config": "d5_1dead",
+        "d": 5,
+        "num_dead": 0,
+        "dead_qubits": [],
+        "dropout_pct": 0.0,
+        "rounds": 5,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "healthy",
+        "p": 0.005,
+        "d_eff": 5,
+        "shots": 200000,
+        "failures": 1245,
+        "ler": 0.006225,
+        "stderr": 0.00017587281448535472
+      },
+      {
+        "config": "d5_1dead",
+        "d": 5,
+        "num_dead": 1,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ]
+        ],
+        "dropout_pct": 4.0,
+        "rounds": 5,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "good",
+        "p": 0.005,
+        "d_eff": 4,
+        "shots": 200000,
+        "failures": 2904,
+        "ler": 0.01452,
+        "stderr": 0.0002674805563026965
+      },
+      {
+        "config": "d5_1dead",
+        "d": 5,
+        "num_dead": 1,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ]
+        ],
+        "dropout_pct": 4.0,
+        "rounds": 5,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "bad",
+        "p": 0.005,
+        "d_eff": 2,
+        "shots": 200000,
+        "failures": 7775,
+        "ler": 0.038875,
+        "stderr": 0.0004322252559430094
+      },
+      {
+        "config": "d7_2dead",
+        "d": 7,
+        "num_dead": 0,
+        "dead_qubits": [],
+        "dropout_pct": 0.0,
+        "rounds": 7,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "healthy",
+        "p": 0.001,
+        "d_eff": 7,
+        "shots": 400000,
+        "failures": 0,
+        "ler": 0.0,
+        "stderr": 0.0
+      },
+      {
+        "config": "d7_2dead",
+        "d": 7,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "dropout_pct": 4.08,
+        "rounds": 7,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "good",
+        "p": 0.001,
+        "d_eff": 5,
+        "shots": 400000,
+        "failures": 22,
+        "ler": 5.5e-05,
+        "stderr": 1.1725716929041057e-05
+      },
+      {
+        "config": "d7_2dead",
+        "d": 7,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "dropout_pct": 4.08,
+        "rounds": 7,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "bad",
+        "p": 0.001,
+        "d_eff": 3,
+        "shots": 400000,
+        "failures": 298,
+        "ler": 0.000745,
+        "stderr": 4.314061239134188e-05
+      },
+      {
+        "config": "d7_2dead",
+        "d": 7,
+        "num_dead": 0,
+        "dead_qubits": [],
+        "dropout_pct": 0.0,
+        "rounds": 7,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "healthy",
+        "p": 0.002,
+        "d_eff": 7,
+        "shots": 200000,
+        "failures": 14,
+        "ler": 7e-05,
+        "stderr": 1.870763213236779e-05
+      },
+      {
+        "config": "d7_2dead",
+        "d": 7,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "dropout_pct": 4.08,
+        "rounds": 7,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "good",
+        "p": 0.002,
+        "d_eff": 5,
+        "shots": 200000,
+        "failures": 100,
+        "ler": 0.0005,
+        "stderr": 4.9987498437109255e-05
+      },
+      {
+        "config": "d7_2dead",
+        "d": 7,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "dropout_pct": 4.08,
+        "rounds": 7,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "bad",
+        "p": 0.002,
+        "d_eff": 3,
+        "shots": 200000,
+        "failures": 672,
+        "ler": 0.00336,
+        "stderr": 0.00012939687786032552
+      },
+      {
+        "config": "d7_2dead",
+        "d": 7,
+        "num_dead": 0,
+        "dead_qubits": [],
+        "dropout_pct": 0.0,
+        "rounds": 7,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "healthy",
+        "p": 0.003,
+        "d_eff": 7,
+        "shots": 200000,
+        "failures": 92,
+        "ler": 0.00046,
+        "stderr": 4.79472835518343e-05
+      },
+      {
+        "config": "d7_2dead",
+        "d": 7,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "dropout_pct": 4.08,
+        "rounds": 7,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "good",
+        "p": 0.003,
+        "d_eff": 5,
+        "shots": 200000,
+        "failures": 375,
+        "ler": 0.001875,
+        "stderr": 9.673376801820552e-05
+      },
+      {
+        "config": "d7_2dead",
+        "d": 7,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "dropout_pct": 4.08,
+        "rounds": 7,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "bad",
+        "p": 0.003,
+        "d_eff": 3,
+        "shots": 200000,
+        "failures": 1823,
+        "ler": 0.009115,
+        "stderr": 0.00021250784426698227
+      },
+      {
+        "config": "d7_2dead",
+        "d": 7,
+        "num_dead": 0,
+        "dead_qubits": [],
+        "dropout_pct": 0.0,
+        "rounds": 7,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "healthy",
+        "p": 0.005,
+        "d_eff": 7,
+        "shots": 200000,
+        "failures": 736,
+        "ler": 0.00368,
+        "stderr": 0.00013539677987308265
+      },
+      {
+        "config": "d7_2dead",
+        "d": 7,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "dropout_pct": 4.08,
+        "rounds": 7,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "good",
+        "p": 0.005,
+        "d_eff": 5,
+        "shots": 200000,
+        "failures": 1910,
+        "ler": 0.00955,
+        "stderr": 0.00021747180851779385
+      },
+      {
+        "config": "d7_2dead",
+        "d": 7,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "dropout_pct": 4.08,
+        "rounds": 7,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "bad",
+        "p": 0.005,
+        "d_eff": 3,
+        "shots": 200000,
+        "failures": 6051,
+        "ler": 0.030255,
+        "stderr": 0.0003830119774563192
+      },
+      {
+        "config": "d9_2dead",
+        "d": 9,
+        "num_dead": 0,
+        "dead_qubits": [],
+        "dropout_pct": 0.0,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "healthy",
+        "p": 0.001,
+        "d_eff": 9,
+        "shots": 400000,
+        "failures": 0,
+        "ler": 0.0,
+        "stderr": 0.0
+      },
+      {
+        "config": "d9_2dead",
+        "d": 9,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "dropout_pct": 2.47,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "good",
+        "p": 0.001,
+        "d_eff": 7,
+        "shots": 400000,
+        "failures": 3,
+        "ler": 7.5e-06,
+        "stderr": 4.330110780915426e-06
+      },
+      {
+        "config": "d9_2dead",
+        "d": 9,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "dropout_pct": 2.47,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "bad",
+        "p": 0.001,
+        "d_eff": 4,
+        "shots": 400000,
+        "failures": 30,
+        "ler": 7.5e-05,
+        "stderr": 1.3692550438103194e-05
+      },
+      {
+        "config": "d9_2dead",
+        "d": 9,
+        "num_dead": 0,
+        "dead_qubits": [],
+        "dropout_pct": 0.0,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "healthy",
+        "p": 0.002,
+        "d_eff": 9,
+        "shots": 300000,
+        "failures": 5,
+        "ler": 1.6666666666666667e-05,
+        "stderr": 7.453497811741118e-06
+      },
+      {
+        "config": "d9_2dead",
+        "d": 9,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "dropout_pct": 2.47,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "good",
+        "p": 0.002,
+        "d_eff": 7,
+        "shots": 300000,
+        "failures": 17,
+        "ler": 5.6666666666666664e-05,
+        "stderr": 1.3743296008788619e-05
+      },
+      {
+        "config": "d9_2dead",
+        "d": 9,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "dropout_pct": 2.47,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "bad",
+        "p": 0.002,
+        "d_eff": 4,
+        "shots": 300000,
+        "failures": 220,
+        "ler": 0.0007333333333333333,
+        "stderr": 4.9423191437338927e-05
+      },
+      {
+        "config": "d9_2dead",
+        "d": 9,
+        "num_dead": 0,
+        "dead_qubits": [],
+        "dropout_pct": 0.0,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "healthy",
+        "p": 0.003,
+        "d_eff": 9,
+        "shots": 200000,
+        "failures": 30,
+        "ler": 0.00015,
+        "stderr": 2.7384073838638397e-05
+      },
+      {
+        "config": "d9_2dead",
+        "d": 9,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "dropout_pct": 2.47,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "good",
+        "p": 0.003,
+        "d_eff": 7,
+        "shots": 200000,
+        "failures": 81,
+        "ler": 0.000405,
+        "stderr": 4.499088657717249e-05
+      },
+      {
+        "config": "d9_2dead",
+        "d": 9,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "dropout_pct": 2.47,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "bad",
+        "p": 0.003,
+        "d_eff": 4,
+        "shots": 200000,
+        "failures": 561,
+        "ler": 0.002805,
+        "stderr": 0.00011826098204818021
+      },
+      {
+        "config": "d9_2dead",
+        "d": 9,
+        "num_dead": 0,
+        "dead_qubits": [],
+        "dropout_pct": 0.0,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "healthy",
+        "p": 0.005,
+        "d_eff": 9,
+        "shots": 200000,
+        "failures": 397,
+        "ler": 0.001985,
+        "stderr": 9.952536799731011e-05
+      },
+      {
+        "config": "d9_2dead",
+        "d": 9,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "dropout_pct": 2.47,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "good",
+        "p": 0.005,
+        "d_eff": 7,
+        "shots": 200000,
+        "failures": 732,
+        "ler": 0.00366,
+        "stderr": 0.00013502970784238556
+      },
+      {
+        "config": "d9_2dead",
+        "d": 9,
+        "num_dead": 2,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "dropout_pct": 2.47,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "bad",
+        "p": 0.005,
+        "d_eff": 4,
+        "shots": 200000,
+        "failures": 2969,
+        "ler": 0.014845,
+        "stderr": 0.00027041288777534254
+      },
+      {
+        "config": "d9_3dead",
+        "d": 9,
+        "num_dead": 0,
+        "dead_qubits": [],
+        "dropout_pct": 0.0,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "healthy",
+        "p": 0.001,
+        "d_eff": 9,
+        "shots": 400000,
+        "failures": 0,
+        "ler": 0.0,
+        "stderr": 0.0
+      },
+      {
+        "config": "d9_3dead",
+        "d": 9,
+        "num_dead": 3,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "dropout_pct": 3.7,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "good",
+        "p": 0.001,
+        "d_eff": 7,
+        "shots": 400000,
+        "failures": 1,
+        "ler": 2.5e-06,
+        "stderr": 2.4999968749980467e-06
+      },
+      {
+        "config": "d9_3dead",
+        "d": 9,
+        "num_dead": 3,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "dropout_pct": 3.7,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "bad",
+        "p": 0.001,
+        "d_eff": 4,
+        "shots": 400000,
+        "failures": 58,
+        "ler": 0.000145,
+        "stderr": 1.9038052355742696e-05
+      },
+      {
+        "config": "d9_3dead",
+        "d": 9,
+        "num_dead": 0,
+        "dead_qubits": [],
+        "dropout_pct": 0.0,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "healthy",
+        "p": 0.002,
+        "d_eff": 9,
+        "shots": 300000,
+        "failures": 6,
+        "ler": 2e-05,
+        "stderr": 8.164884159210916e-06
+      },
+      {
+        "config": "d9_3dead",
+        "d": 9,
+        "num_dead": 3,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "dropout_pct": 3.7,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "good",
+        "p": 0.002,
+        "d_eff": 7,
+        "shots": 300000,
+        "failures": 36,
+        "ler": 0.00012,
+        "stderr": 1.999879996399784e-05
+      },
+      {
+        "config": "d9_3dead",
+        "d": 9,
+        "num_dead": 3,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "dropout_pct": 3.7,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "bad",
+        "p": 0.002,
+        "d_eff": 4,
+        "shots": 300000,
+        "failures": 336,
+        "ler": 0.00112,
+        "stderr": 6.106678311488169e-05
+      },
+      {
+        "config": "d9_3dead",
+        "d": 9,
+        "num_dead": 0,
+        "dead_qubits": [],
+        "dropout_pct": 0.0,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "healthy",
+        "p": 0.003,
+        "d_eff": 9,
+        "shots": 200000,
+        "failures": 26,
+        "ler": 0.00013,
+        "stderr": 2.549344033276011e-05
+      },
+      {
+        "config": "d9_3dead",
+        "d": 9,
+        "num_dead": 3,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "dropout_pct": 3.7,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "good",
+        "p": 0.003,
+        "d_eff": 7,
+        "shots": 200000,
+        "failures": 118,
+        "ler": 0.00059,
+        "stderr": 5.4297877490745436e-05
+      },
+      {
+        "config": "d9_3dead",
+        "d": 9,
+        "num_dead": 3,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "dropout_pct": 3.7,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "bad",
+        "p": 0.003,
+        "d_eff": 4,
+        "shots": 200000,
+        "failures": 773,
+        "ler": 0.003865,
+        "stderr": 0.0001387454823588862
+      },
+      {
+        "config": "d9_3dead",
+        "d": 9,
+        "num_dead": 0,
+        "dead_qubits": [],
+        "dropout_pct": 0.0,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "healthy",
+        "p": 0.005,
+        "d_eff": 9,
+        "shots": 200000,
+        "failures": 424,
+        "ler": 0.00212,
+        "stderr": 0.00010284710982813274
+      },
+      {
+        "config": "d9_3dead",
+        "d": 9,
+        "num_dead": 3,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "dropout_pct": 3.7,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "good",
+        "p": 0.005,
+        "d_eff": 7,
+        "shots": 200000,
+        "failures": 1090,
+        "ler": 0.00545,
+        "stderr": 0.0001646252942290461
+      },
+      {
+        "config": "d9_3dead",
+        "d": 9,
+        "num_dead": 3,
+        "dead_qubits": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "dropout_pct": 3.7,
+        "rounds": 9,
+        "basis": "Z",
+        "scope": "patch",
+        "mode": "bad",
+        "p": 0.005,
+        "d_eff": 4,
+        "shots": 200000,
+        "failures": 4090,
+        "ler": 0.02045,
+        "stderr": 0.0003164790474897193
+      }
+    ]
+  },
+  "part_b_gross_qldpc": {
+    "algebraic_verification": {
+      "healthy_gross": {
+        "ell": 6,
+        "m": 12,
+        "n": 144,
+        "k": 12,
+        "nominal_d": 12,
+        "rank_hx": 66,
+        "rank_hz": 66,
+        "hx_hz_t_zero_mod2": true,
+        "A_poly": "x^3 + y + y^2",
+        "B_poly": "y^3 + x + x^2"
+      },
+      "dead1_gross_surgery": {
+        "dead_qubit": 0,
+        "n": 143,
+        "k": 13,
+        "rank_hx": 65,
+        "rank_hz": 65,
+        "hx_hz_t_zero_mod2": true,
+        "healthy_x_checks": 69,
+        "healthy_z_checks": 69,
+        "merged_weight10_x_checks": 2,
+        "merged_weight10_z_checks": 2
+      }
+    },
+    "dem_and_hook_analysis": {
+      "healthy_good_interleaved": {
+        "num_detectors": 360,
+        "num_observables": 12,
+        "dem_total_mechanisms": 3024,
+        "dem_obs_flipping_mechanisms": 1386,
+        "dem_max_hyperedge_degree": 5,
+        "dem_high_deg_ge4_mechanisms": 864,
+        "dem_high_deg_ge6_mechanisms": 0,
+        "dem_degree_histogram": {
+          "2": 288,
+          "3": 1872,
+          "4": 576,
+          "5": 288
+        },
+        "x_check_pure_block_hooks_w3plus": 0,
+        "x_check_max_single_block_hook_weight": 2,
+        "stim_search_d_circ_upper_bound": 11
+      },
+      "healthy_bad_blockgrouped": {
+        "num_detectors": 360,
+        "num_observables": 12,
+        "dem_total_mechanisms": 3024,
+        "dem_obs_flipping_mechanisms": 1174,
+        "dem_max_hyperedge_degree": 9,
+        "dem_high_deg_ge4_mechanisms": 864,
+        "dem_high_deg_ge6_mechanisms": 864,
+        "dem_degree_histogram": {
+          "2": 288,
+          "3": 1872,
+          "6": 576,
+          "9": 288
+        },
+        "x_check_pure_block_hooks_w3plus": 72,
+        "x_check_max_single_block_hook_weight": 3,
+        "stim_search_d_circ_upper_bound": null
+      },
+      "dead1_good_interleaved": {
+        "num_detectors": 355,
+        "num_observables": 13,
+        "dem_total_mechanisms": 3047,
+        "dem_obs_flipping_mechanisms": 1472,
+        "dem_max_hyperedge_degree": 10,
+        "dem_high_deg_ge4_mechanisms": 969,
+        "dem_high_deg_ge6_mechanisms": 56,
+        "dem_degree_histogram": {
+          "2": 284,
+          "3": 1794,
+          "4": 613,
+          "5": 300,
+          "6": 24,
+          "7": 16,
+          "8": 8,
+          "9": 4,
+          "10": 4
+        },
+        "x_check_pure_block_hooks_w3plus": 2,
+        "x_check_max_single_block_hook_weight": 4,
+        "stim_search_d_circ_upper_bound": 3
+      },
+      "dead1_bad_blockgrouped": {
+        "num_detectors": 355,
+        "num_observables": 13,
+        "dem_total_mechanisms": 3047,
+        "dem_obs_flipping_mechanisms": 1228,
+        "dem_max_hyperedge_degree": 12,
+        "dem_high_deg_ge4_mechanisms": 969,
+        "dem_high_deg_ge6_mechanisms": 880,
+        "dem_degree_histogram": {
+          "2": 284,
+          "3": 1794,
+          "4": 89,
+          "6": 552,
+          "7": 20,
+          "8": 4,
+          "9": 264,
+          "10": 24,
+          "12": 16
+        },
+        "x_check_pure_block_hooks_w3plus": 79,
+        "x_check_max_single_block_hook_weight": 5,
+        "stim_search_d_circ_upper_bound": 3
+      }
+    },
+    "bp_memory_simulation": [
+      {
+        "variant": "healthy_good_interleaved",
+        "order_mode": "good",
+        "n_data": 144,
+        "k_logical": 12,
+        "rounds": 4,
+        "p": 0.001,
+        "shots": 4000,
+        "bp_converged_pct": 98.97,
+        "block_failures": 24,
+        "block_ler": 0.006,
+        "per_logical_qubit_ler": 0.001375,
+        "block_stderr": 0.001221065108829173
+      },
+      {
+        "variant": "healthy_good_interleaved",
+        "order_mode": "good",
+        "n_data": 144,
+        "k_logical": 12,
+        "rounds": 4,
+        "p": 0.002,
+        "shots": 4000,
+        "bp_converged_pct": 95.88,
+        "block_failures": 93,
+        "block_ler": 0.02325,
+        "per_logical_qubit_ler": 0.006833333333333334,
+        "block_stderr": 0.0023827210023416507
+      },
+      {
+        "variant": "healthy_good_interleaved",
+        "order_mode": "good",
+        "n_data": 144,
+        "k_logical": 12,
+        "rounds": 4,
+        "p": 0.003,
+        "shots": 4000,
+        "bp_converged_pct": 88.78,
+        "block_failures": 308,
+        "block_ler": 0.077,
+        "per_logical_qubit_ler": 0.021895833333333333,
+        "block_stderr": 0.004215180897660265
+      },
+      {
+        "variant": "healthy_good_interleaved",
+        "order_mode": "good",
+        "n_data": 144,
+        "k_logical": 12,
+        "rounds": 4,
+        "p": 0.005,
+        "shots": 4000,
+        "bp_converged_pct": 64.47,
+        "block_failures": 1109,
+        "block_ler": 0.27725,
+        "per_logical_qubit_ler": 0.09310416666666667,
+        "block_stderr": 0.007077825186807033
+      },
+      {
+        "variant": "healthy_bad_blockgrouped",
+        "order_mode": "bad",
+        "n_data": 144,
+        "k_logical": 12,
+        "rounds": 4,
+        "p": 0.001,
+        "shots": 4000,
+        "bp_converged_pct": 79.0,
+        "block_failures": 402,
+        "block_ler": 0.1005,
+        "per_logical_qubit_ler": 0.022916666666666665,
+        "block_stderr": 0.004753939156110436
+      },
+      {
+        "variant": "healthy_bad_blockgrouped",
+        "order_mode": "bad",
+        "n_data": 144,
+        "k_logical": 12,
+        "rounds": 4,
+        "p": 0.002,
+        "shots": 4000,
+        "bp_converged_pct": 58.0,
+        "block_failures": 968,
+        "block_ler": 0.242,
+        "per_logical_qubit_ler": 0.06054166666666667,
+        "block_stderr": 0.006771927347513409
+      },
+      {
+        "variant": "healthy_bad_blockgrouped",
+        "order_mode": "bad",
+        "n_data": 144,
+        "k_logical": 12,
+        "rounds": 4,
+        "p": 0.003,
+        "shots": 4000,
+        "bp_converged_pct": 40.6,
+        "block_failures": 1593,
+        "block_ler": 0.39825,
+        "per_logical_qubit_ler": 0.1100625,
+        "block_stderr": 0.00774026707388059
+      },
+      {
+        "variant": "healthy_bad_blockgrouped",
+        "order_mode": "bad",
+        "n_data": 144,
+        "k_logical": 12,
+        "rounds": 4,
+        "p": 0.005,
+        "shots": 4000,
+        "bp_converged_pct": 18.1,
+        "block_failures": 2628,
+        "block_ler": 0.657,
+        "per_logical_qubit_ler": 0.2159375,
+        "block_stderr": 0.007505847720277837
+      },
+      {
+        "variant": "dead1_good_interleaved",
+        "order_mode": "good",
+        "n_data": 143,
+        "k_logical": 13,
+        "rounds": 4,
+        "p": 0.001,
+        "shots": 4000,
+        "bp_converged_pct": 98.5,
+        "block_failures": 39,
+        "block_ler": 0.00975,
+        "per_logical_qubit_ler": 0.002576923076923077,
+        "block_stderr": 0.0015536197652578961
+      },
+      {
+        "variant": "dead1_good_interleaved",
+        "order_mode": "good",
+        "n_data": 143,
+        "k_logical": 13,
+        "rounds": 4,
+        "p": 0.002,
+        "shots": 4000,
+        "bp_converged_pct": 93.5,
+        "block_failures": 192,
+        "block_ler": 0.048,
+        "per_logical_qubit_ler": 0.012692307692307692,
+        "block_stderr": 0.0033799408278844174
+      },
+      {
+        "variant": "dead1_good_interleaved",
+        "order_mode": "good",
+        "n_data": 143,
+        "k_logical": 13,
+        "rounds": 4,
+        "p": 0.003,
+        "shots": 4000,
+        "bp_converged_pct": 85.53,
+        "block_failures": 426,
+        "block_ler": 0.1065,
+        "per_logical_qubit_ler": 0.03151923076923077,
+        "block_stderr": 0.0048774416962173925
+      },
+      {
+        "variant": "dead1_good_interleaved",
+        "order_mode": "good",
+        "n_data": 143,
+        "k_logical": 13,
+        "rounds": 4,
+        "p": 0.005,
+        "shots": 4000,
+        "bp_converged_pct": 60.85,
+        "block_failures": 1327,
+        "block_ler": 0.33175,
+        "per_logical_qubit_ler": 0.11378846153846153,
+        "block_stderr": 0.0074446614681260015
+      },
+      {
+        "variant": "dead1_bad_blockgrouped",
+        "order_mode": "bad",
+        "n_data": 143,
+        "k_logical": 13,
+        "rounds": 4,
+        "p": 0.001,
+        "shots": 4000,
+        "bp_converged_pct": 80.3,
+        "block_failures": 387,
+        "block_ler": 0.09675,
+        "per_logical_qubit_ler": 0.022153846153846152,
+        "block_stderr": 0.004674115892337288
+      },
+      {
+        "variant": "dead1_bad_blockgrouped",
+        "order_mode": "bad",
+        "n_data": 143,
+        "k_logical": 13,
+        "rounds": 4,
+        "p": 0.002,
+        "shots": 4000,
+        "bp_converged_pct": 55.12,
+        "block_failures": 1056,
+        "block_ler": 0.264,
+        "per_logical_qubit_ler": 0.062461538461538464,
+        "block_stderr": 0.006969648484679841
+      },
+      {
+        "variant": "dead1_bad_blockgrouped",
+        "order_mode": "bad",
+        "n_data": 143,
+        "k_logical": 13,
+        "rounds": 4,
+        "p": 0.003,
+        "shots": 4000,
+        "bp_converged_pct": 40.67,
+        "block_failures": 1573,
+        "block_ler": 0.39325,
+        "per_logical_qubit_ler": 0.10465384615384615,
+        "block_stderr": 0.0077234130651545494
+      },
+      {
+        "variant": "dead1_bad_blockgrouped",
+        "order_mode": "bad",
+        "n_data": 143,
+        "k_logical": 13,
+        "rounds": 4,
+        "p": 0.005,
+        "shots": 4000,
+        "bp_converged_pct": 18.07,
+        "block_failures": 2696,
+        "block_ler": 0.674,
+        "per_logical_qubit_ler": 0.2201923076923077,
+        "block_stderr": 0.007411545048098945
+      }
+    ]
+  }
+}

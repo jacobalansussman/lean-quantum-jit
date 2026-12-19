@@ -1,0 +1,2209 @@
+{
+  "experiment": "Moonshot Pillar B \u2014 Self-Healing 144q Gross & 288q Two-Gross qLDPC Compiler (CP-SAT + BP+OSD)",
+  "versions": {
+    "stim": "1.16.0",
+    "ortools": "9.15.6755",
+    "osd_method": "OSD_CS",
+    "gross_osd_order": 5,
+    "twogross_osd_order": 4,
+    "bp_max_iter": 30
+  },
+  "rounds": 4,
+  "gross_shots": 3000,
+  "twogross_shots": 2000,
+  "elapsed_sec": 3815.85,
+  "base_codes": {
+    "gross_144": {
+      "name": "IBM_Gross_144_12_12",
+      "ell": 6,
+      "m": 12,
+      "left_size": 72,
+      "n": 144,
+      "k": 12,
+      "nominal_d": 12,
+      "rank_hx": 66,
+      "rank_hz": 66,
+      "css_commutes": true,
+      "A_poly": "x^3 + y + y^2",
+      "B_poly": "y^3 + x + x^2"
+    },
+    "twogross_288": {
+      "name": "IBM_TwoGross_288_12_18",
+      "ell": 12,
+      "m": 12,
+      "left_size": 144,
+      "n": 288,
+      "k": 12,
+      "nominal_d": 18,
+      "rank_hx": 138,
+      "rank_hz": 138,
+      "css_commutes": true,
+      "A_poly": "x^3 + y^2 + y^7",
+      "B_poly": "y^3 + x + x^2"
+    }
+  },
+  "configs": {
+    "gross_healthy": {
+      "code_family": "IBM_Gross_144_12_12",
+      "dead_qubits": [],
+      "num_dead": 0,
+      "dropout_pct": 0.0,
+      "n_orig": 144,
+      "n_live": 144,
+      "rank_hx": 66,
+      "rank_hz": 66,
+      "k_total_surviving": 12,
+      "k_protected_logical": 12,
+      "k_local_gauge": 0,
+      "css_commutes": true,
+      "hx_healthy_count": 72,
+      "hx_super_count": 0,
+      "hz_healthy_count": 72,
+      "hz_super_count": 0,
+      "x_check_weight_dist": {
+        "6": 72
+      },
+      "z_check_weight_dist": {
+        "6": 72
+      },
+      "cpsat_good": {
+        "status": "OPTIMAL",
+        "cycle_depth_T": 7,
+        "cpsat_solve_ms": 2223.9,
+        "total_search_ms": 2714.72,
+        "proven_infeasible_depths": [
+          6
+        ],
+        "soft_parity_violations": 0,
+        "audit": {
+          "cycle_depth_T": 7,
+          "total_cnots": 864,
+          "qubit_collisions": 0,
+          "css_commutation_violations": 0,
+          "x_check_pure_block_hooks_w3plus": 0,
+          "x_check_max_single_block_hook": 2
+        },
+        "dem_p002": {
+          "num_detectors": 360,
+          "num_observables": 12,
+          "dem_total_mechanisms": 3024,
+          "dem_obs_flipping_mechanisms": 1430,
+          "dem_max_hyperedge_degree": 5,
+          "dem_deg_ge4_mechanisms": 864,
+          "dem_deg_ge6_mechanisms": 0,
+          "dem_degree_histogram": {
+            "2": 288,
+            "3": 1872,
+            "4": 576,
+            "5": 288
+          }
+        }
+      },
+      "cpsat_bad": {
+        "status": "OPTIMAL",
+        "cycle_depth_T": 9,
+        "cpsat_solve_ms": 5432.76,
+        "total_search_ms": 8143.27,
+        "proven_infeasible_depths": [
+          8
+        ],
+        "soft_parity_violations": 0,
+        "audit": {
+          "cycle_depth_T": 9,
+          "total_cnots": 864,
+          "qubit_collisions": 0,
+          "css_commutation_violations": 0,
+          "x_check_pure_block_hooks_w3plus": 72,
+          "x_check_max_single_block_hook": 3
+        },
+        "dem_p002": {
+          "num_detectors": 360,
+          "num_observables": 12,
+          "dem_total_mechanisms": 3024,
+          "dem_obs_flipping_mechanisms": 1214,
+          "dem_max_hyperedge_degree": 9,
+          "dem_deg_ge4_mechanisms": 864,
+          "dem_deg_ge6_mechanisms": 864,
+          "dem_degree_histogram": {
+            "2": 288,
+            "3": 1872,
+            "6": 576,
+            "9": 288
+          }
+        }
+      }
+    },
+    "gross_dead1": {
+      "code_family": "IBM_Gross_144_12_12",
+      "dead_qubits": [
+        0
+      ],
+      "num_dead": 1,
+      "dropout_pct": 0.69,
+      "n_orig": 144,
+      "n_live": 143,
+      "rank_hx": 65,
+      "rank_hz": 65,
+      "k_total_surviving": 13,
+      "k_protected_logical": 12,
+      "k_local_gauge": 1,
+      "css_commutes": true,
+      "hx_healthy_count": 69,
+      "hx_super_count": 2,
+      "hz_healthy_count": 69,
+      "hz_super_count": 2,
+      "x_check_weight_dist": {
+        "6": 69,
+        "10": 2
+      },
+      "z_check_weight_dist": {
+        "6": 69,
+        "10": 2
+      },
+      "cpsat_good": {
+        "status": "OPTIMAL",
+        "cycle_depth_T": 11,
+        "cpsat_solve_ms": 1126.61,
+        "total_search_ms": 1135.06,
+        "proven_infeasible_depths": [],
+        "soft_parity_violations": 0,
+        "audit": {
+          "cycle_depth_T": 11,
+          "total_cnots": 868,
+          "qubit_collisions": 0,
+          "css_commutation_violations": 0,
+          "x_check_pure_block_hooks_w3plus": 0,
+          "x_check_max_single_block_hook": 3
+        },
+        "dem_p002": {
+          "num_detectors": 355,
+          "num_observables": 12,
+          "dem_total_mechanisms": 3047,
+          "dem_obs_flipping_mechanisms": 1455,
+          "dem_max_hyperedge_degree": 8,
+          "dem_deg_ge4_mechanisms": 969,
+          "dem_deg_ge6_mechanisms": 108,
+          "dem_degree_histogram": {
+            "2": 284,
+            "3": 1794,
+            "4": 565,
+            "5": 296,
+            "6": 88,
+            "7": 16,
+            "8": 4
+          }
+        }
+      },
+      "cpsat_bad": {
+        "status": "OPTIMAL",
+        "cycle_depth_T": 11,
+        "cpsat_solve_ms": 2505.58,
+        "total_search_ms": 2513.76,
+        "proven_infeasible_depths": [],
+        "soft_parity_violations": 0,
+        "audit": {
+          "cycle_depth_T": 11,
+          "total_cnots": 868,
+          "qubit_collisions": 0,
+          "css_commutation_violations": 0,
+          "x_check_pure_block_hooks_w3plus": 79,
+          "x_check_max_single_block_hook": 5
+        },
+        "dem_p002": {
+          "num_detectors": 355,
+          "num_observables": 12,
+          "dem_total_mechanisms": 3047,
+          "dem_obs_flipping_mechanisms": 1259,
+          "dem_max_hyperedge_degree": 12,
+          "dem_deg_ge4_mechanisms": 969,
+          "dem_deg_ge6_mechanisms": 884,
+          "dem_degree_histogram": {
+            "2": 284,
+            "3": 1794,
+            "4": 85,
+            "6": 536,
+            "7": 32,
+            "8": 4,
+            "9": 272,
+            "10": 24,
+            "11": 4,
+            "12": 12
+          }
+        }
+      }
+    },
+    "gross_dead2": {
+      "code_family": "IBM_Gross_144_12_12",
+      "dead_qubits": [
+        0,
+        39
+      ],
+      "num_dead": 2,
+      "dropout_pct": 1.39,
+      "n_orig": 144,
+      "n_live": 142,
+      "rank_hx": 64,
+      "rank_hz": 64,
+      "k_total_surviving": 14,
+      "k_protected_logical": 12,
+      "k_local_gauge": 2,
+      "css_commutes": true,
+      "hx_healthy_count": 66,
+      "hx_super_count": 4,
+      "hz_healthy_count": 66,
+      "hz_super_count": 4,
+      "x_check_weight_dist": {
+        "6": 66,
+        "10": 4
+      },
+      "z_check_weight_dist": {
+        "6": 66,
+        "10": 4
+      },
+      "cpsat_good": {
+        "status": "OPTIMAL",
+        "cycle_depth_T": 11,
+        "cpsat_solve_ms": 1159.92,
+        "total_search_ms": 1170.75,
+        "proven_infeasible_depths": [],
+        "soft_parity_violations": 0,
+        "audit": {
+          "cycle_depth_T": 11,
+          "total_cnots": 872,
+          "qubit_collisions": 0,
+          "css_commutation_violations": 0,
+          "x_check_pure_block_hooks_w3plus": 0,
+          "x_check_max_single_block_hook": 3
+        },
+        "dem_p002": {
+          "num_detectors": 350,
+          "num_observables": 12,
+          "dem_total_mechanisms": 3058,
+          "dem_obs_flipping_mechanisms": 1574,
+          "dem_max_hyperedge_degree": 9,
+          "dem_deg_ge4_mechanisms": 1062,
+          "dem_deg_ge6_mechanisms": 96,
+          "dem_degree_histogram": {
+            "2": 280,
+            "3": 1716,
+            "4": 658,
+            "5": 308,
+            "6": 68,
+            "7": 16,
+            "8": 8,
+            "9": 4
+          }
+        }
+      },
+      "cpsat_bad": {
+        "status": "OPTIMAL",
+        "cycle_depth_T": 11,
+        "cpsat_solve_ms": 2716.06,
+        "total_search_ms": 2724.28,
+        "proven_infeasible_depths": [],
+        "soft_parity_violations": 0,
+        "audit": {
+          "cycle_depth_T": 11,
+          "total_cnots": 872,
+          "qubit_collisions": 0,
+          "css_commutation_violations": 0,
+          "x_check_pure_block_hooks_w3plus": 86,
+          "x_check_max_single_block_hook": 5
+        },
+        "dem_p002": {
+          "num_detectors": 350,
+          "num_observables": 12,
+          "dem_total_mechanisms": 3070,
+          "dem_obs_flipping_mechanisms": 1422,
+          "dem_max_hyperedge_degree": 12,
+          "dem_deg_ge4_mechanisms": 1074,
+          "dem_deg_ge6_mechanisms": 896,
+          "dem_degree_histogram": {
+            "2": 280,
+            "3": 1716,
+            "4": 174,
+            "5": 4,
+            "6": 496,
+            "7": 68,
+            "9": 240,
+            "10": 60,
+            "11": 12,
+            "12": 20
+          }
+        }
+      }
+    },
+    "gross_dead3": {
+      "code_family": "IBM_Gross_144_12_12",
+      "dead_qubits": [
+        0,
+        29,
+        95
+      ],
+      "num_dead": 3,
+      "dropout_pct": 2.08,
+      "n_orig": 144,
+      "n_live": 141,
+      "rank_hx": 63,
+      "rank_hz": 63,
+      "k_total_surviving": 15,
+      "k_protected_logical": 12,
+      "k_local_gauge": 3,
+      "css_commutes": true,
+      "hx_healthy_count": 64,
+      "hx_super_count": 5,
+      "hz_healthy_count": 64,
+      "hz_super_count": 5,
+      "x_check_weight_dist": {
+        "6": 64,
+        "10": 4,
+        "14": 1
+      },
+      "z_check_weight_dist": {
+        "6": 64,
+        "10": 4,
+        "14": 1
+      },
+      "cpsat_good": {
+        "status": "OPTIMAL",
+        "cycle_depth_T": 14,
+        "cpsat_solve_ms": 1348.07,
+        "total_search_ms": 1356.22,
+        "proven_infeasible_depths": [],
+        "soft_parity_violations": 0,
+        "audit": {
+          "cycle_depth_T": 14,
+          "total_cnots": 876,
+          "qubit_collisions": 0,
+          "css_commutation_violations": 0,
+          "x_check_pure_block_hooks_w3plus": 0,
+          "x_check_max_single_block_hook": 4
+        },
+        "dem_p002": {
+          "num_detectors": 345,
+          "num_observables": 12,
+          "dem_total_mechanisms": 3093,
+          "dem_obs_flipping_mechanisms": 1519,
+          "dem_max_hyperedge_degree": 12,
+          "dem_deg_ge4_mechanisms": 1179,
+          "dem_deg_ge6_mechanisms": 184,
+          "dem_degree_histogram": {
+            "2": 276,
+            "3": 1638,
+            "4": 695,
+            "5": 300,
+            "6": 112,
+            "7": 36,
+            "8": 16,
+            "9": 8,
+            "10": 4,
+            "11": 4,
+            "12": 4
+          }
+        }
+      },
+      "cpsat_bad": {
+        "status": "OPTIMAL",
+        "cycle_depth_T": 14,
+        "cpsat_solve_ms": 2676.98,
+        "total_search_ms": 2698.6,
+        "proven_infeasible_depths": [],
+        "soft_parity_violations": 0,
+        "audit": {
+          "cycle_depth_T": 14,
+          "total_cnots": 876,
+          "qubit_collisions": 0,
+          "css_commutation_violations": 0,
+          "x_check_pure_block_hooks_w3plus": 92,
+          "x_check_max_single_block_hook": 7
+        },
+        "dem_p002": {
+          "num_detectors": 345,
+          "num_observables": 12,
+          "dem_total_mechanisms": 3093,
+          "dem_obs_flipping_mechanisms": 1339,
+          "dem_max_hyperedge_degree": 17,
+          "dem_deg_ge4_mechanisms": 1179,
+          "dem_deg_ge6_mechanisms": 912,
+          "dem_degree_histogram": {
+            "2": 276,
+            "3": 1638,
+            "4": 259,
+            "5": 8,
+            "6": 444,
+            "7": 104,
+            "8": 4,
+            "9": 224,
+            "10": 80,
+            "11": 4,
+            "12": 24,
+            "13": 12,
+            "14": 4,
+            "16": 4,
+            "17": 8
+          }
+        }
+      }
+    },
+    "gross_dead5": {
+      "code_family": "IBM_Gross_144_12_12",
+      "dead_qubits": [
+        0,
+        25,
+        52,
+        85,
+        121
+      ],
+      "num_dead": 5,
+      "dropout_pct": 3.47,
+      "n_orig": 144,
+      "n_live": 139,
+      "rank_hx": 61,
+      "rank_hz": 61,
+      "k_total_surviving": 17,
+      "k_protected_logical": 12,
+      "k_local_gauge": 5,
+      "css_commutes": true,
+      "hx_healthy_count": 58,
+      "hx_super_count": 9,
+      "hz_healthy_count": 58,
+      "hz_super_count": 9,
+      "x_check_weight_dist": {
+        "6": 58,
+        "10": 8,
+        "14": 1
+      },
+      "z_check_weight_dist": {
+        "6": 58,
+        "10": 8,
+        "14": 1
+      },
+      "cpsat_good": {
+        "status": "OPTIMAL",
+        "cycle_depth_T": 14,
+        "cpsat_solve_ms": 1533.36,
+        "total_search_ms": 1541.58,
+        "proven_infeasible_depths": [],
+        "soft_parity_violations": 0,
+        "audit": {
+          "cycle_depth_T": 14,
+          "total_cnots": 884,
+          "qubit_collisions": 0,
+          "css_commutation_violations": 0,
+          "x_check_pure_block_hooks_w3plus": 1,
+          "x_check_max_single_block_hook": 4
+        },
+        "dem_p002": {
+          "num_detectors": 335,
+          "num_observables": 12,
+          "dem_total_mechanisms": 3131,
+          "dem_obs_flipping_mechanisms": 1627,
+          "dem_max_hyperedge_degree": 9,
+          "dem_deg_ge4_mechanisms": 1342,
+          "dem_deg_ge6_mechanisms": 272,
+          "dem_degree_histogram": {
+            "2": 268,
+            "3": 1521,
+            "4": 723,
+            "5": 347,
+            "6": 144,
+            "7": 72,
+            "8": 44,
+            "9": 12
+          }
+        }
+      },
+      "cpsat_bad": {
+        "status": "OPTIMAL",
+        "cycle_depth_T": 14,
+        "cpsat_solve_ms": 3397.98,
+        "total_search_ms": 3408.38,
+        "proven_infeasible_depths": [],
+        "soft_parity_violations": 0,
+        "audit": {
+          "cycle_depth_T": 14,
+          "total_cnots": 884,
+          "qubit_collisions": 0,
+          "css_commutation_violations": 0,
+          "x_check_pure_block_hooks_w3plus": 104,
+          "x_check_max_single_block_hook": 7
+        },
+        "dem_p002": {
+          "num_detectors": 335,
+          "num_observables": 12,
+          "dem_total_mechanisms": 3135,
+          "dem_obs_flipping_mechanisms": 1431,
+          "dem_max_hyperedge_degree": 16,
+          "dem_deg_ge4_mechanisms": 1346,
+          "dem_deg_ge6_mechanisms": 944,
+          "dem_degree_histogram": {
+            "2": 268,
+            "3": 1521,
+            "4": 331,
+            "5": 71,
+            "6": 424,
+            "7": 100,
+            "8": 16,
+            "9": 212,
+            "10": 84,
+            "11": 40,
+            "12": 40,
+            "13": 12,
+            "14": 4,
+            "15": 4,
+            "16": 8
+          }
+        }
+      }
+    },
+    "twogross_healthy": {
+      "code_family": "IBM_TwoGross_288_12_18",
+      "dead_qubits": [],
+      "num_dead": 0,
+      "dropout_pct": 0.0,
+      "n_orig": 288,
+      "n_live": 288,
+      "rank_hx": 138,
+      "rank_hz": 138,
+      "k_total_surviving": 12,
+      "k_protected_logical": 12,
+      "k_local_gauge": 0,
+      "css_commutes": true,
+      "hx_healthy_count": 144,
+      "hx_super_count": 0,
+      "hz_healthy_count": 144,
+      "hz_super_count": 0,
+      "x_check_weight_dist": {
+        "6": 144
+      },
+      "z_check_weight_dist": {
+        "6": 144
+      },
+      "cpsat_good": {
+        "status": "OPTIMAL",
+        "cycle_depth_T": 7,
+        "cpsat_solve_ms": 2820.44,
+        "total_search_ms": 3502.75,
+        "proven_infeasible_depths": [
+          6
+        ],
+        "soft_parity_violations": 0,
+        "audit": {
+          "cycle_depth_T": 7,
+          "total_cnots": 1728,
+          "qubit_collisions": 0,
+          "css_commutation_violations": 0,
+          "x_check_pure_block_hooks_w3plus": 0,
+          "x_check_max_single_block_hook": 2
+        },
+        "dem_p002": {
+          "num_detectors": 720,
+          "num_observables": 12,
+          "dem_total_mechanisms": 6048,
+          "dem_obs_flipping_mechanisms": 3380,
+          "dem_max_hyperedge_degree": 5,
+          "dem_deg_ge4_mechanisms": 1728,
+          "dem_deg_ge6_mechanisms": 0,
+          "dem_degree_histogram": {
+            "2": 576,
+            "3": 3744,
+            "4": 1152,
+            "5": 576
+          }
+        }
+      },
+      "cpsat_bad": {
+        "status": "OPTIMAL",
+        "cycle_depth_T": 10,
+        "cpsat_solve_ms": 4168.87,
+        "total_search_ms": 20254.79,
+        "proven_infeasible_depths": [
+          8
+        ],
+        "soft_parity_violations": 0,
+        "audit": {
+          "cycle_depth_T": 10,
+          "total_cnots": 1728,
+          "qubit_collisions": 0,
+          "css_commutation_violations": 0,
+          "x_check_pure_block_hooks_w3plus": 144,
+          "x_check_max_single_block_hook": 3
+        },
+        "dem_p002": {
+          "num_detectors": 720,
+          "num_observables": 12,
+          "dem_total_mechanisms": 6048,
+          "dem_obs_flipping_mechanisms": 2760,
+          "dem_max_hyperedge_degree": 9,
+          "dem_deg_ge4_mechanisms": 1728,
+          "dem_deg_ge6_mechanisms": 1728,
+          "dem_degree_histogram": {
+            "2": 576,
+            "3": 3744,
+            "6": 1152,
+            "9": 576
+          }
+        }
+      }
+    },
+    "twogross_dead1": {
+      "code_family": "IBM_TwoGross_288_12_18",
+      "dead_qubits": [
+        0
+      ],
+      "num_dead": 1,
+      "dropout_pct": 0.35,
+      "n_orig": 288,
+      "n_live": 287,
+      "rank_hx": 137,
+      "rank_hz": 137,
+      "k_total_surviving": 13,
+      "k_protected_logical": 12,
+      "k_local_gauge": 1,
+      "css_commutes": true,
+      "hx_healthy_count": 141,
+      "hx_super_count": 2,
+      "hz_healthy_count": 141,
+      "hz_super_count": 2,
+      "x_check_weight_dist": {
+        "6": 141,
+        "10": 2
+      },
+      "z_check_weight_dist": {
+        "6": 141,
+        "10": 2
+      },
+      "cpsat_good": {
+        "status": "OPTIMAL",
+        "cycle_depth_T": 11,
+        "cpsat_solve_ms": 2603.73,
+        "total_search_ms": 2625.8,
+        "proven_infeasible_depths": [],
+        "soft_parity_violations": 0,
+        "audit": {
+          "cycle_depth_T": 11,
+          "total_cnots": 1732,
+          "qubit_collisions": 0,
+          "css_commutation_violations": 0,
+          "x_check_pure_block_hooks_w3plus": 0,
+          "x_check_max_single_block_hook": 3
+        },
+        "dem_p002": {
+          "num_detectors": 715,
+          "num_observables": 12,
+          "dem_total_mechanisms": 6071,
+          "dem_obs_flipping_mechanisms": 3477,
+          "dem_max_hyperedge_degree": 11,
+          "dem_deg_ge4_mechanisms": 1833,
+          "dem_deg_ge6_mechanisms": 152,
+          "dem_degree_histogram": {
+            "2": 572,
+            "3": 3666,
+            "4": 1097,
+            "5": 584,
+            "6": 124,
+            "7": 12,
+            "8": 8,
+            "9": 4,
+            "11": 4
+          }
+        }
+      },
+      "cpsat_bad": {
+        "status": "OPTIMAL",
+        "cycle_depth_T": 11,
+        "cpsat_solve_ms": 5593.64,
+        "total_search_ms": 5615.28,
+        "proven_infeasible_depths": [],
+        "soft_parity_violations": 0,
+        "audit": {
+          "cycle_depth_T": 11,
+          "total_cnots": 1732,
+          "qubit_collisions": 0,
+          "css_commutation_violations": 0,
+          "x_check_pure_block_hooks_w3plus": 151,
+          "x_check_max_single_block_hook": 5
+        },
+        "dem_p002": {
+          "num_detectors": 715,
+          "num_observables": 12,
+          "dem_total_mechanisms": 6071,
+          "dem_obs_flipping_mechanisms": 2857,
+          "dem_max_hyperedge_degree": 12,
+          "dem_deg_ge4_mechanisms": 1833,
+          "dem_deg_ge6_mechanisms": 1740,
+          "dem_degree_histogram": {
+            "2": 572,
+            "3": 3666,
+            "4": 89,
+            "5": 4,
+            "6": 1104,
+            "7": 36,
+            "8": 12,
+            "9": 548,
+            "10": 24,
+            "11": 4,
+            "12": 12
+          }
+        }
+      }
+    },
+    "twogross_dead3": {
+      "code_family": "IBM_TwoGross_288_12_18",
+      "dead_qubits": [
+        0,
+        65,
+        199
+      ],
+      "num_dead": 3,
+      "dropout_pct": 1.04,
+      "n_orig": 288,
+      "n_live": 285,
+      "rank_hx": 135,
+      "rank_hz": 135,
+      "k_total_surviving": 15,
+      "k_protected_logical": 12,
+      "k_local_gauge": 3,
+      "css_commutes": true,
+      "hx_healthy_count": 135,
+      "hx_super_count": 6,
+      "hz_healthy_count": 135,
+      "hz_super_count": 6,
+      "x_check_weight_dist": {
+        "6": 135,
+        "10": 6
+      },
+      "z_check_weight_dist": {
+        "6": 135,
+        "10": 6
+      },
+      "cpsat_good": {
+        "status": "OPTIMAL",
+        "cycle_depth_T": 11,
+        "cpsat_solve_ms": 2656.81,
+        "total_search_ms": 2677.26,
+        "proven_infeasible_depths": [],
+        "soft_parity_violations": 0,
+        "audit": {
+          "cycle_depth_T": 11,
+          "total_cnots": 1740,
+          "qubit_collisions": 0,
+          "css_commutation_violations": 0,
+          "x_check_pure_block_hooks_w3plus": 1,
+          "x_check_max_single_block_hook": 3
+        },
+        "dem_p002": {
+          "num_detectors": 705,
+          "num_observables": 12,
+          "dem_total_mechanisms": 6117,
+          "dem_obs_flipping_mechanisms": 3591,
+          "dem_max_hyperedge_degree": 10,
+          "dem_deg_ge4_mechanisms": 2043,
+          "dem_deg_ge6_mechanisms": 224,
+          "dem_degree_histogram": {
+            "2": 564,
+            "3": 3510,
+            "4": 1215,
+            "5": 604,
+            "6": 160,
+            "7": 40,
+            "8": 12,
+            "9": 8,
+            "10": 4
+          }
+        }
+      },
+      "cpsat_bad": {
+        "status": "OPTIMAL",
+        "cycle_depth_T": 11,
+        "cpsat_solve_ms": 5731.4,
+        "total_search_ms": 5752.34,
+        "proven_infeasible_depths": [],
+        "soft_parity_violations": 0,
+        "audit": {
+          "cycle_depth_T": 11,
+          "total_cnots": 1740,
+          "qubit_collisions": 0,
+          "css_commutation_violations": 0,
+          "x_check_pure_block_hooks_w3plus": 163,
+          "x_check_max_single_block_hook": 5
+        },
+        "dem_p002": {
+          "num_detectors": 705,
+          "num_observables": 12,
+          "dem_total_mechanisms": 6117,
+          "dem_obs_flipping_mechanisms": 2975,
+          "dem_max_hyperedge_degree": 12,
+          "dem_deg_ge4_mechanisms": 2043,
+          "dem_deg_ge6_mechanisms": 1768,
+          "dem_degree_histogram": {
+            "2": 564,
+            "3": 3510,
+            "4": 267,
+            "5": 8,
+            "6": 1016,
+            "7": 108,
+            "8": 20,
+            "9": 496,
+            "10": 80,
+            "11": 16,
+            "12": 32
+          }
+        }
+      }
+    },
+    "twogross_dead5": {
+      "code_family": "IBM_TwoGross_288_12_18",
+      "dead_qubits": [
+        0,
+        41,
+        98,
+        165,
+        241
+      ],
+      "num_dead": 5,
+      "dropout_pct": 1.74,
+      "n_orig": 288,
+      "n_live": 283,
+      "rank_hx": 133,
+      "rank_hz": 133,
+      "k_total_surviving": 17,
+      "k_protected_logical": 12,
+      "k_local_gauge": 5,
+      "css_commutes": true,
+      "hx_healthy_count": 130,
+      "hx_super_count": 9,
+      "hz_healthy_count": 129,
+      "hz_super_count": 10,
+      "x_check_weight_dist": {
+        "6": 130,
+        "10": 8,
+        "12": 1
+      },
+      "z_check_weight_dist": {
+        "6": 129,
+        "10": 10
+      },
+      "cpsat_good": {
+        "status": "OPTIMAL",
+        "cycle_depth_T": 12,
+        "cpsat_solve_ms": 3222.6,
+        "total_search_ms": 3243.9,
+        "proven_infeasible_depths": [],
+        "soft_parity_violations": 3,
+        "audit": {
+          "cycle_depth_T": 12,
+          "total_cnots": 1746,
+          "qubit_collisions": 0,
+          "css_commutation_violations": 0,
+          "x_check_pure_block_hooks_w3plus": 1,
+          "x_check_max_single_block_hook": 5
+        },
+        "dem_p002": {
+          "num_detectors": 695,
+          "num_observables": 12,
+          "dem_total_mechanisms": 6151,
+          "dem_obs_flipping_mechanisms": 3672,
+          "dem_max_hyperedge_degree": 8,
+          "dem_deg_ge4_mechanisms": 2224,
+          "dem_deg_ge6_mechanisms": 312,
+          "dem_degree_histogram": {
+            "2": 556,
+            "3": 3371,
+            "4": 1287,
+            "5": 625,
+            "6": 200,
+            "7": 68,
+            "8": 44
+          }
+        }
+      },
+      "cpsat_bad": {
+        "status": "OPTIMAL",
+        "cycle_depth_T": 12,
+        "cpsat_solve_ms": 6697.47,
+        "total_search_ms": 6718.78,
+        "proven_infeasible_depths": [],
+        "soft_parity_violations": 0,
+        "audit": {
+          "cycle_depth_T": 12,
+          "total_cnots": 1746,
+          "qubit_collisions": 0,
+          "css_commutation_violations": 0,
+          "x_check_pure_block_hooks_w3plus": 171,
+          "x_check_max_single_block_hook": 6
+        },
+        "dem_p002": {
+          "num_detectors": 695,
+          "num_observables": 12,
+          "dem_total_mechanisms": 6155,
+          "dem_obs_flipping_mechanisms": 3084,
+          "dem_max_hyperedge_degree": 13,
+          "dem_deg_ge4_mechanisms": 2232,
+          "dem_deg_ge6_mechanisms": 1808,
+          "dem_degree_histogram": {
+            "2": 556,
+            "3": 3367,
+            "4": 395,
+            "5": 29,
+            "6": 960,
+            "7": 152,
+            "8": 24,
+            "9": 476,
+            "10": 92,
+            "11": 48,
+            "12": 44,
+            "13": 12
+          }
+        }
+      }
+    }
+  },
+  "bposd_benchmarks": [
+    {
+      "config": "gross_healthy",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 0,
+      "dropout_pct": 0.0,
+      "rounds": 4,
+      "p": 0.001,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 98.57,
+        "decode_sec": 1.42
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 79.03,
+        "decode_sec": 11.88
+      },
+      "bad_over_good_block_ler": 1.0
+    },
+    {
+      "config": "gross_healthy",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 0,
+      "dropout_pct": 0.0,
+      "rounds": 4,
+      "p": 0.002,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 93.83,
+        "decode_sec": 3.97
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 3,
+        "qubit_failures": 18,
+        "block_ler": 0.001,
+        "block_stderr": 0.0005770615218501404,
+        "per_logical_qubit_ler": 0.0005,
+        "bp_converged_pct": 55.67,
+        "decode_sec": 21.24
+      },
+      "bad_over_good_block_ler": null
+    },
+    {
+      "config": "gross_healthy",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 0,
+      "dropout_pct": 0.0,
+      "rounds": 4,
+      "p": 0.003,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 86.63,
+        "decode_sec": 6.95
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 9,
+        "qubit_failures": 45,
+        "block_ler": 0.003,
+        "block_stderr": 0.0009984988733093294,
+        "per_logical_qubit_ler": 0.00125,
+        "bp_converged_pct": 40.1,
+        "decode_sec": 27.27
+      },
+      "bad_over_good_block_ler": null
+    },
+    {
+      "config": "gross_healthy",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 0,
+      "dropout_pct": 0.0,
+      "rounds": 4,
+      "p": 0.005,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 5,
+        "qubit_failures": 20,
+        "block_ler": 0.0016666666666666668,
+        "block_stderr": 0.0007447346034861208,
+        "per_logical_qubit_ler": 0.0005555555555555556,
+        "bp_converged_pct": 64.33,
+        "decode_sec": 16.27
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 142,
+        "qubit_failures": 817,
+        "block_ler": 0.04733333333333333,
+        "block_stderr": 0.003876978586858968,
+        "per_logical_qubit_ler": 0.022694444444444444,
+        "bp_converged_pct": 18.73,
+        "decode_sec": 37.81
+      },
+      "bad_over_good_block_ler": 28.4
+    },
+    {
+      "config": "gross_dead1",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 1,
+      "dropout_pct": 0.69,
+      "rounds": 4,
+      "p": 0.001,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 96.37,
+        "decode_sec": 2.31
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 73.83,
+        "decode_sec": 12.8
+      },
+      "bad_over_good_block_ler": 1.0
+    },
+    {
+      "config": "gross_dead1",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 1,
+      "dropout_pct": 0.69,
+      "rounds": 4,
+      "p": 0.002,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 89.47,
+        "decode_sec": 5.38
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 50.83,
+        "decode_sec": 23.62
+      },
+      "bad_over_good_block_ler": 1.0
+    },
+    {
+      "config": "gross_dead1",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 1,
+      "dropout_pct": 0.69,
+      "rounds": 4,
+      "p": 0.003,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 79.63,
+        "decode_sec": 9.05
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 5,
+        "qubit_failures": 31,
+        "block_ler": 0.0016666666666666668,
+        "block_stderr": 0.0007447346034861208,
+        "per_logical_qubit_ler": 0.0008611111111111111,
+        "bp_converged_pct": 36.27,
+        "decode_sec": 30.86
+      },
+      "bad_over_good_block_ler": null
+    },
+    {
+      "config": "gross_dead1",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 1,
+      "dropout_pct": 0.69,
+      "rounds": 4,
+      "p": 0.005,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 22,
+        "qubit_failures": 126,
+        "block_ler": 0.007333333333333333,
+        "block_stderr": 0.0015577286408481159,
+        "per_logical_qubit_ler": 0.0035,
+        "bp_converged_pct": 54.13,
+        "decode_sec": 21.29
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 109,
+        "qubit_failures": 631,
+        "block_ler": 0.036333333333333336,
+        "block_stderr": 0.00341629537277942,
+        "per_logical_qubit_ler": 0.017527777777777778,
+        "bp_converged_pct": 17.87,
+        "decode_sec": 40.81
+      },
+      "bad_over_good_block_ler": 4.95
+    },
+    {
+      "config": "gross_dead2",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 2,
+      "dropout_pct": 1.39,
+      "rounds": 4,
+      "p": 0.001,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 96.63,
+        "decode_sec": 2.02
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 75.0,
+        "decode_sec": 12.93
+      },
+      "bad_over_good_block_ler": 1.0
+    },
+    {
+      "config": "gross_dead2",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 2,
+      "dropout_pct": 1.39,
+      "rounds": 4,
+      "p": 0.002,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 89.53,
+        "decode_sec": 5.01
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 1,
+        "qubit_failures": 6,
+        "block_ler": 0.0003333333333333333,
+        "block_stderr": 0.0003332777731473764,
+        "per_logical_qubit_ler": 0.00016666666666666666,
+        "bp_converged_pct": 52.63,
+        "decode_sec": 24.02
+      },
+      "bad_over_good_block_ler": null
+    },
+    {
+      "config": "gross_dead2",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 2,
+      "dropout_pct": 1.39,
+      "rounds": 4,
+      "p": 0.003,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 1,
+        "qubit_failures": 1,
+        "block_ler": 0.0003333333333333333,
+        "block_stderr": 0.0003332777731473764,
+        "per_logical_qubit_ler": 2.777777777777778e-05,
+        "bp_converged_pct": 79.1,
+        "decode_sec": 9.83
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 14,
+        "qubit_failures": 68,
+        "block_ler": 0.004666666666666667,
+        "block_stderr": 0.0012443055478041944,
+        "per_logical_qubit_ler": 0.001888888888888889,
+        "bp_converged_pct": 36.77,
+        "decode_sec": 31.69
+      },
+      "bad_over_good_block_ler": 14.0
+    },
+    {
+      "config": "gross_dead2",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 2,
+      "dropout_pct": 1.39,
+      "rounds": 4,
+      "p": 0.005,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 27,
+        "qubit_failures": 146,
+        "block_ler": 0.009,
+        "block_stderr": 0.0017242389625571045,
+        "per_logical_qubit_ler": 0.004055555555555555,
+        "bp_converged_pct": 52.03,
+        "decode_sec": 22.12
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 143,
+        "qubit_failures": 781,
+        "block_ler": 0.04766666666666667,
+        "block_stderr": 0.0038899252587316535,
+        "per_logical_qubit_ler": 0.021694444444444443,
+        "bp_converged_pct": 16.7,
+        "decode_sec": 43.58
+      },
+      "bad_over_good_block_ler": 5.3
+    },
+    {
+      "config": "gross_dead3",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 3,
+      "dropout_pct": 2.08,
+      "rounds": 4,
+      "p": 0.001,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 95.7,
+        "decode_sec": 2.4
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 1,
+        "qubit_failures": 7,
+        "block_ler": 0.0003333333333333333,
+        "block_stderr": 0.0003332777731473764,
+        "per_logical_qubit_ler": 0.00019444444444444443,
+        "bp_converged_pct": 77.43,
+        "decode_sec": 12.1
+      },
+      "bad_over_good_block_ler": null
+    },
+    {
+      "config": "gross_dead3",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 3,
+      "dropout_pct": 2.08,
+      "rounds": 4,
+      "p": 0.002,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 88.97,
+        "decode_sec": 5.51
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 6,
+        "qubit_failures": 31,
+        "block_ler": 0.002,
+        "block_stderr": 0.0008156796756897485,
+        "per_logical_qubit_ler": 0.0008611111111111111,
+        "bp_converged_pct": 55.6,
+        "decode_sec": 23.31
+      },
+      "bad_over_good_block_ler": null
+    },
+    {
+      "config": "gross_dead3",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 3,
+      "dropout_pct": 2.08,
+      "rounds": 4,
+      "p": 0.003,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 76.4,
+        "decode_sec": 11.07
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 27,
+        "qubit_failures": 159,
+        "block_ler": 0.009,
+        "block_stderr": 0.0017242389625571045,
+        "per_logical_qubit_ler": 0.004416666666666667,
+        "bp_converged_pct": 38.4,
+        "decode_sec": 31.12
+      },
+      "bad_over_good_block_ler": null
+    },
+    {
+      "config": "gross_dead3",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 3,
+      "dropout_pct": 2.08,
+      "rounds": 4,
+      "p": 0.005,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 48,
+        "qubit_failures": 293,
+        "block_ler": 0.016,
+        "block_stderr": 0.0022908513701242164,
+        "per_logical_qubit_ler": 0.008138888888888888,
+        "bp_converged_pct": 52.77,
+        "decode_sec": 22.06
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 251,
+        "qubit_failures": 1431,
+        "block_ler": 0.08366666666666667,
+        "block_stderr": 0.005055246632808188,
+        "per_logical_qubit_ler": 0.03975,
+        "bp_converged_pct": 16.77,
+        "decode_sec": 43.42
+      },
+      "bad_over_good_block_ler": 5.23
+    },
+    {
+      "config": "gross_dead5",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 5,
+      "dropout_pct": 3.47,
+      "rounds": 4,
+      "p": 0.001,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 92.87,
+        "decode_sec": 4.3
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 73.33,
+        "decode_sec": 15.87
+      },
+      "bad_over_good_block_ler": 1.0
+    },
+    {
+      "config": "gross_dead5",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 5,
+      "dropout_pct": 3.47,
+      "rounds": 4,
+      "p": 0.002,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 1,
+        "qubit_failures": 4,
+        "block_ler": 0.0003333333333333333,
+        "block_stderr": 0.0003332777731473764,
+        "per_logical_qubit_ler": 0.00011111111111111112,
+        "bp_converged_pct": 84.7,
+        "decode_sec": 7.95
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 6,
+        "qubit_failures": 30,
+        "block_ler": 0.002,
+        "block_stderr": 0.0008156796756897485,
+        "per_logical_qubit_ler": 0.0008333333333333334,
+        "bp_converged_pct": 52.77,
+        "decode_sec": 25.92
+      },
+      "bad_over_good_block_ler": 6.0
+    },
+    {
+      "config": "gross_dead5",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 5,
+      "dropout_pct": 3.47,
+      "rounds": 4,
+      "p": 0.003,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 5,
+        "qubit_failures": 35,
+        "block_ler": 0.0016666666666666668,
+        "block_stderr": 0.0007447346034861208,
+        "per_logical_qubit_ler": 0.0009722222222222222,
+        "bp_converged_pct": 74.03,
+        "decode_sec": 13.04
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 22,
+        "qubit_failures": 129,
+        "block_ler": 0.007333333333333333,
+        "block_stderr": 0.0015577286408481159,
+        "per_logical_qubit_ler": 0.0035833333333333333,
+        "bp_converged_pct": 38.43,
+        "decode_sec": 34.06
+      },
+      "bad_over_good_block_ler": 4.4
+    },
+    {
+      "config": "gross_dead5",
+      "code_family": "IBM_Gross_144_12_12",
+      "num_dead": 5,
+      "dropout_pct": 3.47,
+      "rounds": 4,
+      "p": 0.005,
+      "osd_method": "OSD_CS",
+      "osd_order": 5,
+      "good": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 76,
+        "qubit_failures": 380,
+        "block_ler": 0.025333333333333333,
+        "block_stderr": 0.002868888028229495,
+        "per_logical_qubit_ler": 0.010555555555555556,
+        "bp_converged_pct": 44.07,
+        "decode_sec": 26.74
+      },
+      "bad": {
+        "shots": 3000,
+        "k_logical": 12,
+        "block_failures": 274,
+        "qubit_failures": 1566,
+        "block_ler": 0.09133333333333334,
+        "block_stderr": 0.005259643700085762,
+        "per_logical_qubit_ler": 0.0435,
+        "bp_converged_pct": 16.83,
+        "decode_sec": 47.08
+      },
+      "bad_over_good_block_ler": 3.61
+    },
+    {
+      "config": "twogross_healthy",
+      "code_family": "IBM_TwoGross_288_12_18",
+      "num_dead": 0,
+      "dropout_pct": 0.0,
+      "rounds": 4,
+      "p": 0.001,
+      "osd_method": "OSD_CS",
+      "osd_order": 4,
+      "good": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 96.7,
+        "decode_sec": 6.55
+      },
+      "bad": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 60.4,
+        "decode_sec": 65.68
+      },
+      "bad_over_good_block_ler": 1.0
+    },
+    {
+      "config": "twogross_healthy",
+      "code_family": "IBM_TwoGross_288_12_18",
+      "num_dead": 0,
+      "dropout_pct": 0.0,
+      "rounds": 4,
+      "p": 0.002,
+      "osd_method": "OSD_CS",
+      "osd_order": 4,
+      "good": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 87.35,
+        "decode_sec": 22.94
+      },
+      "bad": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 31.35,
+        "decode_sec": 113.41
+      },
+      "bad_over_good_block_ler": 1.0
+    },
+    {
+      "config": "twogross_healthy",
+      "code_family": "IBM_TwoGross_288_12_18",
+      "num_dead": 0,
+      "dropout_pct": 0.0,
+      "rounds": 4,
+      "p": 0.003,
+      "osd_method": "OSD_CS",
+      "osd_order": 4,
+      "good": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 71.45,
+        "decode_sec": 47.41
+      },
+      "bad": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 16.3,
+        "decode_sec": 137.28
+      },
+      "bad_over_good_block_ler": 1.0
+    },
+    {
+      "config": "twogross_healthy",
+      "code_family": "IBM_TwoGross_288_12_18",
+      "num_dead": 0,
+      "dropout_pct": 0.0,
+      "rounds": 4,
+      "p": 0.005,
+      "osd_method": "OSD_CS",
+      "osd_order": 4,
+      "good": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 35.85,
+        "decode_sec": 101.97
+      },
+      "bad": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 6,
+        "qubit_failures": 41,
+        "block_ler": 0.003,
+        "block_stderr": 0.0012229063741758812,
+        "per_logical_qubit_ler": 0.0017083333333333334,
+        "bp_converged_pct": 2.9,
+        "decode_sec": 163.77
+      },
+      "bad_over_good_block_ler": null
+    },
+    {
+      "config": "twogross_dead1",
+      "code_family": "IBM_TwoGross_288_12_18",
+      "num_dead": 1,
+      "dropout_pct": 0.35,
+      "rounds": 4,
+      "p": 0.001,
+      "osd_method": "OSD_CS",
+      "osd_order": 4,
+      "good": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 92.2,
+        "decode_sec": 14.05
+      },
+      "bad": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 55.65,
+        "decode_sec": 76.0
+      },
+      "bad_over_good_block_ler": 1.0
+    },
+    {
+      "config": "twogross_dead1",
+      "code_family": "IBM_TwoGross_288_12_18",
+      "num_dead": 1,
+      "dropout_pct": 0.35,
+      "rounds": 4,
+      "p": 0.002,
+      "osd_method": "OSD_CS",
+      "osd_order": 4,
+      "good": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 82.25,
+        "decode_sec": 31.38
+      },
+      "bad": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 26.0,
+        "decode_sec": 124.62
+      },
+      "bad_over_good_block_ler": 1.0
+    },
+    {
+      "config": "twogross_dead1",
+      "code_family": "IBM_TwoGross_288_12_18",
+      "num_dead": 1,
+      "dropout_pct": 0.35,
+      "rounds": 4,
+      "p": 0.003,
+      "osd_method": "OSD_CS",
+      "osd_order": 4,
+      "good": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 63.9,
+        "decode_sec": 59.91
+      },
+      "bad": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 13.65,
+        "decode_sec": 149.38
+      },
+      "bad_over_good_block_ler": 1.0
+    },
+    {
+      "config": "twogross_dead1",
+      "code_family": "IBM_TwoGross_288_12_18",
+      "num_dead": 1,
+      "dropout_pct": 0.35,
+      "rounds": 4,
+      "p": 0.005,
+      "osd_method": "OSD_CS",
+      "osd_order": 4,
+      "good": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 1,
+        "qubit_failures": 5,
+        "block_ler": 0.0005,
+        "block_stderr": 0.0004998749843710925,
+        "per_logical_qubit_ler": 0.00020833333333333335,
+        "bp_converged_pct": 35.45,
+        "decode_sec": 110.63
+      },
+      "bad": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 12,
+        "qubit_failures": 72,
+        "block_ler": 0.006,
+        "block_stderr": 0.0017268468374467957,
+        "per_logical_qubit_ler": 0.003,
+        "bp_converged_pct": 2.85,
+        "decode_sec": 174.95
+      },
+      "bad_over_good_block_ler": 12.0
+    },
+    {
+      "config": "twogross_dead3",
+      "code_family": "IBM_TwoGross_288_12_18",
+      "num_dead": 3,
+      "dropout_pct": 1.04,
+      "rounds": 4,
+      "p": 0.001,
+      "osd_method": "OSD_CS",
+      "osd_order": 4,
+      "good": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 91.95,
+        "decode_sec": 14.74
+      },
+      "bad": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 57.2,
+        "decode_sec": 77.84
+      },
+      "bad_over_good_block_ler": 1.0
+    },
+    {
+      "config": "twogross_dead3",
+      "code_family": "IBM_TwoGross_288_12_18",
+      "num_dead": 3,
+      "dropout_pct": 1.04,
+      "rounds": 4,
+      "p": 0.002,
+      "osd_method": "OSD_CS",
+      "osd_order": 4,
+      "good": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 82.1,
+        "decode_sec": 31.31
+      },
+      "bad": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 29.1,
+        "decode_sec": 124.07
+      },
+      "bad_over_good_block_ler": 1.0
+    },
+    {
+      "config": "twogross_dead3",
+      "code_family": "IBM_TwoGross_288_12_18",
+      "num_dead": 3,
+      "dropout_pct": 1.04,
+      "rounds": 4,
+      "p": 0.003,
+      "osd_method": "OSD_CS",
+      "osd_order": 4,
+      "good": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 63.8,
+        "decode_sec": 61.56
+      },
+      "bad": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 13.45,
+        "decode_sec": 154.93
+      },
+      "bad_over_good_block_ler": 1.0
+    },
+    {
+      "config": "twogross_dead3",
+      "code_family": "IBM_TwoGross_288_12_18",
+      "num_dead": 3,
+      "dropout_pct": 1.04,
+      "rounds": 4,
+      "p": 0.005,
+      "osd_method": "OSD_CS",
+      "osd_order": 4,
+      "good": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 1,
+        "qubit_failures": 4,
+        "block_ler": 0.0005,
+        "block_stderr": 0.0004998749843710925,
+        "per_logical_qubit_ler": 0.00016666666666666666,
+        "bp_converged_pct": 29.35,
+        "decode_sec": 116.24
+      },
+      "bad": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 11,
+        "qubit_failures": 65,
+        "block_ler": 0.0055,
+        "block_stderr": 0.0016537457482938543,
+        "per_logical_qubit_ler": 0.0027083333333333334,
+        "bp_converged_pct": 3.05,
+        "decode_sec": 177.16
+      },
+      "bad_over_good_block_ler": 11.0
+    },
+    {
+      "config": "twogross_dead5",
+      "code_family": "IBM_TwoGross_288_12_18",
+      "num_dead": 5,
+      "dropout_pct": 1.74,
+      "rounds": 4,
+      "p": 0.001,
+      "osd_method": "OSD_CS",
+      "osd_order": 4,
+      "good": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 92.0,
+        "decode_sec": 16.34
+      },
+      "bad": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 54.45,
+        "decode_sec": 85.38
+      },
+      "bad_over_good_block_ler": 1.0
+    },
+    {
+      "config": "twogross_dead5",
+      "code_family": "IBM_TwoGross_288_12_18",
+      "num_dead": 5,
+      "dropout_pct": 1.74,
+      "rounds": 4,
+      "p": 0.002,
+      "osd_method": "OSD_CS",
+      "osd_order": 4,
+      "good": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 78.75,
+        "decode_sec": 39.58
+      },
+      "bad": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 28.85,
+        "decode_sec": 129.65
+      },
+      "bad_over_good_block_ler": 1.0
+    },
+    {
+      "config": "twogross_dead5",
+      "code_family": "IBM_TwoGross_288_12_18",
+      "num_dead": 5,
+      "dropout_pct": 1.74,
+      "rounds": 4,
+      "p": 0.003,
+      "osd_method": "OSD_CS",
+      "osd_order": 4,
+      "good": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 62.15,
+        "decode_sec": 67.76
+      },
+      "bad": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 0,
+        "qubit_failures": 0,
+        "block_ler": 0.0,
+        "block_stderr": 0.0,
+        "per_logical_qubit_ler": 0.0,
+        "bp_converged_pct": 14.7,
+        "decode_sec": 153.82
+      },
+      "bad_over_good_block_ler": 1.0
+    },
+    {
+      "config": "twogross_dead5",
+      "code_family": "IBM_TwoGross_288_12_18",
+      "num_dead": 5,
+      "dropout_pct": 1.74,
+      "rounds": 4,
+      "p": 0.005,
+      "osd_method": "OSD_CS",
+      "osd_order": 4,
+      "good": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 2,
+        "qubit_failures": 13,
+        "block_ler": 0.001,
+        "block_stderr": 0.0007067531393633848,
+        "per_logical_qubit_ler": 0.0005416666666666666,
+        "bp_converged_pct": 28.35,
+        "decode_sec": 119.88
+      },
+      "bad": {
+        "shots": 2000,
+        "k_logical": 12,
+        "block_failures": 20,
+        "qubit_failures": 119,
+        "block_ler": 0.01,
+        "block_stderr": 0.0022248595461286987,
+        "per_logical_qubit_ler": 0.004958333333333334,
+        "bp_converged_pct": 2.9,
+        "decode_sec": 183.34
+      },
+      "bad_over_good_block_ler": 10.0
+    }
+  ],
+  "lean4_verification": {
+    "file": "lean/QuantumJIT/TwoGrossQEC.lean",
+    "lean_version": "4.20.0",
+    "build_command": "lake build QuantumJIT.TwoGrossQEC",
+    "build_status": "PASSED (0 errors, 0 warnings, 0 sorry, 0 native_decide)",
+    "cold_cli_timing_5_runs": {
+      "command": "lake env lean QuantumJIT/TwoGrossQEC.lean",
+      "runs_ms": [
+        8963.95,
+        9035.19,
+        8937.76,
+        8943.58,
+        9036.8
+      ],
+      "median_ms": 8963.95,
+      "mean_ms": 8983.46,
+      "min_ms": 8937.76,
+      "max_ms": 9036.8
+    },
+    "axioms_audit": {
+      "sorryAx_present": false,
+      "ofReduceBool_present": false,
+      "trustCompiler_present": false,
+      "theorems": {
+        "QuantumJIT.TwoGrossCode288.two_gross_288_checks_commute": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QuantumJIT.TwoGrossCode288.two_gross_288_measures": [
+          "propext",
+          "Quot.sound"
+        ],
+        "QuantumJIT.TwoGrossCode288.two_gross_288_hook_verified": [],
+        "QuantumJIT.GrossDead1Surgery143.gross_dead1_super_commutes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QuantumJIT.GrossDead1Surgery143.gross_dead1_super_measures": [
+          "propext",
+          "Quot.sound"
+        ],
+        "QuantumJIT.GrossDead1Surgery143.gross_dead1_super_hook_verified": [],
+        "QuantumJIT.TwoGrossDead1Surgery287.two_gross_dead1_super_commutes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QuantumJIT.TwoGrossDead1Surgery287.two_gross_dead1_super_measures": [
+          "propext",
+          "Quot.sound"
+        ],
+        "QuantumJIT.TwoGrossDead1Surgery287.two_gross_dead1_super_hook_verified": []
+      }
+    }
+  }
+}

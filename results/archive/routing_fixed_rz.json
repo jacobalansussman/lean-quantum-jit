@@ -1,0 +1,6761 @@
+{
+  "meta": {
+    "total_instances": 72,
+    "seeds": 3,
+    "backends": [
+      "fake_sherbrooke",
+      "fake_torino"
+    ],
+    "families": [
+      "QAOA_MaxCut_2Layer",
+      "Clifford_T_PhaseGadget",
+      "GHZ_Entangling_Ladder",
+      "Trotter_Ising_Chain"
+    ],
+    "k_dead_levels": [
+      1,
+      3,
+      5
+    ],
+    "elapsed_sec": 87.95
+  },
+  "sanity_6q": {
+    "max_abs_err": 5.117875266520903e-16,
+    "lean_ok": true,
+    "lean_ms": 674.75,
+    "axioms": [
+      "'QuantumJIT.Tier1Cert_Sanity6Q.resynth_equiv_perm' depends on axioms: [propext, Quot.sound]",
+      "'QuantumJIT.Tier1Cert_Sanity6Q.resynth_hardware_valid' depends on axioms: [propext]"
+    ]
+  },
+  "runs": [
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 1,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          23,
+          24
+        ]
+      ],
+      "orig_gates": 218,
+      "orig_2q": 76,
+      "used_qubits": 28,
+      "qiskit_o3": {
+        "two_q": 143,
+        "one_q": 479,
+        "rz": 628,
+        "depth": 294,
+        "dead_touches": 0,
+        "fidelity": 0.18134261779519162,
+        "compile_ms": 48.4
+      },
+      "qiskit_o3_free": {
+        "two_q": 70,
+        "one_q": 238,
+        "rz": 336,
+        "depth": 99,
+        "dead_touches": 0,
+        "fidelity": 0.5298662542486728,
+        "compile_ms": 153.9
+      },
+      "pytket_o2": {
+        "two_q": 139,
+        "one_q": 716,
+        "rz": 1556,
+        "depth": 452,
+        "dead_touches": 0,
+        "fidelity": 0.16101668360093446,
+        "compile_ms": 468.5
+      },
+      "lean_v1": {
+        "two_q": 180,
+        "one_q": 860,
+        "rz": 1966,
+        "depth": 841,
+        "dead_touches": 0,
+        "fidelity": 0.106662845487945,
+        "compile_ms": 7.6
+      },
+      "tier1_v2": {
+        "two_q": 149,
+        "one_q": 706,
+        "rz": 1627,
+        "depth": 514,
+        "dead_touches": 0,
+        "fidelity": 0.16516724323730758,
+        "compile_ms": 93.0,
+        "swaps": 23,
+        "stats": {
+          "p2_swaps": 23,
+          "p2_BRIDGE_ZZ_6CX": 1,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": 4.2,
+      "v2_vs_tk_2q_pct": 7.19,
+      "v2_vs_v1_2q_pct": -17.22,
+      "v2_vs_o3free_2q_pct": 112.86,
+      "v2_vs_o3free_fid_ratio": 0.3117,
+      "v2_vs_o3_fid_ratio": 0.9108,
+      "v2_vs_tk_fid_ratio": 1.0258,
+      "v2_vs_v1_fid_ratio": 1.5485
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 1,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          75,
+          76
+        ]
+      ],
+      "orig_gates": 209,
+      "orig_2q": 76,
+      "used_qubits": 25,
+      "qiskit_o3": {
+        "two_q": 151,
+        "one_q": 459,
+        "rz": 635,
+        "depth": 266,
+        "dead_touches": 0,
+        "fidelity": 0.14143387533781182,
+        "compile_ms": 40.1
+      },
+      "qiskit_o3_free": {
+        "two_q": 115,
+        "one_q": 365,
+        "rz": 487,
+        "depth": 231,
+        "dead_touches": 0,
+        "fidelity": 0.35869465244481713,
+        "compile_ms": 26.8
+      },
+      "pytket_o2": {
+        "two_q": 156,
+        "one_q": 710,
+        "rz": 1568,
+        "depth": 434,
+        "dead_touches": 0,
+        "fidelity": 0.1218998199705198,
+        "compile_ms": 504.6
+      },
+      "lean_v1": {
+        "two_q": 180,
+        "one_q": 766,
+        "rz": 1775,
+        "depth": 783,
+        "dead_touches": 0,
+        "fidelity": 0.10456002496221348,
+        "compile_ms": 7.7
+      },
+      "tier1_v2": {
+        "two_q": 148,
+        "one_q": 670,
+        "rz": 1551,
+        "depth": 366,
+        "dead_touches": 0,
+        "fidelity": 0.14009215322243185,
+        "compile_ms": 143.5,
+        "swaps": 22,
+        "stats": {
+          "p2_BRIDGE_ZZ_6CX": 2,
+          "p2_swaps": 22,
+          "p2_FUSED_ZZ_SWAP": 1,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -1.99,
+      "v2_vs_tk_2q_pct": -5.13,
+      "v2_vs_v1_2q_pct": -17.78,
+      "v2_vs_o3free_2q_pct": 28.7,
+      "v2_vs_o3free_fid_ratio": 0.3906,
+      "v2_vs_o3_fid_ratio": 0.9905,
+      "v2_vs_tk_fid_ratio": 1.1492,
+      "v2_vs_v1_fid_ratio": 1.3398
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 1,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          96,
+          97
+        ]
+      ],
+      "orig_gates": 218,
+      "orig_2q": 76,
+      "used_qubits": 28,
+      "qiskit_o3": {
+        "two_q": 149,
+        "one_q": 470,
+        "rz": 609,
+        "depth": 278,
+        "dead_touches": 0,
+        "fidelity": 0.15725252832616154,
+        "compile_ms": 39.0
+      },
+      "qiskit_o3_free": {
+        "two_q": 70,
+        "one_q": 240,
+        "rz": 334,
+        "depth": 81,
+        "dead_touches": 0,
+        "fidelity": 0.4763599963865903,
+        "compile_ms": 162.6
+      },
+      "pytket_o2": {
+        "two_q": 143,
+        "one_q": 652,
+        "rz": 1432,
+        "depth": 385,
+        "dead_touches": 0,
+        "fidelity": 0.142034285681766,
+        "compile_ms": 452.9
+      },
+      "lean_v1": {
+        "two_q": 180,
+        "one_q": 884,
+        "rz": 2014,
+        "depth": 847,
+        "dead_touches": 0,
+        "fidelity": 0.08733231889662384,
+        "compile_ms": 6.8
+      },
+      "tier1_v2": {
+        "two_q": 145,
+        "one_q": 682,
+        "rz": 1575,
+        "depth": 394,
+        "dead_touches": 0,
+        "fidelity": 0.17681110058642321,
+        "compile_ms": 83.3,
+        "swaps": 27,
+        "stats": {
+          "p2_swaps": 27,
+          "p2_FUSED_ZZ_SWAP": 4,
+          "p15_diag_reorders": 2,
+          "p3_SWAP_CX_CANCEL_L": 1,
+          "p3_CX_CANCEL": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": -2.68,
+      "v2_vs_tk_2q_pct": 1.4,
+      "v2_vs_v1_2q_pct": -19.44,
+      "v2_vs_o3free_2q_pct": 107.14,
+      "v2_vs_o3free_fid_ratio": 0.3712,
+      "v2_vs_o3_fid_ratio": 1.1244,
+      "v2_vs_tk_fid_ratio": 1.2448,
+      "v2_vs_v1_fid_ratio": 2.0246
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 3,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          43,
+          44
+        ],
+        [
+          49,
+          55
+        ],
+        [
+          109,
+          114
+        ]
+      ],
+      "orig_gates": 236,
+      "orig_2q": 84,
+      "used_qubits": 30,
+      "qiskit_o3": {
+        "two_q": 255,
+        "one_q": 823,
+        "rz": 1047,
+        "depth": 285,
+        "dead_touches": 0,
+        "fidelity": 0.0396883650593642,
+        "compile_ms": 29.6
+      },
+      "qiskit_o3_free": {
+        "two_q": 114,
+        "one_q": 380,
+        "rz": 526,
+        "depth": 190,
+        "dead_touches": 0,
+        "fidelity": 0.3378237762683279,
+        "compile_ms": 11007.2
+      },
+      "pytket_o2": {
+        "two_q": 253,
+        "one_q": 1176,
+        "rz": 2577,
+        "depth": 686,
+        "dead_touches": 0,
+        "fidelity": 0.032468799382079555,
+        "compile_ms": 572.9
+      },
+      "lean_v1": {
+        "two_q": 348,
+        "one_q": 1464,
+        "rz": 3348,
+        "depth": 1150,
+        "dead_touches": 0,
+        "fidelity": 0.013586661242639417,
+        "compile_ms": 10.9
+      },
+      "tier1_v2": {
+        "two_q": 248,
+        "one_q": 1084,
+        "rz": 2488,
+        "depth": 528,
+        "dead_touches": 0,
+        "fidelity": 0.04594832042025661,
+        "compile_ms": 312.7,
+        "swaps": 62,
+        "stats": {
+          "p2_swaps": 62,
+          "p2_FUSED_ZZ_SWAP": 10,
+          "p15_diag_reorders": 2,
+          "p3_SWAP_CX_CANCEL_L": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": -2.75,
+      "v2_vs_tk_2q_pct": -1.98,
+      "v2_vs_v1_2q_pct": -28.74,
+      "v2_vs_o3free_2q_pct": 117.54,
+      "v2_vs_o3free_fid_ratio": 0.136,
+      "v2_vs_o3_fid_ratio": 1.1577,
+      "v2_vs_tk_fid_ratio": 1.4152,
+      "v2_vs_v1_fid_ratio": 3.3819
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 3,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          46,
+          47
+        ],
+        [
+          63,
+          64
+        ],
+        [
+          115,
+          116
+        ]
+      ],
+      "orig_gates": 236,
+      "orig_2q": 84,
+      "used_qubits": 30,
+      "qiskit_o3": {
+        "two_q": 253,
+        "one_q": 817,
+        "rz": 974,
+        "depth": 227,
+        "dead_touches": 0,
+        "fidelity": 0.053290489853477827,
+        "compile_ms": 43.1
+      },
+      "qiskit_o3_free": {
+        "two_q": 128,
+        "one_q": 440,
+        "rz": 590,
+        "depth": 215,
+        "dead_touches": 0,
+        "fidelity": 0.41715594540749,
+        "compile_ms": 204.9
+      },
+      "pytket_o2": {
+        "two_q": 246,
+        "one_q": 1106,
+        "rz": 2429,
+        "depth": 611,
+        "dead_touches": 0,
+        "fidelity": 0.04268592779489618,
+        "compile_ms": 559.5
+      },
+      "lean_v1": {
+        "two_q": 348,
+        "one_q": 1560,
+        "rz": 3540,
+        "depth": 1436,
+        "dead_touches": 0,
+        "fidelity": 0.014782140871610372,
+        "compile_ms": 9.6
+      },
+      "tier1_v2": {
+        "two_q": 253,
+        "one_q": 1122,
+        "rz": 2569,
+        "depth": 556,
+        "dead_touches": 0,
+        "fidelity": 0.04107293822802268,
+        "compile_ms": 285.2,
+        "swaps": 57,
+        "stats": {
+          "p2_swaps": 57,
+          "p2_BRIDGE_ZZ_6CX": 1,
+          "p2_FUSED_ZZ_SWAP": 3,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": 0.0,
+      "v2_vs_tk_2q_pct": 2.85,
+      "v2_vs_v1_2q_pct": -27.3,
+      "v2_vs_o3free_2q_pct": 97.66,
+      "v2_vs_o3free_fid_ratio": 0.0985,
+      "v2_vs_o3_fid_ratio": 0.7707,
+      "v2_vs_tk_fid_ratio": 0.9622,
+      "v2_vs_v1_fid_ratio": 2.7786
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 3,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          23,
+          24
+        ],
+        [
+          45,
+          54
+        ],
+        [
+          100,
+          101
+        ]
+      ],
+      "orig_gates": 236,
+      "orig_2q": 84,
+      "used_qubits": 30,
+      "qiskit_o3": {
+        "two_q": 258,
+        "one_q": 808,
+        "rz": 1054,
+        "depth": 243,
+        "dead_touches": 0,
+        "fidelity": 0.08262141433979062,
+        "compile_ms": 38.5
+      },
+      "qiskit_o3_free": {
+        "two_q": 76,
+        "one_q": 265,
+        "rz": 369,
+        "depth": 71,
+        "dead_touches": 0,
+        "fidelity": 0.5182681101694009,
+        "compile_ms": 73.1
+      },
+      "pytket_o2": {
+        "two_q": 257,
+        "one_q": 1176,
+        "rz": 2587,
+        "depth": 426,
+        "dead_touches": 0,
+        "fidelity": 0.07563305771376681,
+        "compile_ms": 593.8
+      },
+      "lean_v1": {
+        "two_q": 348,
+        "one_q": 1352,
+        "rz": 3124,
+        "depth": 1109,
+        "dead_touches": 0,
+        "fidelity": 0.03572436472248118,
+        "compile_ms": 9.1
+      },
+      "tier1_v2": {
+        "two_q": 266,
+        "one_q": 1136,
+        "rz": 2610,
+        "depth": 550,
+        "dead_touches": 0,
+        "fidelity": 0.07568412049889621,
+        "compile_ms": 315.3,
+        "swaps": 60,
+        "stats": {
+          "p2_swaps": 60,
+          "p2_BRIDGE_ZZ_6CX": 1,
+          "p2_FUSED_ZZ_SWAP": 1,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "MITM_GREEDY"
+        }
+      },
+      "v2_vs_o3_2q_pct": 3.1,
+      "v2_vs_tk_2q_pct": 3.5,
+      "v2_vs_v1_2q_pct": -23.56,
+      "v2_vs_o3free_2q_pct": 250.0,
+      "v2_vs_o3free_fid_ratio": 0.146,
+      "v2_vs_o3_fid_ratio": 0.916,
+      "v2_vs_tk_fid_ratio": 1.0007,
+      "v2_vs_v1_fid_ratio": 2.1186
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 5,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          50,
+          51
+        ],
+        [
+          93,
+          106
+        ],
+        [
+          97,
+          98
+        ],
+        [
+          104,
+          111
+        ],
+        [
+          106,
+          107
+        ]
+      ],
+      "orig_gates": 245,
+      "orig_2q": 92,
+      "used_qubits": 29,
+      "qiskit_o3": {
+        "two_q": 459,
+        "one_q": 1417,
+        "rz": 1752,
+        "depth": 454,
+        "dead_touches": 0,
+        "fidelity": 0.014759502363655011,
+        "compile_ms": 69.6
+      },
+      "qiskit_o3_free": {
+        "two_q": 115,
+        "one_q": 391,
+        "rz": 533,
+        "depth": 140,
+        "dead_touches": 0,
+        "fidelity": 0.4562142549491931,
+        "compile_ms": 202.0
+      },
+      "pytket_o2": {
+        "two_q": 460,
+        "one_q": 1942,
+        "rz": 4326,
+        "depth": 989,
+        "dead_touches": 0,
+        "fidelity": 0.009336306941912948,
+        "compile_ms": 665.6
+      },
+      "lean_v1": {
+        "two_q": 676,
+        "one_q": 2886,
+        "rz": 6523,
+        "depth": 3512,
+        "dead_touches": 0,
+        "fidelity": 0.0011287127851425417,
+        "compile_ms": 22.6
+      },
+      "tier1_v2": {
+        "two_q": 459,
+        "one_q": 1936,
+        "rz": 4406,
+        "depth": 887,
+        "dead_touches": 0,
+        "fidelity": 0.013318741574873364,
+        "compile_ms": 672.5,
+        "swaps": 127,
+        "stats": {
+          "p2_BRIDGE_ZZ_6CX": 2,
+          "p2_FUSED_ZZ_SWAP": 10,
+          "p2_swaps": 127,
+          "p15_diag_reorders": 2,
+          "p3_CX_CANCEL": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": 0.0,
+      "v2_vs_tk_2q_pct": -0.22,
+      "v2_vs_v1_2q_pct": -32.1,
+      "v2_vs_o3free_2q_pct": 299.13,
+      "v2_vs_o3free_fid_ratio": 0.0292,
+      "v2_vs_o3_fid_ratio": 0.9024,
+      "v2_vs_tk_fid_ratio": 1.4266,
+      "v2_vs_v1_fid_ratio": 11.7999
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 5,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          60,
+          61
+        ],
+        [
+          74,
+          89
+        ],
+        [
+          80,
+          81
+        ],
+        [
+          104,
+          111
+        ],
+        [
+          106,
+          107
+        ]
+      ],
+      "orig_gates": 251,
+      "orig_2q": 92,
+      "used_qubits": 31,
+      "qiskit_o3": {
+        "two_q": 411,
+        "one_q": 1298,
+        "rz": 1602,
+        "depth": 530,
+        "dead_touches": 0,
+        "fidelity": 0.022906199476282998,
+        "compile_ms": 26.1
+      },
+      "qiskit_o3_free": {
+        "two_q": 122,
+        "one_q": 427,
+        "rz": 539,
+        "depth": 166,
+        "dead_touches": 0,
+        "fidelity": 0.46720813066348654,
+        "compile_ms": 892.7
+      },
+      "pytket_o2": {
+        "two_q": 455,
+        "one_q": 1980,
+        "rz": 4388,
+        "depth": 1025,
+        "dead_touches": 0,
+        "fidelity": 0.014587672138192865,
+        "compile_ms": 655.1
+      },
+      "lean_v1": {
+        "two_q": 644,
+        "one_q": 2850,
+        "rz": 6421,
+        "depth": 2171,
+        "dead_touches": 0,
+        "fidelity": 0.0022283742319913783,
+        "compile_ms": 21.9
+      },
+      "tier1_v2": {
+        "two_q": 428,
+        "one_q": 1814,
+        "rz": 4133,
+        "depth": 906,
+        "dead_touches": 0,
+        "fidelity": 0.018381017365478404,
+        "compile_ms": 765.0,
+        "swaps": 110,
+        "stats": {
+          "p2_BRIDGE_ZZ_6CX": 2,
+          "p2_swaps": 110,
+          "p2_FUSED_ZZ_SWAP": 1,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": 4.14,
+      "v2_vs_tk_2q_pct": -5.93,
+      "v2_vs_v1_2q_pct": -33.54,
+      "v2_vs_o3free_2q_pct": 250.82,
+      "v2_vs_o3free_fid_ratio": 0.0393,
+      "v2_vs_o3_fid_ratio": 0.8024,
+      "v2_vs_tk_fid_ratio": 1.26,
+      "v2_vs_v1_fid_ratio": 8.2486
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 5,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          58,
+          71
+        ],
+        [
+          63,
+          64
+        ],
+        [
+          72,
+          81
+        ],
+        [
+          76,
+          77
+        ],
+        [
+          100,
+          101
+        ]
+      ],
+      "orig_gates": 260,
+      "orig_2q": 92,
+      "used_qubits": 34,
+      "qiskit_o3": {
+        "two_q": 612,
+        "one_q": 1903,
+        "rz": 2338,
+        "depth": 710,
+        "dead_touches": 0,
+        "fidelity": 0.0010931194894547335,
+        "compile_ms": 68.4
+      },
+      "qiskit_o3_free": {
+        "two_q": 78,
+        "one_q": 269,
+        "rz": 371,
+        "depth": 68,
+        "dead_touches": 0,
+        "fidelity": 0.43790183831818824,
+        "compile_ms": 156.9
+      },
+      "pytket_o2": {
+        "two_q": 623,
+        "one_q": 2644,
+        "rz": 5874,
+        "depth": 1805,
+        "dead_touches": 0,
+        "fidelity": 0.0006893779043636016,
+        "compile_ms": 746.0
+      },
+      "lean_v1": {
+        "two_q": 900,
+        "one_q": 3952,
+        "rz": 8884,
+        "depth": 5257,
+        "dead_touches": 0,
+        "fidelity": 6.486096746257994e-05,
+        "compile_ms": 20.6
+      },
+      "tier1_v2": {
+        "two_q": 623,
+        "one_q": 2586,
+        "rz": 5875,
+        "depth": 2382,
+        "dead_touches": 0,
+        "fidelity": 0.0011341688362280413,
+        "compile_ms": 826.5,
+        "swaps": 177,
+        "stats": {
+          "p2_swaps": 177,
+          "p2_BRIDGE_ZZ_6CX": 1,
+          "p2_FUSED_ZZ_SWAP": 2,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "MITM_GREEDY"
+        }
+      },
+      "v2_vs_o3_2q_pct": 1.8,
+      "v2_vs_tk_2q_pct": 0.0,
+      "v2_vs_v1_2q_pct": -30.78,
+      "v2_vs_o3free_2q_pct": 698.72,
+      "v2_vs_o3free_fid_ratio": 0.0026,
+      "v2_vs_o3_fid_ratio": 1.0376,
+      "v2_vs_tk_fid_ratio": 1.6452,
+      "v2_vs_v1_fid_ratio": 17.4862
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 1,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          23,
+          24
+        ]
+      ],
+      "orig_gates": 101,
+      "orig_2q": 30,
+      "used_qubits": 37,
+      "qiskit_o3": {
+        "two_q": 73,
+        "one_q": 221,
+        "rz": 304,
+        "depth": 122,
+        "dead_touches": 0,
+        "fidelity": 0.4977677322893831,
+        "compile_ms": 14.3
+      },
+      "qiskit_o3_free": {
+        "two_q": 28,
+        "one_q": 80,
+        "rz": 132,
+        "depth": 25,
+        "dead_touches": 0,
+        "fidelity": 0.7725390773187094,
+        "compile_ms": 162.6
+      },
+      "pytket_o2": {
+        "two_q": 73,
+        "one_q": 330,
+        "rz": 757,
+        "depth": 230,
+        "dead_touches": 0,
+        "fidelity": 0.47699489068183254,
+        "compile_ms": 172.6
+      },
+      "lean_v1": {
+        "two_q": 130,
+        "one_q": 536,
+        "rz": 1247,
+        "depth": 647,
+        "dead_touches": 0,
+        "fidelity": 0.2623064368213212,
+        "compile_ms": 6.8
+      },
+      "tier1_v2": {
+        "two_q": 74,
+        "one_q": 344,
+        "rz": 790,
+        "depth": 215,
+        "dead_touches": 0,
+        "fidelity": 0.4763438907274923,
+        "compile_ms": 52.5,
+        "swaps": 14,
+        "stats": {
+          "p1_TT_TO_S": 10,
+          "p1_ZZ_MERGE": 1,
+          "p1_RZ_COMMUTE_FUSE": 6,
+          "p1_SS_TO_Z": 6,
+          "p1_H_CX_H_TO_CZ": 10,
+          "p2_BRIDGE_ZZ_6CX": 1,
+          "p2_swaps": 14,
+          "p15_diag_reorders": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": 1.37,
+      "v2_vs_tk_2q_pct": 1.37,
+      "v2_vs_v1_2q_pct": -43.08,
+      "v2_vs_o3free_2q_pct": 164.29,
+      "v2_vs_o3free_fid_ratio": 0.6166,
+      "v2_vs_o3_fid_ratio": 0.957,
+      "v2_vs_tk_fid_ratio": 0.9986,
+      "v2_vs_v1_fid_ratio": 1.816
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 1,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          90,
+          94
+        ]
+      ],
+      "orig_gates": 101,
+      "orig_2q": 30,
+      "used_qubits": 37,
+      "qiskit_o3": {
+        "two_q": 73,
+        "one_q": 210,
+        "rz": 292,
+        "depth": 100,
+        "dead_touches": 0,
+        "fidelity": 0.45050009125141327,
+        "compile_ms": 9.8
+      },
+      "qiskit_o3_free": {
+        "two_q": 28,
+        "one_q": 79,
+        "rz": 123,
+        "depth": 21,
+        "dead_touches": 0,
+        "fidelity": 0.7519457044588558,
+        "compile_ms": 178.1
+      },
+      "pytket_o2": {
+        "two_q": 73,
+        "one_q": 294,
+        "rz": 685,
+        "depth": 240,
+        "dead_touches": 0,
+        "fidelity": 0.43013415418675915,
+        "compile_ms": 168.5
+      },
+      "lean_v1": {
+        "two_q": 130,
+        "one_q": 512,
+        "rz": 1199,
+        "depth": 627,
+        "dead_touches": 0,
+        "fidelity": 0.24483658499748612,
+        "compile_ms": 6.4
+      },
+      "tier1_v2": {
+        "two_q": 73,
+        "one_q": 294,
+        "rz": 689,
+        "depth": 220,
+        "dead_touches": 0,
+        "fidelity": 0.43132775867595063,
+        "compile_ms": 79.4,
+        "swaps": 15,
+        "stats": {
+          "p1_TT_TO_S": 10,
+          "p1_ZZ_MERGE": 1,
+          "p1_RZ_COMMUTE_FUSE": 6,
+          "p1_SS_TO_Z": 6,
+          "p1_H_CX_H_TO_CZ": 10,
+          "p2_swaps": 15,
+          "p15_diag_reorders": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": 0.0,
+      "v2_vs_tk_2q_pct": 0.0,
+      "v2_vs_v1_2q_pct": -43.85,
+      "v2_vs_o3free_2q_pct": 160.71,
+      "v2_vs_o3free_fid_ratio": 0.5736,
+      "v2_vs_o3_fid_ratio": 0.9574,
+      "v2_vs_tk_fid_ratio": 1.0028,
+      "v2_vs_v1_fid_ratio": 1.7617
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 1,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          78,
+          79
+        ]
+      ],
+      "orig_gates": 101,
+      "orig_2q": 30,
+      "used_qubits": 39,
+      "qiskit_o3": {
+        "two_q": 70,
+        "one_q": 198,
+        "rz": 270,
+        "depth": 110,
+        "dead_touches": 0,
+        "fidelity": 0.47674519697141066,
+        "compile_ms": 9.5
+      },
+      "qiskit_o3_free": {
+        "two_q": 28,
+        "one_q": 95,
+        "rz": 140,
+        "depth": 26,
+        "dead_touches": 0,
+        "fidelity": 0.7726056604157001,
+        "compile_ms": 188.3
+      },
+      "pytket_o2": {
+        "two_q": 73,
+        "one_q": 322,
+        "rz": 741,
+        "depth": 249,
+        "dead_touches": 0,
+        "fidelity": 0.4419331259644495,
+        "compile_ms": 160.7
+      },
+      "lean_v1": {
+        "two_q": 130,
+        "one_q": 576,
+        "rz": 1327,
+        "depth": 687,
+        "dead_touches": 0,
+        "fidelity": 0.2581980659158924,
+        "compile_ms": 5.6
+      },
+      "tier1_v2": {
+        "two_q": 70,
+        "one_q": 304,
+        "rz": 706,
+        "depth": 254,
+        "dead_touches": 0,
+        "fidelity": 0.49135770832182296,
+        "compile_ms": 54.8,
+        "swaps": 14,
+        "stats": {
+          "p1_TT_TO_S": 10,
+          "p1_ZZ_MERGE": 1,
+          "p1_RZ_COMMUTE_FUSE": 6,
+          "p1_SS_TO_Z": 6,
+          "p1_H_CX_H_TO_CZ": 10,
+          "p2_swaps": 14,
+          "p15_diag_reorders": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": 0.0,
+      "v2_vs_tk_2q_pct": -4.11,
+      "v2_vs_v1_2q_pct": -46.15,
+      "v2_vs_o3free_2q_pct": 150.0,
+      "v2_vs_o3free_fid_ratio": 0.636,
+      "v2_vs_o3_fid_ratio": 1.0307,
+      "v2_vs_tk_fid_ratio": 1.1118,
+      "v2_vs_v1_fid_ratio": 1.903
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 3,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          62,
+          72
+        ],
+        [
+          78,
+          79
+        ],
+        [
+          96,
+          109
+        ]
+      ],
+      "orig_gates": 111,
+      "orig_2q": 37,
+      "used_qubits": 41,
+      "qiskit_o3": {
+        "two_q": 163,
+        "one_q": 492,
+        "rz": 634,
+        "depth": 293,
+        "dead_touches": 0,
+        "fidelity": 0.17048146069667938,
+        "compile_ms": 13.5
+      },
+      "qiskit_o3_free": {
+        "two_q": 31,
+        "one_q": 88,
+        "rz": 139,
+        "depth": 22,
+        "dead_touches": 0,
+        "fidelity": 0.7422916595112097,
+        "compile_ms": 158.9
+      },
+      "pytket_o2": {
+        "two_q": 169,
+        "one_q": 704,
+        "rz": 1605,
+        "depth": 296,
+        "dead_touches": 0,
+        "fidelity": 0.14320676266665072,
+        "compile_ms": 199.0
+      },
+      "lean_v1": {
+        "two_q": 360,
+        "one_q": 1424,
+        "rz": 3256,
+        "depth": 2250,
+        "dead_touches": 0,
+        "fidelity": 0.01227608900844479,
+        "compile_ms": 9.4
+      },
+      "tier1_v2": {
+        "two_q": 160,
+        "one_q": 680,
+        "rz": 1550,
+        "depth": 524,
+        "dead_touches": 0,
+        "fidelity": 0.14857237840217422,
+        "compile_ms": 116.1,
+        "swaps": 42,
+        "stats": {
+          "p1_TT_TO_S": 10,
+          "p1_ZZ_MERGE": 2,
+          "p1_CX_CANCEL": 1,
+          "p1_RZ_COMMUTE_FUSE": 6,
+          "p1_SS_TO_Z": 6,
+          "p1_H_CX_H_TO_CZ": 10,
+          "p2_swaps": 42,
+          "p2_BRIDGE_LINEAR": 1,
+          "p15_diag_reorders": 1,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -1.84,
+      "v2_vs_tk_2q_pct": -5.33,
+      "v2_vs_v1_2q_pct": -55.56,
+      "v2_vs_o3free_2q_pct": 416.13,
+      "v2_vs_o3free_fid_ratio": 0.2002,
+      "v2_vs_o3_fid_ratio": 0.8715,
+      "v2_vs_tk_fid_ratio": 1.0375,
+      "v2_vs_v1_fid_ratio": 12.1026
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 3,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          42,
+          43
+        ],
+        [
+          86,
+          87
+        ],
+        [
+          110,
+          118
+        ]
+      ],
+      "orig_gates": 111,
+      "orig_2q": 37,
+      "used_qubits": 40,
+      "qiskit_o3": {
+        "two_q": 134,
+        "one_q": 413,
+        "rz": 555,
+        "depth": 115,
+        "dead_touches": 0,
+        "fidelity": 0.21713232368120014,
+        "compile_ms": 22.0
+      },
+      "qiskit_o3_free": {
+        "two_q": 34,
+        "one_q": 89,
+        "rz": 141,
+        "depth": 52,
+        "dead_touches": 0,
+        "fidelity": 0.7283471499662085,
+        "compile_ms": 11356.4
+      },
+      "pytket_o2": {
+        "two_q": 136,
+        "one_q": 548,
+        "rz": 1260,
+        "depth": 246,
+        "dead_touches": 0,
+        "fidelity": 0.25194193096199147,
+        "compile_ms": 183.1
+      },
+      "lean_v1": {
+        "two_q": 296,
+        "one_q": 1228,
+        "rz": 2800,
+        "depth": 723,
+        "dead_touches": 0,
+        "fidelity": 0.05377863633365079,
+        "compile_ms": 9.6
+      },
+      "tier1_v2": {
+        "two_q": 139,
+        "one_q": 570,
+        "rz": 1309,
+        "depth": 193,
+        "dead_touches": 0,
+        "fidelity": 0.22691247102371792,
+        "compile_ms": 78.2,
+        "swaps": 35,
+        "stats": {
+          "p1_TT_TO_S": 10,
+          "p1_ZZ_MERGE": 2,
+          "p1_CX_CANCEL": 1,
+          "p1_RZ_COMMUTE_FUSE": 6,
+          "p1_SS_TO_Z": 6,
+          "p1_H_CX_H_TO_CZ": 10,
+          "p2_swaps": 35,
+          "p2_BRIDGE_LINEAR": 1,
+          "p15_diag_reorders": 1,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": 3.73,
+      "v2_vs_tk_2q_pct": 2.21,
+      "v2_vs_v1_2q_pct": -53.04,
+      "v2_vs_o3free_2q_pct": 308.82,
+      "v2_vs_o3free_fid_ratio": 0.3115,
+      "v2_vs_o3_fid_ratio": 1.045,
+      "v2_vs_tk_fid_ratio": 0.9007,
+      "v2_vs_v1_fid_ratio": 4.2194
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 3,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          41,
+          53
+        ],
+        [
+          80,
+          81
+        ],
+        [
+          105,
+          106
+        ]
+      ],
+      "orig_gates": 111,
+      "orig_2q": 37,
+      "used_qubits": 43,
+      "qiskit_o3": {
+        "two_q": 127,
+        "one_q": 403,
+        "rz": 550,
+        "depth": 147,
+        "dead_touches": 0,
+        "fidelity": 0.31811781512507786,
+        "compile_ms": 21.9
+      },
+      "qiskit_o3_free": {
+        "two_q": 31,
+        "one_q": 92,
+        "rz": 142,
+        "depth": 21,
+        "dead_touches": 0,
+        "fidelity": 0.7295058465038924,
+        "compile_ms": 176.6
+      },
+      "pytket_o2": {
+        "two_q": 142,
+        "one_q": 612,
+        "rz": 1395,
+        "depth": 285,
+        "dead_touches": 0,
+        "fidelity": 0.2601528795522882,
+        "compile_ms": 189.0
+      },
+      "lean_v1": {
+        "two_q": 296,
+        "one_q": 1416,
+        "rz": 3176,
+        "depth": 1429,
+        "dead_touches": 0,
+        "fidelity": 0.054568789221266574,
+        "compile_ms": 8.6
+      },
+      "tier1_v2": {
+        "two_q": 133,
+        "one_q": 602,
+        "rz": 1367,
+        "depth": 335,
+        "dead_touches": 0,
+        "fidelity": 0.2843670776330934,
+        "compile_ms": 86.4,
+        "swaps": 34,
+        "stats": {
+          "p1_TT_TO_S": 10,
+          "p1_ZZ_MERGE": 2,
+          "p1_CX_CANCEL": 1,
+          "p1_RZ_COMMUTE_FUSE": 6,
+          "p1_SS_TO_Z": 6,
+          "p1_H_CX_H_TO_CZ": 10,
+          "p2_swaps": 34,
+          "p15_diag_reorders": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": 4.72,
+      "v2_vs_tk_2q_pct": -6.34,
+      "v2_vs_v1_2q_pct": -55.07,
+      "v2_vs_o3free_2q_pct": 329.03,
+      "v2_vs_o3free_fid_ratio": 0.3898,
+      "v2_vs_o3_fid_ratio": 0.8939,
+      "v2_vs_tk_fid_ratio": 1.0931,
+      "v2_vs_v1_fid_ratio": 5.2112
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 5,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          66,
+          67
+        ],
+        [
+          71,
+          77
+        ],
+        [
+          90,
+          94
+        ],
+        [
+          101,
+          102
+        ],
+        [
+          123,
+          124
+        ]
+      ],
+      "orig_gates": 121,
+      "orig_2q": 44,
+      "used_qubits": 44,
+      "qiskit_o3": {
+        "two_q": 194,
+        "one_q": 590,
+        "rz": 746,
+        "depth": 140,
+        "dead_touches": 0,
+        "fidelity": 0.1505435502958021,
+        "compile_ms": 23.9
+      },
+      "qiskit_o3_free": {
+        "two_q": 34,
+        "one_q": 89,
+        "rz": 138,
+        "depth": 24,
+        "dead_touches": 0,
+        "fidelity": 0.7188524299566816,
+        "compile_ms": 165.6
+      },
+      "pytket_o2": {
+        "two_q": 199,
+        "one_q": 814,
+        "rz": 1858,
+        "depth": 264,
+        "dead_touches": 0,
+        "fidelity": 0.1378434528869148,
+        "compile_ms": 236.8
+      },
+      "lean_v1": {
+        "two_q": 462,
+        "one_q": 1756,
+        "rz": 4025,
+        "depth": 1254,
+        "dead_touches": 0,
+        "fidelity": 0.01283808693256145,
+        "compile_ms": 11.7
+      },
+      "tier1_v2": {
+        "two_q": 196,
+        "one_q": 828,
+        "rz": 1884,
+        "depth": 309,
+        "dead_touches": 0,
+        "fidelity": 0.1496166266448898,
+        "compile_ms": 104.0,
+        "swaps": 54,
+        "stats": {
+          "p1_TT_TO_S": 10,
+          "p1_ZZ_MERGE": 3,
+          "p1_CX_CANCEL": 2,
+          "p1_RZ_COMMUTE_FUSE": 6,
+          "p1_SS_TO_Z": 6,
+          "p1_H_CX_H_TO_CZ": 10,
+          "p2_swaps": 54,
+          "p15_diag_reorders": 1,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": 1.03,
+      "v2_vs_tk_2q_pct": -1.51,
+      "v2_vs_v1_2q_pct": -57.58,
+      "v2_vs_o3free_2q_pct": 476.47,
+      "v2_vs_o3free_fid_ratio": 0.2081,
+      "v2_vs_o3_fid_ratio": 0.9938,
+      "v2_vs_tk_fid_ratio": 1.0854,
+      "v2_vs_v1_fid_ratio": 11.6541
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 5,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          27,
+          28
+        ],
+        [
+          88,
+          89
+        ],
+        [
+          102,
+          103
+        ],
+        [
+          111,
+          122
+        ],
+        [
+          124,
+          125
+        ]
+      ],
+      "orig_gates": 121,
+      "orig_2q": 44,
+      "used_qubits": 45,
+      "qiskit_o3": {
+        "two_q": 334,
+        "one_q": 1008,
+        "rz": 1236,
+        "depth": 329,
+        "dead_touches": 0,
+        "fidelity": 0.03877331560779545,
+        "compile_ms": 48.3
+      },
+      "qiskit_o3_free": {
+        "two_q": 34,
+        "one_q": 96,
+        "rz": 147,
+        "depth": 20,
+        "dead_touches": 0,
+        "fidelity": 0.7533895309834711,
+        "compile_ms": 171.1
+      },
+      "pytket_o2": {
+        "two_q": 334,
+        "one_q": 1364,
+        "rz": 3091,
+        "depth": 723,
+        "dead_touches": 0,
+        "fidelity": 0.031978035373006794,
+        "compile_ms": 277.3
+      },
+      "lean_v1": {
+        "two_q": 846,
+        "one_q": 3416,
+        "rz": 7729,
+        "depth": 5061,
+        "dead_touches": 0,
+        "fidelity": 0.0001498421614948291,
+        "compile_ms": 23.3
+      },
+      "tier1_v2": {
+        "two_q": 346,
+        "one_q": 1428,
+        "rz": 3234,
+        "depth": 1356,
+        "dead_touches": 0,
+        "fidelity": 0.03021020721743612,
+        "compile_ms": 155.7,
+        "swaps": 102,
+        "stats": {
+          "p1_TT_TO_S": 10,
+          "p1_ZZ_MERGE": 3,
+          "p1_CX_CANCEL": 2,
+          "p1_RZ_COMMUTE_FUSE": 6,
+          "p1_SS_TO_Z": 6,
+          "p1_H_CX_H_TO_CZ": 10,
+          "p2_swaps": 102,
+          "p2_BRIDGE_LINEAR": 2,
+          "p15_diag_reorders": 1,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": 3.59,
+      "v2_vs_tk_2q_pct": 3.59,
+      "v2_vs_v1_2q_pct": -59.1,
+      "v2_vs_o3free_2q_pct": 917.65,
+      "v2_vs_o3free_fid_ratio": 0.0401,
+      "v2_vs_o3_fid_ratio": 0.7791,
+      "v2_vs_tk_fid_ratio": 0.9447,
+      "v2_vs_v1_fid_ratio": 201.6135
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 5,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          24,
+          34
+        ],
+        [
+          32,
+          36
+        ],
+        [
+          53,
+          60
+        ],
+        [
+          104,
+          111
+        ],
+        [
+          109,
+          114
+        ]
+      ],
+      "orig_gates": 121,
+      "orig_2q": 44,
+      "used_qubits": 44,
+      "qiskit_o3": {
+        "two_q": 184,
+        "one_q": 550,
+        "rz": 688,
+        "depth": 119,
+        "dead_touches": 0,
+        "fidelity": 0.13619973197169952,
+        "compile_ms": 31.7
+      },
+      "qiskit_o3_free": {
+        "two_q": 40,
+        "one_q": 104,
+        "rz": 156,
+        "depth": 37,
+        "dead_touches": 0,
+        "fidelity": 0.7044458393194309,
+        "compile_ms": 17282.4
+      },
+      "pytket_o2": {
+        "two_q": 193,
+        "one_q": 814,
+        "rz": 1849,
+        "depth": 293,
+        "dead_touches": 0,
+        "fidelity": 0.10231653552849328,
+        "compile_ms": 229.0
+      },
+      "lean_v1": {
+        "two_q": 462,
+        "one_q": 1888,
+        "rz": 4289,
+        "depth": 1347,
+        "dead_touches": 0,
+        "fidelity": 0.005564259978951181,
+        "compile_ms": 12.4
+      },
+      "tier1_v2": {
+        "two_q": 200,
+        "one_q": 880,
+        "rz": 1992,
+        "depth": 274,
+        "dead_touches": 0,
+        "fidelity": 0.08999869325692157,
+        "compile_ms": 97.9,
+        "swaps": 53,
+        "stats": {
+          "p1_TT_TO_S": 10,
+          "p1_ZZ_MERGE": 3,
+          "p1_CX_CANCEL": 2,
+          "p1_RZ_COMMUTE_FUSE": 6,
+          "p1_SS_TO_Z": 6,
+          "p1_H_CX_H_TO_CZ": 10,
+          "p2_swaps": 53,
+          "p2_BRIDGE_ZZ_6CX": 1,
+          "p2_BRIDGE_LINEAR": 1,
+          "p15_diag_reorders": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": 8.7,
+      "v2_vs_tk_2q_pct": 3.63,
+      "v2_vs_v1_2q_pct": -56.71,
+      "v2_vs_o3free_2q_pct": 400.0,
+      "v2_vs_o3free_fid_ratio": 0.1278,
+      "v2_vs_o3_fid_ratio": 0.6608,
+      "v2_vs_tk_fid_ratio": 0.8796,
+      "v2_vs_v1_fid_ratio": 16.1744
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 1,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          111,
+          122
+        ]
+      ],
+      "orig_gates": 44,
+      "orig_2q": 42,
+      "used_qubits": 46,
+      "qiskit_o3": {
+        "two_q": 56,
+        "one_q": 174,
+        "rz": 217,
+        "depth": 42,
+        "dead_touches": 0,
+        "fidelity": 0.5914204519068276,
+        "compile_ms": 17.3
+      },
+      "qiskit_o3_free": {
+        "two_q": 38,
+        "one_q": 140,
+        "rz": 209,
+        "depth": 48,
+        "dead_touches": 0,
+        "fidelity": 0.6702827768260505,
+        "compile_ms": 167.4
+      },
+      "pytket_o2": {
+        "two_q": 56,
+        "one_q": 233,
+        "rz": 523,
+        "depth": 55,
+        "dead_touches": 0,
+        "fidelity": 0.5707920719518932,
+        "compile_ms": 299.1
+      },
+      "lean_v1": {
+        "two_q": 126,
+        "one_q": 465,
+        "rz": 1057,
+        "depth": 582,
+        "dead_touches": 0,
+        "fidelity": 0.3622693732794047,
+        "compile_ms": 12.5
+      },
+      "tier1_v2": {
+        "two_q": 46,
+        "one_q": 181,
+        "rz": 409,
+        "depth": 68,
+        "dead_touches": 0,
+        "fidelity": 0.6351148569936451,
+        "compile_ms": 19.4,
+        "swaps": 1,
+        "stats": {
+          "p1_CX_CANCEL": 1,
+          "p2_FUSED_CX_SWAP": 1,
+          "p2_swaps": 1,
+          "p2_BRIDGE_LINEAR_CANCEL": 5,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -17.86,
+      "v2_vs_tk_2q_pct": -17.86,
+      "v2_vs_v1_2q_pct": -63.49,
+      "v2_vs_o3free_2q_pct": 21.05,
+      "v2_vs_o3free_fid_ratio": 0.9475,
+      "v2_vs_o3_fid_ratio": 1.0739,
+      "v2_vs_tk_fid_ratio": 1.1127,
+      "v2_vs_v1_fid_ratio": 1.7532
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 1,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          85,
+          86
+        ]
+      ],
+      "orig_gates": 44,
+      "orig_2q": 42,
+      "used_qubits": 45,
+      "qiskit_o3": {
+        "two_q": 53,
+        "one_q": 182,
+        "rz": 254,
+        "depth": 51,
+        "dead_touches": 0,
+        "fidelity": 0.643365693203813,
+        "compile_ms": 18.0
+      },
+      "qiskit_o3_free": {
+        "two_q": 38,
+        "one_q": 153,
+        "rz": 223,
+        "depth": 55,
+        "dead_touches": 0,
+        "fidelity": 0.6755134823243835,
+        "compile_ms": 183.4
+      },
+      "pytket_o2": {
+        "two_q": 53,
+        "one_q": 207,
+        "rz": 468,
+        "depth": 76,
+        "dead_touches": 0,
+        "fidelity": 0.6349567506361062,
+        "compile_ms": 309.2
+      },
+      "lean_v1": {
+        "two_q": 126,
+        "one_q": 565,
+        "rz": 1257,
+        "depth": 715,
+        "dead_touches": 0,
+        "fidelity": 0.28381708700727043,
+        "compile_ms": 7.4
+      },
+      "tier1_v2": {
+        "two_q": 45,
+        "one_q": 175,
+        "rz": 396,
+        "depth": 58,
+        "dead_touches": 0,
+        "fidelity": 0.6811735735635279,
+        "compile_ms": 12.4,
+        "swaps": 1,
+        "stats": {
+          "p1_CX_CANCEL": 2,
+          "p2_BRIDGE_LINEAR_CANCEL": 4,
+          "p2_swaps": 1,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -15.09,
+      "v2_vs_tk_2q_pct": -15.09,
+      "v2_vs_v1_2q_pct": -64.29,
+      "v2_vs_o3free_2q_pct": 18.42,
+      "v2_vs_o3free_fid_ratio": 1.0084,
+      "v2_vs_o3_fid_ratio": 1.0588,
+      "v2_vs_tk_fid_ratio": 1.0728,
+      "v2_vs_v1_fid_ratio": 2.4
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 1,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          55,
+          68
+        ]
+      ],
+      "orig_gates": 44,
+      "orig_2q": 42,
+      "used_qubits": 40,
+      "qiskit_o3": {
+        "two_q": 59,
+        "one_q": 213,
+        "rz": 302,
+        "depth": 75,
+        "dead_touches": 0,
+        "fidelity": 0.5529235247902048,
+        "compile_ms": 22.9
+      },
+      "qiskit_o3_free": {
+        "two_q": 114,
+        "one_q": 377,
+        "rz": 481,
+        "depth": 224,
+        "dead_touches": 0,
+        "fidelity": 0.3265272468208641,
+        "compile_ms": 54.8
+      },
+      "pytket_o2": {
+        "two_q": 58,
+        "one_q": 201,
+        "rz": 461,
+        "depth": 95,
+        "dead_touches": 0,
+        "fidelity": 0.5678076307759562,
+        "compile_ms": 305.8
+      },
+      "lean_v1": {
+        "two_q": 126,
+        "one_q": 537,
+        "rz": 1201,
+        "depth": 718,
+        "dead_touches": 0,
+        "fidelity": 0.24279991408254964,
+        "compile_ms": 11.6
+      },
+      "tier1_v2": {
+        "two_q": 46,
+        "one_q": 169,
+        "rz": 385,
+        "depth": 76,
+        "dead_touches": 0,
+        "fidelity": 0.6342256982309747,
+        "compile_ms": 12.3,
+        "swaps": 0,
+        "stats": {
+          "p1_CX_CANCEL": 1,
+          "p2_BRIDGE_LINEAR_CANCEL": 6,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -22.03,
+      "v2_vs_tk_2q_pct": -20.69,
+      "v2_vs_v1_2q_pct": -63.49,
+      "v2_vs_o3free_2q_pct": -59.65,
+      "v2_vs_o3free_fid_ratio": 1.9423,
+      "v2_vs_o3_fid_ratio": 1.147,
+      "v2_vs_tk_fid_ratio": 1.117,
+      "v2_vs_v1_fid_ratio": 2.6121
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 3,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          72,
+          81
+        ],
+        [
+          94,
+          95
+        ],
+        [
+          107,
+          108
+        ]
+      ],
+      "orig_gates": 49,
+      "orig_2q": 46,
+      "used_qubits": 48,
+      "qiskit_o3": {
+        "two_q": 88,
+        "one_q": 294,
+        "rz": 399,
+        "depth": 104,
+        "dead_touches": 0,
+        "fidelity": 0.4575253564014055,
+        "compile_ms": 22.4
+      },
+      "qiskit_o3_free": {
+        "two_q": 145,
+        "one_q": 450,
+        "rz": 558,
+        "depth": 197,
+        "dead_touches": 0,
+        "fidelity": 0.2553991555136787,
+        "compile_ms": 82.9
+      },
+      "pytket_o2": {
+        "two_q": 96,
+        "one_q": 377,
+        "rz": 852,
+        "depth": 277,
+        "dead_touches": 0,
+        "fidelity": 0.4182504997479215,
+        "compile_ms": 303.8
+      },
+      "lean_v1": {
+        "two_q": 245,
+        "one_q": 1051,
+        "rz": 2349,
+        "depth": 892,
+        "dead_touches": 0,
+        "fidelity": 0.11383754718371843,
+        "compile_ms": 8.0
+      },
+      "tier1_v2": {
+        "two_q": 78,
+        "one_q": 317,
+        "rz": 714,
+        "depth": 207,
+        "dead_touches": 0,
+        "fidelity": 0.4714210508229358,
+        "compile_ms": 15.4,
+        "swaps": 11,
+        "stats": {
+          "p1_CX_CANCEL": 2,
+          "p2_swaps": 11,
+          "p2_BRIDGE_LINEAR_CANCEL": 5,
+          "p2_FUSED_CX_SWAP": 1,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -11.36,
+      "v2_vs_tk_2q_pct": -18.75,
+      "v2_vs_v1_2q_pct": -68.16,
+      "v2_vs_o3free_2q_pct": -46.21,
+      "v2_vs_o3free_fid_ratio": 1.8458,
+      "v2_vs_o3_fid_ratio": 1.0304,
+      "v2_vs_tk_fid_ratio": 1.1271,
+      "v2_vs_v1_fid_ratio": 4.1412
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 3,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          53,
+          60
+        ],
+        [
+          74,
+          89
+        ],
+        [
+          102,
+          103
+        ]
+      ],
+      "orig_gates": 49,
+      "orig_2q": 46,
+      "used_qubits": 44,
+      "qiskit_o3": {
+        "two_q": 90,
+        "one_q": 315,
+        "rz": 393,
+        "depth": 127,
+        "dead_touches": 0,
+        "fidelity": 0.382132025054365,
+        "compile_ms": 13.6
+      },
+      "qiskit_o3_free": {
+        "two_q": 139,
+        "one_q": 436,
+        "rz": 572,
+        "depth": 233,
+        "dead_touches": 0,
+        "fidelity": 0.2775728451735305,
+        "compile_ms": 978.5
+      },
+      "pytket_o2": {
+        "two_q": 91,
+        "one_q": 379,
+        "rz": 851,
+        "depth": 255,
+        "dead_touches": 0,
+        "fidelity": 0.3557377685068077,
+        "compile_ms": 344.3
+      },
+      "lean_v1": {
+        "two_q": 245,
+        "one_q": 979,
+        "rz": 2205,
+        "depth": 765,
+        "dead_touches": 0,
+        "fidelity": 0.07835529877177719,
+        "compile_ms": 13.4
+      },
+      "tier1_v2": {
+        "two_q": 78,
+        "one_q": 321,
+        "rz": 722,
+        "depth": 165,
+        "dead_touches": 0,
+        "fidelity": 0.4480062320999914,
+        "compile_ms": 24.5,
+        "swaps": 10,
+        "stats": {
+          "p1_CX_CANCEL": 2,
+          "p2_swaps": 10,
+          "p2_BRIDGE_LINEAR_CANCEL": 6,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -13.33,
+      "v2_vs_tk_2q_pct": -14.29,
+      "v2_vs_v1_2q_pct": -68.16,
+      "v2_vs_o3free_2q_pct": -43.88,
+      "v2_vs_o3free_fid_ratio": 1.614,
+      "v2_vs_o3_fid_ratio": 1.1724,
+      "v2_vs_tk_fid_ratio": 1.2594,
+      "v2_vs_v1_fid_ratio": 5.7176
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 3,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          61,
+          62
+        ],
+        [
+          97,
+          98
+        ],
+        [
+          112,
+          126
+        ]
+      ],
+      "orig_gates": 49,
+      "orig_2q": 46,
+      "used_qubits": 44,
+      "qiskit_o3": {
+        "two_q": 90,
+        "one_q": 292,
+        "rz": 375,
+        "depth": 94,
+        "dead_touches": 0,
+        "fidelity": 0.41323004108469813,
+        "compile_ms": 11.4
+      },
+      "qiskit_o3_free": {
+        "two_q": 156,
+        "one_q": 492,
+        "rz": 588,
+        "depth": 253,
+        "dead_touches": 0,
+        "fidelity": 0.17360721263729975,
+        "compile_ms": 48.0
+      },
+      "pytket_o2": {
+        "two_q": 89,
+        "one_q": 363,
+        "rz": 817,
+        "depth": 296,
+        "dead_touches": 0,
+        "fidelity": 0.36226875512737555,
+        "compile_ms": 336.4
+      },
+      "lean_v1": {
+        "two_q": 245,
+        "one_q": 1027,
+        "rz": 2301,
+        "depth": 722,
+        "dead_touches": 0,
+        "fidelity": 0.09627483331724102,
+        "compile_ms": 15.7
+      },
+      "tier1_v2": {
+        "two_q": 78,
+        "one_q": 333,
+        "rz": 746,
+        "depth": 150,
+        "dead_touches": 0,
+        "fidelity": 0.3951455928457815,
+        "compile_ms": 16.4,
+        "swaps": 10,
+        "stats": {
+          "p1_CX_CANCEL": 2,
+          "p2_swaps": 10,
+          "p2_BRIDGE_LINEAR_CANCEL": 6,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -13.33,
+      "v2_vs_tk_2q_pct": -12.36,
+      "v2_vs_v1_2q_pct": -68.16,
+      "v2_vs_o3free_2q_pct": -50.0,
+      "v2_vs_o3free_fid_ratio": 2.2761,
+      "v2_vs_o3_fid_ratio": 0.9562,
+      "v2_vs_tk_fid_ratio": 1.0908,
+      "v2_vs_v1_fid_ratio": 4.1043
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 5,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          25,
+          26
+        ],
+        [
+          34,
+          43
+        ],
+        [
+          41,
+          53
+        ],
+        [
+          59,
+          60
+        ],
+        [
+          117,
+          118
+        ]
+      ],
+      "orig_gates": 54,
+      "orig_2q": 50,
+      "used_qubits": 51,
+      "qiskit_o3": {
+        "two_q": 122,
+        "one_q": 417,
+        "rz": 530,
+        "depth": 100,
+        "dead_touches": 0,
+        "fidelity": 0.3044074340795057,
+        "compile_ms": 23.6
+      },
+      "qiskit_o3_free": {
+        "two_q": 125,
+        "one_q": 374,
+        "rz": 486,
+        "depth": 193,
+        "dead_touches": 0,
+        "fidelity": 0.3144303932475388,
+        "compile_ms": 303.0
+      },
+      "pytket_o2": {
+        "two_q": 126,
+        "one_q": 509,
+        "rz": 1147,
+        "depth": 279,
+        "dead_touches": 0,
+        "fidelity": 0.2728040395255551,
+        "compile_ms": 315.7
+      },
+      "lean_v1": {
+        "two_q": 428,
+        "one_q": 1765,
+        "rz": 3961,
+        "depth": 2244,
+        "dead_touches": 0,
+        "fidelity": 0.005555664654355286,
+        "compile_ms": 11.2
+      },
+      "tier1_v2": {
+        "two_q": 110,
+        "one_q": 453,
+        "rz": 1019,
+        "depth": 151,
+        "dead_touches": 0,
+        "fidelity": 0.32571453822766233,
+        "compile_ms": 25.8,
+        "swaps": 20,
+        "stats": {
+          "p1_CX_CANCEL": 3,
+          "p2_swaps": 20,
+          "p2_BRIDGE_LINEAR_CANCEL": 6,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -9.84,
+      "v2_vs_tk_2q_pct": -12.7,
+      "v2_vs_v1_2q_pct": -74.3,
+      "v2_vs_o3free_2q_pct": -12.0,
+      "v2_vs_o3free_fid_ratio": 1.0359,
+      "v2_vs_o3_fid_ratio": 1.07,
+      "v2_vs_tk_fid_ratio": 1.194,
+      "v2_vs_v1_fid_ratio": 58.6275
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 5,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          35,
+          47
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          53,
+          60
+        ],
+        [
+          61,
+          62
+        ],
+        [
+          90,
+          94
+        ]
+      ],
+      "orig_gates": 54,
+      "orig_2q": 50,
+      "used_qubits": 52,
+      "qiskit_o3": {
+        "two_q": 120,
+        "one_q": 389,
+        "rz": 515,
+        "depth": 172,
+        "dead_touches": 0,
+        "fidelity": 0.3107875319930802,
+        "compile_ms": 22.7
+      },
+      "qiskit_o3_free": {
+        "two_q": 156,
+        "one_q": 470,
+        "rz": 591,
+        "depth": 237,
+        "dead_touches": 0,
+        "fidelity": 0.2201419458998148,
+        "compile_ms": 56.1
+      },
+      "pytket_o2": {
+        "two_q": 136,
+        "one_q": 537,
+        "rz": 1213,
+        "depth": 435,
+        "dead_touches": 0,
+        "fidelity": 0.2644491929406538,
+        "compile_ms": 344.5
+      },
+      "lean_v1": {
+        "two_q": 428,
+        "one_q": 1817,
+        "rz": 4065,
+        "depth": 2218,
+        "dead_touches": 0,
+        "fidelity": 0.014570209217589818,
+        "compile_ms": 10.5
+      },
+      "tier1_v2": {
+        "two_q": 115,
+        "one_q": 459,
+        "rz": 1036,
+        "depth": 299,
+        "dead_touches": 0,
+        "fidelity": 0.32280566968927854,
+        "compile_ms": 19.4,
+        "swaps": 22,
+        "stats": {
+          "p1_CX_CANCEL": 3,
+          "p2_swaps": 22,
+          "p2_BRIDGE_LINEAR_CANCEL": 5,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -4.17,
+      "v2_vs_tk_2q_pct": -15.44,
+      "v2_vs_v1_2q_pct": -73.13,
+      "v2_vs_o3free_2q_pct": -26.28,
+      "v2_vs_o3free_fid_ratio": 1.4664,
+      "v2_vs_o3_fid_ratio": 1.0387,
+      "v2_vs_tk_fid_ratio": 1.2207,
+      "v2_vs_v1_fid_ratio": 22.1552
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 5,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          42,
+          43
+        ],
+        [
+          50,
+          51
+        ],
+        [
+          79,
+          91
+        ],
+        [
+          114,
+          115
+        ],
+        [
+          123,
+          124
+        ]
+      ],
+      "orig_gates": 54,
+      "orig_2q": 50,
+      "used_qubits": 55,
+      "qiskit_o3": {
+        "two_q": 123,
+        "one_q": 395,
+        "rz": 492,
+        "depth": 114,
+        "dead_touches": 0,
+        "fidelity": 0.2843327772625801,
+        "compile_ms": 20.1
+      },
+      "qiskit_o3_free": {
+        "two_q": 132,
+        "one_q": 414,
+        "rz": 563,
+        "depth": 193,
+        "dead_touches": 0,
+        "fidelity": 0.2540336548887399,
+        "compile_ms": 12223.4
+      },
+      "pytket_o2": {
+        "two_q": 132,
+        "one_q": 541,
+        "rz": 1217,
+        "depth": 225,
+        "dead_touches": 0,
+        "fidelity": 0.25162523877027837,
+        "compile_ms": 329.5
+      },
+      "lean_v1": {
+        "two_q": 364,
+        "one_q": 1313,
+        "rz": 2993,
+        "depth": 823,
+        "dead_touches": 0,
+        "fidelity": 0.02596525977031204,
+        "compile_ms": 9.8
+      },
+      "tier1_v2": {
+        "two_q": 115,
+        "one_q": 475,
+        "rz": 1068,
+        "depth": 204,
+        "dead_touches": 0,
+        "fidelity": 0.28341865936913474,
+        "compile_ms": 29.5,
+        "swaps": 22,
+        "stats": {
+          "p1_CX_CANCEL": 3,
+          "p2_swaps": 22,
+          "p2_BRIDGE_LINEAR_CANCEL": 5,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -6.5,
+      "v2_vs_tk_2q_pct": -12.88,
+      "v2_vs_v1_2q_pct": -68.41,
+      "v2_vs_o3free_2q_pct": -12.88,
+      "v2_vs_o3free_fid_ratio": 1.1157,
+      "v2_vs_o3_fid_ratio": 0.9968,
+      "v2_vs_tk_fid_ratio": 1.1264,
+      "v2_vs_v1_fid_ratio": 10.9153
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 1,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          49,
+          55
+        ]
+      ],
+      "orig_gates": 294,
+      "orig_2q": 92,
+      "used_qubits": 26,
+      "qiskit_o3": {
+        "two_q": 186,
+        "one_q": 616,
+        "rz": 754,
+        "depth": 361,
+        "dead_touches": 0,
+        "fidelity": 0.08450559127154281,
+        "compile_ms": 26.7
+      },
+      "qiskit_o3_free": {
+        "two_q": 144,
+        "one_q": 502,
+        "rz": 634,
+        "depth": 278,
+        "dead_touches": 0,
+        "fidelity": 0.3570241154774626,
+        "compile_ms": 4208.0
+      },
+      "pytket_o2": {
+        "two_q": 183,
+        "one_q": 840,
+        "rz": 1823,
+        "depth": 625,
+        "dead_touches": 0,
+        "fidelity": 0.08777537418050535,
+        "compile_ms": 560.7
+      },
+      "lean_v1": {
+        "two_q": 204,
+        "one_q": 976,
+        "rz": 2254,
+        "depth": 982,
+        "dead_touches": 0,
+        "fidelity": 0.05691672290281981,
+        "compile_ms": 13.8
+      },
+      "tier1_v2": {
+        "two_q": 169,
+        "one_q": 758,
+        "rz": 1783,
+        "depth": 401,
+        "dead_touches": 0,
+        "fidelity": 0.08440091295180739,
+        "compile_ms": 146.7,
+        "swaps": 23,
+        "stats": {
+          "p2_BRIDGE_ZZ_6CX": 5,
+          "p2_swaps": 23,
+          "p2_FUSED_ZZ_SWAP": 4,
+          "p15_diag_reorders": 2,
+          "p3_CX_CANCEL": 2,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": -9.14,
+      "v2_vs_tk_2q_pct": -7.65,
+      "v2_vs_v1_2q_pct": -17.16,
+      "v2_vs_o3free_2q_pct": 17.36,
+      "v2_vs_o3free_fid_ratio": 0.2364,
+      "v2_vs_o3_fid_ratio": 0.9988,
+      "v2_vs_tk_fid_ratio": 0.9616,
+      "v2_vs_v1_fid_ratio": 1.4829
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 1,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          115,
+          116
+        ]
+      ],
+      "orig_gates": 306,
+      "orig_2q": 92,
+      "used_qubits": 28,
+      "qiskit_o3": {
+        "two_q": 184,
+        "one_q": 613,
+        "rz": 770,
+        "depth": 345,
+        "dead_touches": 0,
+        "fidelity": 0.13800919655278474,
+        "compile_ms": 40.8
+      },
+      "qiskit_o3_free": {
+        "two_q": 84,
+        "one_q": 302,
+        "rz": 418,
+        "depth": 116,
+        "dead_touches": 0,
+        "fidelity": 0.4031345084458526,
+        "compile_ms": 159.0
+      },
+      "pytket_o2": {
+        "two_q": 192,
+        "one_q": 908,
+        "rz": 1962,
+        "depth": 550,
+        "dead_touches": 0,
+        "fidelity": 0.10109816908574515,
+        "compile_ms": 539.0
+      },
+      "lean_v1": {
+        "two_q": 204,
+        "one_q": 936,
+        "rz": 2178,
+        "depth": 774,
+        "dead_touches": 0,
+        "fidelity": 0.10944247941646211,
+        "compile_ms": 7.0
+      },
+      "tier1_v2": {
+        "two_q": 168,
+        "one_q": 808,
+        "rz": 1886,
+        "depth": 341,
+        "dead_touches": 0,
+        "fidelity": 0.1535306335337537,
+        "compile_ms": 137.6,
+        "swaps": 22,
+        "stats": {
+          "p2_swaps": 22,
+          "p2_BRIDGE_ZZ_6CX": 3,
+          "p2_FUSED_ZZ_SWAP": 1,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -8.7,
+      "v2_vs_tk_2q_pct": -12.5,
+      "v2_vs_v1_2q_pct": -17.65,
+      "v2_vs_o3free_2q_pct": 100.0,
+      "v2_vs_o3free_fid_ratio": 0.3808,
+      "v2_vs_o3_fid_ratio": 1.1125,
+      "v2_vs_tk_fid_ratio": 1.5186,
+      "v2_vs_v1_fid_ratio": 1.4028
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 1,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          103,
+          104
+        ]
+      ],
+      "orig_gates": 306,
+      "orig_2q": 92,
+      "used_qubits": 28,
+      "qiskit_o3": {
+        "two_q": 181,
+        "one_q": 586,
+        "rz": 737,
+        "depth": 340,
+        "dead_touches": 0,
+        "fidelity": 0.22419761142329162,
+        "compile_ms": 37.0
+      },
+      "qiskit_o3_free": {
+        "two_q": 84,
+        "one_q": 305,
+        "rz": 410,
+        "depth": 124,
+        "dead_touches": 0,
+        "fidelity": 0.37010035134132424,
+        "compile_ms": 176.2
+      },
+      "pytket_o2": {
+        "two_q": 184,
+        "one_q": 892,
+        "rz": 1920,
+        "depth": 544,
+        "dead_touches": 0,
+        "fidelity": 0.20523069963388724,
+        "compile_ms": 551.4
+      },
+      "lean_v1": {
+        "two_q": 204,
+        "one_q": 888,
+        "rz": 2082,
+        "depth": 763,
+        "dead_touches": 0,
+        "fidelity": 0.18410430969907374,
+        "compile_ms": 7.3
+      },
+      "tier1_v2": {
+        "two_q": 172,
+        "one_q": 824,
+        "rz": 1922,
+        "depth": 378,
+        "dead_touches": 0,
+        "fidelity": 0.2208062927667357,
+        "compile_ms": 121.5,
+        "swaps": 24,
+        "stats": {
+          "p2_swaps": 24,
+          "p2_FUSED_ZZ_SWAP": 4,
+          "p2_BRIDGE_ZZ_6CX": 5,
+          "p15_diag_reorders": 2,
+          "p3_SWAP_CX_CANCEL_R": 1,
+          "p3_CX_CANCEL": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": -4.97,
+      "v2_vs_tk_2q_pct": -6.52,
+      "v2_vs_v1_2q_pct": -15.69,
+      "v2_vs_o3free_2q_pct": 104.76,
+      "v2_vs_o3free_fid_ratio": 0.5966,
+      "v2_vs_o3_fid_ratio": 0.9849,
+      "v2_vs_tk_fid_ratio": 1.0759,
+      "v2_vs_v1_fid_ratio": 1.1994
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 3,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          41,
+          53
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          91,
+          98
+        ]
+      ],
+      "orig_gates": 336,
+      "orig_2q": 100,
+      "used_qubits": 31,
+      "qiskit_o3": {
+        "two_q": 413,
+        "one_q": 1339,
+        "rz": 1590,
+        "depth": 749,
+        "dead_touches": 0,
+        "fidelity": 0.007310288065393704,
+        "compile_ms": 43.6
+      },
+      "qiskit_o3_free": {
+        "two_q": 92,
+        "one_q": 328,
+        "rz": 454,
+        "depth": 83,
+        "dead_touches": 0,
+        "fidelity": 0.3879013241177958,
+        "compile_ms": 170.4
+      },
+      "pytket_o2": {
+        "two_q": 432,
+        "one_q": 1920,
+        "rz": 4222,
+        "depth": 1063,
+        "dead_touches": 0,
+        "fidelity": 0.004414984911368188,
+        "compile_ms": 714.8
+      },
+      "lean_v1": {
+        "two_q": 436,
+        "one_q": 2020,
+        "rz": 4588,
+        "depth": 1863,
+        "dead_touches": 0,
+        "fidelity": 0.003648392323670463,
+        "compile_ms": 18.4
+      },
+      "tier1_v2": {
+        "two_q": 337,
+        "one_q": 1510,
+        "rz": 3469,
+        "depth": 953,
+        "dead_touches": 0,
+        "fidelity": 0.014694344776374733,
+        "compile_ms": 482.7,
+        "swaps": 79,
+        "stats": {
+          "p2_swaps": 79,
+          "p2_BRIDGE_ZZ_6CX": 1,
+          "p2_FUSED_ZZ_SWAP": 2,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -18.4,
+      "v2_vs_tk_2q_pct": -21.99,
+      "v2_vs_v1_2q_pct": -22.71,
+      "v2_vs_o3free_2q_pct": 266.3,
+      "v2_vs_o3free_fid_ratio": 0.0379,
+      "v2_vs_o3_fid_ratio": 2.0101,
+      "v2_vs_tk_fid_ratio": 3.3283,
+      "v2_vs_v1_fid_ratio": 4.0276
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 3,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          34,
+          43
+        ],
+        [
+          90,
+          94
+        ],
+        [
+          97,
+          98
+        ]
+      ],
+      "orig_gates": 324,
+      "orig_2q": 100,
+      "used_qubits": 29,
+      "qiskit_o3": {
+        "two_q": 403,
+        "one_q": 1268,
+        "rz": 1591,
+        "depth": 452,
+        "dead_touches": 0,
+        "fidelity": 0.009478961532021211,
+        "compile_ms": 44.9
+      },
+      "qiskit_o3_free": {
+        "two_q": 145,
+        "one_q": 510,
+        "rz": 691,
+        "depth": 165,
+        "dead_touches": 0,
+        "fidelity": 0.3703594307814603,
+        "compile_ms": 481.5
+      },
+      "pytket_o2": {
+        "two_q": 414,
+        "one_q": 1772,
+        "rz": 3920,
+        "depth": 817,
+        "dead_touches": 0,
+        "fidelity": 0.004135974320267023,
+        "compile_ms": 687.6
+      },
+      "lean_v1": {
+        "two_q": 436,
+        "one_q": 1884,
+        "rz": 4312,
+        "depth": 1706,
+        "dead_touches": 0,
+        "fidelity": 0.004512435736477251,
+        "compile_ms": 11.4
+      },
+      "tier1_v2": {
+        "two_q": 326,
+        "one_q": 1436,
+        "rz": 3306,
+        "depth": 667,
+        "dead_touches": 0,
+        "fidelity": 0.015260196868592446,
+        "compile_ms": 405.6,
+        "swaps": 74,
+        "stats": {
+          "p2_BRIDGE_ZZ_6CX": 2,
+          "p2_swaps": 74,
+          "p2_FUSED_ZZ_SWAP": 2,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "MITM_GREEDY"
+        }
+      },
+      "v2_vs_o3_2q_pct": -19.11,
+      "v2_vs_tk_2q_pct": -21.26,
+      "v2_vs_v1_2q_pct": -25.23,
+      "v2_vs_o3free_2q_pct": 124.83,
+      "v2_vs_o3free_fid_ratio": 0.0412,
+      "v2_vs_o3_fid_ratio": 1.6099,
+      "v2_vs_tk_fid_ratio": 3.6896,
+      "v2_vs_v1_fid_ratio": 3.3818
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 3,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          48,
+          49
+        ],
+        [
+          86,
+          87
+        ],
+        [
+          107,
+          108
+        ]
+      ],
+      "orig_gates": 330,
+      "orig_2q": 100,
+      "used_qubits": 30,
+      "qiskit_o3": {
+        "two_q": 339,
+        "one_q": 1084,
+        "rz": 1313,
+        "depth": 300,
+        "dead_touches": 0,
+        "fidelity": 0.04396456218808913,
+        "compile_ms": 41.2
+      },
+      "qiskit_o3_free": {
+        "two_q": 96,
+        "one_q": 324,
+        "rz": 449,
+        "depth": 88,
+        "dead_touches": 0,
+        "fidelity": 0.4527788172468714,
+        "compile_ms": 71.9
+      },
+      "pytket_o2": {
+        "two_q": 336,
+        "one_q": 1488,
+        "rz": 3270,
+        "depth": 753,
+        "dead_touches": 0,
+        "fidelity": 0.04286284407260286,
+        "compile_ms": 681.9
+      },
+      "lean_v1": {
+        "two_q": 372,
+        "one_q": 1696,
+        "rz": 3874,
+        "depth": 810,
+        "dead_touches": 0,
+        "fidelity": 0.03236438814076363,
+        "compile_ms": 9.8
+      },
+      "tier1_v2": {
+        "two_q": 269,
+        "one_q": 1246,
+        "rz": 2871,
+        "depth": 477,
+        "dead_touches": 0,
+        "fidelity": 0.08098420608817263,
+        "compile_ms": 431.0,
+        "swaps": 63,
+        "stats": {
+          "p2_swaps": 63,
+          "p2_FUSED_ZZ_SWAP": 12,
+          "p2_BRIDGE_ZZ_6CX": 2,
+          "p15_diag_reorders": 2,
+          "p3_SWAP_CX_CANCEL_L": 1,
+          "p3_CX_CANCEL": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": -20.65,
+      "v2_vs_tk_2q_pct": -19.94,
+      "v2_vs_v1_2q_pct": -27.69,
+      "v2_vs_o3free_2q_pct": 180.21,
+      "v2_vs_o3free_fid_ratio": 0.1789,
+      "v2_vs_o3_fid_ratio": 1.842,
+      "v2_vs_tk_fid_ratio": 1.8894,
+      "v2_vs_v1_fid_ratio": 2.5023
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 5,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          15,
+          22
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          53,
+          60
+        ],
+        [
+          54,
+          64
+        ],
+        [
+          73,
+          85
+        ]
+      ],
+      "orig_gates": 360,
+      "orig_2q": 108,
+      "used_qubits": 33,
+      "qiskit_o3": {
+        "two_q": 508,
+        "one_q": 1627,
+        "rz": 1979,
+        "depth": 630,
+        "dead_touches": 0,
+        "fidelity": 0.005491728002565591,
+        "compile_ms": 43.5
+      },
+      "qiskit_o3_free": {
+        "two_q": 104,
+        "one_q": 356,
+        "rz": 505,
+        "depth": 82,
+        "dead_touches": 0,
+        "fidelity": 0.348526228386936,
+        "compile_ms": 89.1
+      },
+      "pytket_o2": {
+        "two_q": 525,
+        "one_q": 2270,
+        "rz": 5014,
+        "depth": 1433,
+        "dead_touches": 0,
+        "fidelity": 0.002319963931245853,
+        "compile_ms": 786.1
+      },
+      "lean_v1": {
+        "two_q": 604,
+        "one_q": 2652,
+        "rz": 6028,
+        "depth": 2593,
+        "dead_touches": 0,
+        "fidelity": 0.001483530074609147,
+        "compile_ms": 13.4
+      },
+      "tier1_v2": {
+        "two_q": 430,
+        "one_q": 1916,
+        "rz": 4382,
+        "depth": 1004,
+        "dead_touches": 0,
+        "fidelity": 0.008491567304094038,
+        "compile_ms": 747.3,
+        "swaps": 110,
+        "stats": {
+          "p2_BRIDGE_ZZ_6CX": 4,
+          "p2_swaps": 110,
+          "p2_FUSED_ZZ_SWAP": 12,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": -15.35,
+      "v2_vs_tk_2q_pct": -18.1,
+      "v2_vs_v1_2q_pct": -28.81,
+      "v2_vs_o3free_2q_pct": 313.46,
+      "v2_vs_o3free_fid_ratio": 0.0244,
+      "v2_vs_o3_fid_ratio": 1.5462,
+      "v2_vs_tk_fid_ratio": 3.6602,
+      "v2_vs_v1_fid_ratio": 5.7239
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 5,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          58,
+          59
+        ],
+        [
+          66,
+          67
+        ],
+        [
+          70,
+          74
+        ],
+        [
+          104,
+          105
+        ],
+        [
+          112,
+          126
+        ]
+      ],
+      "orig_gates": 360,
+      "orig_2q": 108,
+      "used_qubits": 33,
+      "qiskit_o3": {
+        "two_q": 715,
+        "one_q": 2248,
+        "rz": 2781,
+        "depth": 693,
+        "dead_touches": 0,
+        "fidelity": 0.0004422726237467499,
+        "compile_ms": 77.8
+      },
+      "qiskit_o3_free": {
+        "two_q": 134,
+        "one_q": 448,
+        "rz": 612,
+        "depth": 138,
+        "dead_touches": 0,
+        "fidelity": 0.42035442232117665,
+        "compile_ms": 11567.1
+      },
+      "pytket_o2": {
+        "two_q": 772,
+        "one_q": 3212,
+        "rz": 7146,
+        "depth": 1797,
+        "dead_touches": 0,
+        "fidelity": 0.00015620588614269554,
+        "compile_ms": 964.3
+      },
+      "lean_v1": {
+        "two_q": 860,
+        "one_q": 3548,
+        "rz": 8076,
+        "depth": 4256,
+        "dead_touches": 0,
+        "fidelity": 6.796056021443018e-05,
+        "compile_ms": 23.0
+      },
+      "tier1_v2": {
+        "two_q": 635,
+        "one_q": 2670,
+        "rz": 6095,
+        "depth": 1866,
+        "dead_touches": 0,
+        "fidelity": 0.0008411131935008492,
+        "compile_ms": 1032.2,
+        "swaps": 171,
+        "stats": {
+          "p2_BRIDGE_ZZ_6CX": 9,
+          "p2_swaps": 171,
+          "p2_FUSED_ZZ_SWAP": 11,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": -11.19,
+      "v2_vs_tk_2q_pct": -17.75,
+      "v2_vs_v1_2q_pct": -26.16,
+      "v2_vs_o3free_2q_pct": 373.88,
+      "v2_vs_o3free_fid_ratio": 0.002,
+      "v2_vs_o3_fid_ratio": 1.9018,
+      "v2_vs_tk_fid_ratio": 5.3846,
+      "v2_vs_v1_fid_ratio": 12.3765
+    },
+    {
+      "backend": "fake_sherbrooke",
+      "backend_key": "sherbrooke",
+      "native_2q": "ecr",
+      "num_qubits": 127,
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 5,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          44,
+          45
+        ],
+        [
+          79,
+          91
+        ],
+        [
+          88,
+          89
+        ],
+        [
+          114,
+          115
+        ],
+        [
+          119,
+          120
+        ]
+      ],
+      "orig_gates": 372,
+      "orig_2q": 108,
+      "used_qubits": 35,
+      "qiskit_o3": {
+        "two_q": 437,
+        "one_q": 1407,
+        "rz": 1796,
+        "depth": 358,
+        "dead_touches": 0,
+        "fidelity": 0.010139285011444841,
+        "compile_ms": 46.2
+      },
+      "qiskit_o3_free": {
+        "two_q": 102,
+        "one_q": 350,
+        "rz": 489,
+        "depth": 88,
+        "dead_touches": 0,
+        "fidelity": 0.3491205421366759,
+        "compile_ms": 171.0
+      },
+      "pytket_o2": {
+        "two_q": 438,
+        "one_q": 1902,
+        "rz": 4188,
+        "depth": 677,
+        "dead_touches": 0,
+        "fidelity": 0.008033200426001003,
+        "compile_ms": 844.1
+      },
+      "lean_v1": {
+        "two_q": 540,
+        "one_q": 2324,
+        "rz": 5312,
+        "depth": 1382,
+        "dead_touches": 0,
+        "fidelity": 0.0022322154388885536,
+        "compile_ms": 66.0
+      },
+      "tier1_v2": {
+        "two_q": 386,
+        "one_q": 1736,
+        "rz": 3982,
+        "depth": 449,
+        "dead_touches": 0,
+        "fidelity": 0.013838511249399018,
+        "compile_ms": 807.3,
+        "swaps": 102,
+        "stats": {
+          "p2_swaps": 102,
+          "p2_FUSED_ZZ_SWAP": 14,
+          "p2_BRIDGE_ZZ_6CX": 1,
+          "p15_diag_reorders": 2,
+          "p3_SWAP_CX_CANCEL_L": 1,
+          "p3_CX_CANCEL": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": -11.67,
+      "v2_vs_tk_2q_pct": -11.87,
+      "v2_vs_v1_2q_pct": -28.52,
+      "v2_vs_o3free_2q_pct": 278.43,
+      "v2_vs_o3free_fid_ratio": 0.0396,
+      "v2_vs_o3_fid_ratio": 1.3648,
+      "v2_vs_tk_fid_ratio": 1.7227,
+      "v2_vs_v1_fid_ratio": 6.1995
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 1,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          59,
+          72
+        ]
+      ],
+      "orig_gates": 215,
+      "orig_2q": 76,
+      "used_qubits": 27,
+      "qiskit_o3": {
+        "two_q": 144,
+        "one_q": 355,
+        "rz": 262,
+        "depth": 154,
+        "dead_touches": 0,
+        "fidelity": 0.2551133563677936,
+        "compile_ms": 31.5
+      },
+      "qiskit_o3_free": {
+        "two_q": 70,
+        "one_q": 208,
+        "rz": 217,
+        "depth": 69,
+        "dead_touches": 0,
+        "fidelity": 0.7115327593112231,
+        "compile_ms": 197.5
+      },
+      "pytket_o2": {
+        "two_q": 148,
+        "one_q": 384,
+        "rz": 755,
+        "depth": 245,
+        "dead_touches": 0,
+        "fidelity": 0.24277220915431005,
+        "compile_ms": 494.0
+      },
+      "lean_v1": {
+        "two_q": 180,
+        "one_q": 434,
+        "rz": 933,
+        "depth": 476,
+        "dead_touches": 0,
+        "fidelity": 0.18485220447221817,
+        "compile_ms": 6.4
+      },
+      "tier1_v2": {
+        "two_q": 150,
+        "one_q": 374,
+        "rz": 813,
+        "depth": 211,
+        "dead_touches": 0,
+        "fidelity": 0.23324636799848145,
+        "compile_ms": 125.0,
+        "swaps": 22,
+        "stats": {
+          "p2_swaps": 22,
+          "p2_BRIDGE_ZZ_6CX": 2,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": 4.17,
+      "v2_vs_tk_2q_pct": 1.35,
+      "v2_vs_v1_2q_pct": -16.67,
+      "v2_vs_o3free_2q_pct": 114.29,
+      "v2_vs_o3free_fid_ratio": 0.3278,
+      "v2_vs_o3_fid_ratio": 0.9143,
+      "v2_vs_tk_fid_ratio": 0.9608,
+      "v2_vs_v1_fid_ratio": 1.2618
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 1,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          46,
+          47
+        ]
+      ],
+      "orig_gates": 209,
+      "orig_2q": 76,
+      "used_qubits": 25,
+      "qiskit_o3": {
+        "two_q": 148,
+        "one_q": 348,
+        "rz": 235,
+        "depth": 160,
+        "dead_touches": 0,
+        "fidelity": 0.3233623873752416,
+        "compile_ms": 25.2
+      },
+      "qiskit_o3_free": {
+        "two_q": 130,
+        "one_q": 310,
+        "rz": 248,
+        "depth": 124,
+        "dead_touches": 0,
+        "fidelity": 0.5848798521768598,
+        "compile_ms": 46.7
+      },
+      "pytket_o2": {
+        "two_q": 142,
+        "one_q": 364,
+        "rz": 720,
+        "depth": 248,
+        "dead_touches": 0,
+        "fidelity": 0.337437677519242,
+        "compile_ms": 497.5
+      },
+      "lean_v1": {
+        "two_q": 180,
+        "one_q": 430,
+        "rz": 923,
+        "depth": 436,
+        "dead_touches": 0,
+        "fidelity": 0.28781791934143647,
+        "compile_ms": 5.6
+      },
+      "tier1_v2": {
+        "two_q": 147,
+        "one_q": 364,
+        "rz": 791,
+        "depth": 223,
+        "dead_touches": 0,
+        "fidelity": 0.3025536211277714,
+        "compile_ms": 84.8,
+        "swaps": 23,
+        "stats": {
+          "p2_BRIDGE_ZZ_6CX": 3,
+          "p2_swaps": 23,
+          "p2_FUSED_ZZ_SWAP": 3,
+          "p15_diag_reorders": 2,
+          "p3_SWAP_CX_CANCEL_L": 1,
+          "p3_CX_CANCEL": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": -0.68,
+      "v2_vs_tk_2q_pct": 3.52,
+      "v2_vs_v1_2q_pct": -18.33,
+      "v2_vs_o3free_2q_pct": 13.08,
+      "v2_vs_o3free_fid_ratio": 0.5173,
+      "v2_vs_o3_fid_ratio": 0.9356,
+      "v2_vs_tk_fid_ratio": 0.8966,
+      "v2_vs_v1_fid_ratio": 1.0512
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 1,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          11,
+          12
+        ]
+      ],
+      "orig_gates": 215,
+      "orig_2q": 76,
+      "used_qubits": 27,
+      "qiskit_o3": {
+        "two_q": 145,
+        "one_q": 352,
+        "rz": 250,
+        "depth": 162,
+        "dead_touches": 0,
+        "fidelity": 0.43074476828803493,
+        "compile_ms": 24.5
+      },
+      "qiskit_o3_free": {
+        "two_q": 72,
+        "one_q": 213,
+        "rz": 218,
+        "depth": 69,
+        "dead_touches": 0,
+        "fidelity": 0.6912848178468056,
+        "compile_ms": 197.6
+      },
+      "pytket_o2": {
+        "two_q": 145,
+        "one_q": 376,
+        "rz": 737,
+        "depth": 271,
+        "dead_touches": 0,
+        "fidelity": 0.4266222601992832,
+        "compile_ms": 498.6
+      },
+      "lean_v1": {
+        "two_q": 180,
+        "one_q": 434,
+        "rz": 933,
+        "depth": 495,
+        "dead_touches": 0,
+        "fidelity": 0.34200991120784824,
+        "compile_ms": 5.7
+      },
+      "tier1_v2": {
+        "two_q": 151,
+        "one_q": 376,
+        "rz": 817,
+        "depth": 212,
+        "dead_touches": 0,
+        "fidelity": 0.4098463451948885,
+        "compile_ms": 108.8,
+        "swaps": 23,
+        "stats": {
+          "p2_swaps": 23,
+          "p2_BRIDGE_ZZ_6CX": 2,
+          "p2_FUSED_ZZ_SWAP": 1,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "MITM_BALANCED"
+        }
+      },
+      "v2_vs_o3_2q_pct": 4.14,
+      "v2_vs_tk_2q_pct": 4.14,
+      "v2_vs_v1_2q_pct": -16.11,
+      "v2_vs_o3free_2q_pct": 109.72,
+      "v2_vs_o3free_fid_ratio": 0.5929,
+      "v2_vs_o3_fid_ratio": 0.9515,
+      "v2_vs_tk_fid_ratio": 0.9607,
+      "v2_vs_v1_fid_ratio": 1.1983
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 3,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          56,
+          69
+        ],
+        [
+          69,
+          70
+        ],
+        [
+          81,
+          82
+        ]
+      ],
+      "orig_gates": 239,
+      "orig_2q": 84,
+      "used_qubits": 31,
+      "qiskit_o3": {
+        "two_q": 337,
+        "one_q": 746,
+        "rz": 298,
+        "depth": 275,
+        "dead_touches": 0,
+        "fidelity": 0.08361337169883892,
+        "compile_ms": 21.3
+      },
+      "qiskit_o3_free": {
+        "two_q": 78,
+        "one_q": 232,
+        "rz": 250,
+        "depth": 64,
+        "dead_touches": 0,
+        "fidelity": 0.6503989493160436,
+        "compile_ms": 197.6
+      },
+      "pytket_o2": {
+        "two_q": 348,
+        "one_q": 792,
+        "rz": 1566,
+        "depth": 575,
+        "dead_touches": 0,
+        "fidelity": 0.07437290107290219,
+        "compile_ms": 615.6
+      },
+      "lean_v1": {
+        "two_q": 444,
+        "one_q": 970,
+        "rz": 2013,
+        "depth": 1104,
+        "dead_touches": 0,
+        "fidelity": 0.044866845418827586,
+        "compile_ms": 11.2
+      },
+      "tier1_v2": {
+        "two_q": 293,
+        "one_q": 668,
+        "rz": 1409,
+        "depth": 401,
+        "dead_touches": 0,
+        "fidelity": 0.12580689804776457,
+        "compile_ms": 398.6,
+        "swaps": 77,
+        "stats": {
+          "p2_swaps": 77,
+          "p2_FUSED_ZZ_SWAP": 9,
+          "p15_diag_reorders": 2,
+          "p3_SWAP_CX_CANCEL_L": 1,
+          "p3_CX_CANCEL": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": -13.06,
+      "v2_vs_tk_2q_pct": -15.8,
+      "v2_vs_v1_2q_pct": -34.01,
+      "v2_vs_o3free_2q_pct": 275.64,
+      "v2_vs_o3free_fid_ratio": 0.1934,
+      "v2_vs_o3_fid_ratio": 1.5046,
+      "v2_vs_tk_fid_ratio": 1.6916,
+      "v2_vs_v1_fid_ratio": 2.804
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 3,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          10,
+          11
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          72,
+          78
+        ]
+      ],
+      "orig_gates": 233,
+      "orig_2q": 84,
+      "used_qubits": 29,
+      "qiskit_o3": {
+        "two_q": 302,
+        "one_q": 674,
+        "rz": 297,
+        "depth": 252,
+        "dead_touches": 0,
+        "fidelity": 0.1444249598490574,
+        "compile_ms": 13.5
+      },
+      "qiskit_o3_free": {
+        "two_q": 114,
+        "one_q": 306,
+        "rz": 268,
+        "depth": 113,
+        "dead_touches": 0,
+        "fidelity": 0.608814953516607,
+        "compile_ms": 11958.5
+      },
+      "pytket_o2": {
+        "two_q": 336,
+        "one_q": 776,
+        "rz": 1525,
+        "depth": 372,
+        "dead_touches": 0,
+        "fidelity": 0.11503515589060836,
+        "compile_ms": 650.4
+      },
+      "lean_v1": {
+        "two_q": 412,
+        "one_q": 902,
+        "rz": 1875,
+        "depth": 942,
+        "dead_touches": 0,
+        "fidelity": 0.06445426390411496,
+        "compile_ms": 7.9
+      },
+      "tier1_v2": {
+        "two_q": 306,
+        "one_q": 690,
+        "rz": 1451,
+        "depth": 304,
+        "dead_touches": 0,
+        "fidelity": 0.13696195648491674,
+        "compile_ms": 372.0,
+        "swaps": 74,
+        "stats": {
+          "p2_BRIDGE_ZZ_6CX": 1,
+          "p2_swaps": 74,
+          "p2_FUSED_ZZ_SWAP": 2,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "MITM_BALANCED"
+        }
+      },
+      "v2_vs_o3_2q_pct": 1.32,
+      "v2_vs_tk_2q_pct": -8.93,
+      "v2_vs_v1_2q_pct": -25.73,
+      "v2_vs_o3free_2q_pct": 168.42,
+      "v2_vs_o3free_fid_ratio": 0.225,
+      "v2_vs_o3_fid_ratio": 0.9483,
+      "v2_vs_tk_fid_ratio": 1.1906,
+      "v2_vs_v1_fid_ratio": 2.1249
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 3,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          47,
+          48
+        ],
+        [
+          81,
+          82
+        ],
+        [
+          121,
+          122
+        ]
+      ],
+      "orig_gates": 239,
+      "orig_2q": 84,
+      "used_qubits": 31,
+      "qiskit_o3": {
+        "two_q": 251,
+        "one_q": 582,
+        "rz": 304,
+        "depth": 133,
+        "dead_touches": 0,
+        "fidelity": 0.1395590474045573,
+        "compile_ms": 28.5
+      },
+      "qiskit_o3_free": {
+        "two_q": 105,
+        "one_q": 289,
+        "rz": 269,
+        "depth": 75,
+        "dead_touches": 0,
+        "fidelity": 0.6775788144077162,
+        "compile_ms": 12059.3
+      },
+      "pytket_o2": {
+        "two_q": 243,
+        "one_q": 596,
+        "rz": 1162,
+        "depth": 325,
+        "dead_touches": 0,
+        "fidelity": 0.1465995006849572,
+        "compile_ms": 584.7
+      },
+      "lean_v1": {
+        "two_q": 348,
+        "one_q": 778,
+        "rz": 1629,
+        "depth": 637,
+        "dead_touches": 0,
+        "fidelity": 0.06413157043075865,
+        "compile_ms": 7.4
+      },
+      "tier1_v2": {
+        "two_q": 260,
+        "one_q": 602,
+        "rz": 1277,
+        "depth": 238,
+        "dead_touches": 0,
+        "fidelity": 0.13180839961336213,
+        "compile_ms": 346.3,
+        "swaps": 66,
+        "stats": {
+          "p2_swaps": 66,
+          "p2_FUSED_ZZ_SWAP": 10,
+          "p15_diag_reorders": 2,
+          "p3_SWAP_FLIP_CX_CANCEL_R": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": 3.59,
+      "v2_vs_tk_2q_pct": 7.0,
+      "v2_vs_v1_2q_pct": -25.29,
+      "v2_vs_o3free_2q_pct": 147.62,
+      "v2_vs_o3free_fid_ratio": 0.1945,
+      "v2_vs_o3_fid_ratio": 0.9445,
+      "v2_vs_tk_fid_ratio": 0.8991,
+      "v2_vs_v1_fid_ratio": 2.0553
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 5,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          16,
+          23
+        ],
+        [
+          50,
+          56
+        ],
+        [
+          55,
+          65
+        ],
+        [
+          82,
+          83
+        ],
+        [
+          122,
+          123
+        ]
+      ],
+      "orig_gates": 266,
+      "orig_2q": 92,
+      "used_qubits": 36,
+      "qiskit_o3": {
+        "two_q": 368,
+        "one_q": 829,
+        "rz": 386,
+        "depth": 192,
+        "dead_touches": 0,
+        "fidelity": 0.1259815670017351,
+        "compile_ms": 29.8
+      },
+      "qiskit_o3_free": {
+        "two_q": 78,
+        "one_q": 256,
+        "rz": 276,
+        "depth": 46,
+        "dead_touches": 0,
+        "fidelity": 0.6797401418359247,
+        "compile_ms": 192.7
+      },
+      "pytket_o2": {
+        "two_q": 384,
+        "one_q": 900,
+        "rz": 1757,
+        "depth": 357,
+        "dead_touches": 0,
+        "fidelity": 0.1073161534008703,
+        "compile_ms": 727.8
+      },
+      "lean_v1": {
+        "two_q": 580,
+        "one_q": 1252,
+        "rz": 2586,
+        "depth": 969,
+        "dead_touches": 0,
+        "fidelity": 0.02825126559050701,
+        "compile_ms": 9.2
+      },
+      "tier1_v2": {
+        "two_q": 388,
+        "one_q": 868,
+        "rz": 1818,
+        "depth": 430,
+        "dead_touches": 0,
+        "fidelity": 0.10336793971874254,
+        "compile_ms": 604.8,
+        "swaps": 98,
+        "stats": {
+          "p2_swaps": 98,
+          "p2_BRIDGE_ZZ_6CX": 1,
+          "p2_FUSED_ZZ_SWAP": 1,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": 5.43,
+      "v2_vs_tk_2q_pct": 1.04,
+      "v2_vs_v1_2q_pct": -33.1,
+      "v2_vs_o3free_2q_pct": 397.44,
+      "v2_vs_o3free_fid_ratio": 0.1521,
+      "v2_vs_o3_fid_ratio": 0.8205,
+      "v2_vs_tk_fid_ratio": 0.9632,
+      "v2_vs_v1_fid_ratio": 3.6589
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 5,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          12,
+          18
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          84,
+          93
+        ],
+        [
+          94,
+          107
+        ],
+        [
+          104,
+          105
+        ]
+      ],
+      "orig_gates": 254,
+      "orig_2q": 92,
+      "used_qubits": 32,
+      "qiskit_o3": {
+        "two_q": 465,
+        "one_q": 1002,
+        "rz": 340,
+        "depth": 312,
+        "dead_touches": 0,
+        "fidelity": 0.03901787705690512,
+        "compile_ms": 36.4
+      },
+      "qiskit_o3_free": {
+        "two_q": 78,
+        "one_q": 244,
+        "rz": 258,
+        "depth": 51,
+        "dead_touches": 0,
+        "fidelity": 0.6388028270219505,
+        "compile_ms": 195.2
+      },
+      "pytket_o2": {
+        "two_q": 456,
+        "one_q": 1034,
+        "rz": 2028,
+        "depth": 494,
+        "dead_touches": 0,
+        "fidelity": 0.03948757973698188,
+        "compile_ms": 723.9
+      },
+      "lean_v1": {
+        "two_q": 676,
+        "one_q": 1436,
+        "rz": 2950,
+        "depth": 1562,
+        "dead_touches": 0,
+        "fidelity": 0.009954983964635062,
+        "compile_ms": 11.8
+      },
+      "tier1_v2": {
+        "two_q": 477,
+        "one_q": 1038,
+        "rz": 2154,
+        "depth": 679,
+        "dead_touches": 0,
+        "fidelity": 0.040259778277188074,
+        "compile_ms": 773.9,
+        "swaps": 129,
+        "stats": {
+          "p2_swaps": 129,
+          "p2_FUSED_ZZ_SWAP": 1,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "MITM_GREEDY"
+        }
+      },
+      "v2_vs_o3_2q_pct": 2.58,
+      "v2_vs_tk_2q_pct": 4.61,
+      "v2_vs_v1_2q_pct": -29.44,
+      "v2_vs_o3free_2q_pct": 511.54,
+      "v2_vs_o3free_fid_ratio": 0.063,
+      "v2_vs_o3_fid_ratio": 1.0318,
+      "v2_vs_tk_fid_ratio": 1.0196,
+      "v2_vs_v1_fid_ratio": 4.0442
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 5,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          9,
+          10
+        ],
+        [
+          79,
+          80
+        ],
+        [
+          80,
+          81
+        ],
+        [
+          83,
+          84
+        ],
+        [
+          105,
+          112
+        ]
+      ],
+      "orig_gates": 251,
+      "orig_2q": 92,
+      "used_qubits": 31,
+      "qiskit_o3": {
+        "two_q": 511,
+        "one_q": 1091,
+        "rz": 314,
+        "depth": 294,
+        "dead_touches": 0,
+        "fidelity": 0.02181054097815263,
+        "compile_ms": 51.3
+      },
+      "qiskit_o3_free": {
+        "two_q": 135,
+        "one_q": 344,
+        "rz": 276,
+        "depth": 96,
+        "dead_touches": 0,
+        "fidelity": 0.5503331202292764,
+        "compile_ms": 178.0
+      },
+      "pytket_o2": {
+        "two_q": 510,
+        "one_q": 1122,
+        "rz": 2225,
+        "depth": 637,
+        "dead_touches": 0,
+        "fidelity": 0.023742146966516563,
+        "compile_ms": 793.2
+      },
+      "lean_v1": {
+        "two_q": 900,
+        "one_q": 1882,
+        "rz": 3841,
+        "depth": 2454,
+        "dead_touches": 0,
+        "fidelity": 0.0022785965217336428,
+        "compile_ms": 19.1
+      },
+      "tier1_v2": {
+        "two_q": 503,
+        "one_q": 1088,
+        "rz": 2253,
+        "depth": 701,
+        "dead_touches": 0,
+        "fidelity": 0.02386394947902868,
+        "compile_ms": 722.6,
+        "swaps": 141,
+        "stats": {
+          "p2_swaps": 141,
+          "p2_FUSED_ZZ_SWAP": 10,
+          "p2_BRIDGE_ZZ_6CX": 3,
+          "p15_diag_reorders": 2,
+          "p3_SWAP_FLIP_CX_CANCEL_R": 1,
+          "p3_CX_CANCEL": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": -1.57,
+      "v2_vs_tk_2q_pct": -1.37,
+      "v2_vs_v1_2q_pct": -44.11,
+      "v2_vs_o3free_2q_pct": 272.59,
+      "v2_vs_o3free_fid_ratio": 0.0434,
+      "v2_vs_o3_fid_ratio": 1.0941,
+      "v2_vs_tk_fid_ratio": 1.0051,
+      "v2_vs_v1_fid_ratio": 10.4731
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 1,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          101,
+          102
+        ]
+      ],
+      "orig_gates": 101,
+      "orig_2q": 30,
+      "used_qubits": 38,
+      "qiskit_o3": {
+        "two_q": 68,
+        "one_q": 122,
+        "rz": 72,
+        "depth": 65,
+        "dead_touches": 0,
+        "fidelity": 0.5125292088762029,
+        "compile_ms": 10.0
+      },
+      "qiskit_o3_free": {
+        "two_q": 28,
+        "one_q": 40,
+        "rz": 65,
+        "depth": 17,
+        "dead_touches": 0,
+        "fidelity": 0.8465931756282485,
+        "compile_ms": 167.5
+      },
+      "pytket_o2": {
+        "two_q": 70,
+        "one_q": 160,
+        "rz": 346,
+        "depth": 123,
+        "dead_touches": 0,
+        "fidelity": 0.5010767067941087,
+        "compile_ms": 186.2
+      },
+      "lean_v1": {
+        "two_q": 130,
+        "one_q": 240,
+        "rz": 525,
+        "depth": 375,
+        "dead_touches": 0,
+        "fidelity": 0.4062074940032268,
+        "compile_ms": 8.8
+      },
+      "tier1_v2": {
+        "two_q": 71,
+        "one_q": 122,
+        "rz": 272,
+        "depth": 105,
+        "dead_touches": 0,
+        "fidelity": 0.5185430519396256,
+        "compile_ms": 67.9,
+        "swaps": 13,
+        "stats": {
+          "p1_TT_TO_S": 10,
+          "p1_ZZ_MERGE": 1,
+          "p1_RZ_COMMUTE_FUSE": 6,
+          "p1_SS_TO_Z": 6,
+          "p1_H_CX_H_TO_CZ": 10,
+          "p2_swaps": 13,
+          "p2_BRIDGE_ZZ_6CX": 1,
+          "p15_diag_reorders": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": 4.41,
+      "v2_vs_tk_2q_pct": 1.43,
+      "v2_vs_v1_2q_pct": -45.38,
+      "v2_vs_o3free_2q_pct": 153.57,
+      "v2_vs_o3free_fid_ratio": 0.6125,
+      "v2_vs_o3_fid_ratio": 1.0117,
+      "v2_vs_tk_fid_ratio": 1.0349,
+      "v2_vs_v1_fid_ratio": 1.2765
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 1,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          11,
+          12
+        ]
+      ],
+      "orig_gates": 101,
+      "orig_2q": 30,
+      "used_qubits": 35,
+      "qiskit_o3": {
+        "two_q": 68,
+        "one_q": 120,
+        "rz": 76,
+        "depth": 64,
+        "dead_touches": 0,
+        "fidelity": 0.669993994392041,
+        "compile_ms": 8.6
+      },
+      "qiskit_o3_free": {
+        "two_q": 28,
+        "one_q": 40,
+        "rz": 62,
+        "depth": 20,
+        "dead_touches": 0,
+        "fidelity": 0.8618834678102717,
+        "compile_ms": 163.2
+      },
+      "pytket_o2": {
+        "two_q": 70,
+        "one_q": 158,
+        "rz": 340,
+        "depth": 123,
+        "dead_touches": 0,
+        "fidelity": 0.6557180927659944,
+        "compile_ms": 176.7
+      },
+      "lean_v1": {
+        "two_q": 130,
+        "one_q": 240,
+        "rz": 525,
+        "depth": 378,
+        "dead_touches": 0,
+        "fidelity": 0.4671377777647114,
+        "compile_ms": 9.6
+      },
+      "tier1_v2": {
+        "two_q": 69,
+        "one_q": 118,
+        "rz": 264,
+        "depth": 92,
+        "dead_touches": 0,
+        "fidelity": 0.6700786389146235,
+        "compile_ms": 62.2,
+        "swaps": 13,
+        "stats": {
+          "p1_TT_TO_S": 10,
+          "p1_ZZ_MERGE": 1,
+          "p1_RZ_COMMUTE_FUSE": 6,
+          "p1_SS_TO_Z": 6,
+          "p1_H_CX_H_TO_CZ": 10,
+          "p2_BRIDGE_ZZ_6CX": 1,
+          "p2_swaps": 13,
+          "p2_FUSED_ZZ_SWAP": 1,
+          "p15_diag_reorders": 1,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": 1.47,
+      "v2_vs_tk_2q_pct": -1.43,
+      "v2_vs_v1_2q_pct": -46.92,
+      "v2_vs_o3free_2q_pct": 146.43,
+      "v2_vs_o3free_fid_ratio": 0.7775,
+      "v2_vs_o3_fid_ratio": 1.0001,
+      "v2_vs_tk_fid_ratio": 1.0219,
+      "v2_vs_v1_fid_ratio": 1.4344
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 1,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          64,
+          65
+        ]
+      ],
+      "orig_gates": 101,
+      "orig_2q": 30,
+      "used_qubits": 41,
+      "qiskit_o3": {
+        "two_q": 73,
+        "one_q": 129,
+        "rz": 82,
+        "depth": 47,
+        "dead_touches": 0,
+        "fidelity": 0.6696458695657496,
+        "compile_ms": 14.3
+      },
+      "qiskit_o3_free": {
+        "two_q": 28,
+        "one_q": 38,
+        "rz": 65,
+        "depth": 20,
+        "dead_touches": 0,
+        "fidelity": 0.8522706678473324,
+        "compile_ms": 178.8
+      },
+      "pytket_o2": {
+        "two_q": 73,
+        "one_q": 166,
+        "rz": 357,
+        "depth": 82,
+        "dead_touches": 0,
+        "fidelity": 0.6607066701311239,
+        "compile_ms": 169.3
+      },
+      "lean_v1": {
+        "two_q": 130,
+        "one_q": 240,
+        "rz": 525,
+        "depth": 350,
+        "dead_touches": 0,
+        "fidelity": 0.4697362506515254,
+        "compile_ms": 4.4
+      },
+      "tier1_v2": {
+        "two_q": 73,
+        "one_q": 126,
+        "rz": 280,
+        "depth": 89,
+        "dead_touches": 0,
+        "fidelity": 0.6717927213852409,
+        "compile_ms": 72.8,
+        "swaps": 15,
+        "stats": {
+          "p1_TT_TO_S": 10,
+          "p1_ZZ_MERGE": 1,
+          "p1_RZ_COMMUTE_FUSE": 6,
+          "p1_SS_TO_Z": 6,
+          "p1_H_CX_H_TO_CZ": 10,
+          "p2_swaps": 15,
+          "p15_diag_reorders": 1,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": 0.0,
+      "v2_vs_tk_2q_pct": 0.0,
+      "v2_vs_v1_2q_pct": -43.85,
+      "v2_vs_o3free_2q_pct": 160.71,
+      "v2_vs_o3free_fid_ratio": 0.7882,
+      "v2_vs_o3_fid_ratio": 1.0032,
+      "v2_vs_tk_fid_ratio": 1.0168,
+      "v2_vs_v1_fid_ratio": 1.4301
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 3,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          12,
+          18
+        ],
+        [
+          56,
+          69
+        ],
+        [
+          101,
+          102
+        ]
+      ],
+      "orig_gates": 111,
+      "orig_2q": 37,
+      "used_qubits": 39,
+      "qiskit_o3": {
+        "two_q": 129,
+        "one_q": 245,
+        "rz": 87,
+        "depth": 41,
+        "dead_touches": 0,
+        "fidelity": 0.28279168980090647,
+        "compile_ms": 9.1
+      },
+      "qiskit_o3_free": {
+        "two_q": 31,
+        "one_q": 44,
+        "rz": 66,
+        "depth": 12,
+        "dead_touches": 0,
+        "fidelity": 0.8642445273785682,
+        "compile_ms": 176.9
+      },
+      "pytket_o2": {
+        "two_q": 133,
+        "one_q": 286,
+        "rz": 596,
+        "depth": 138,
+        "dead_touches": 0,
+        "fidelity": 0.2565833725965154,
+        "compile_ms": 237.3
+      },
+      "lean_v1": {
+        "two_q": 296,
+        "one_q": 572,
+        "rz": 1192,
+        "depth": 350,
+        "dead_touches": 0,
+        "fidelity": 0.10965870946780229,
+        "compile_ms": 6.6
+      },
+      "tier1_v2": {
+        "two_q": 133,
+        "one_q": 246,
+        "rz": 522,
+        "depth": 87,
+        "dead_touches": 0,
+        "fidelity": 0.28686019053032896,
+        "compile_ms": 65.0,
+        "swaps": 34,
+        "stats": {
+          "p1_TT_TO_S": 10,
+          "p1_ZZ_MERGE": 2,
+          "p1_CX_CANCEL": 1,
+          "p1_RZ_COMMUTE_FUSE": 6,
+          "p1_SS_TO_Z": 6,
+          "p1_H_CX_H_TO_CZ": 10,
+          "p2_swaps": 34,
+          "p15_diag_reorders": 1,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": 3.1,
+      "v2_vs_tk_2q_pct": 0.0,
+      "v2_vs_v1_2q_pct": -55.07,
+      "v2_vs_o3free_2q_pct": 329.03,
+      "v2_vs_o3free_fid_ratio": 0.3319,
+      "v2_vs_o3_fid_ratio": 1.0144,
+      "v2_vs_tk_fid_ratio": 1.118,
+      "v2_vs_v1_fid_ratio": 2.6159
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 3,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          73,
+          82
+        ],
+        [
+          84,
+          93
+        ],
+        [
+          107,
+          108
+        ]
+      ],
+      "orig_gates": 111,
+      "orig_2q": 37,
+      "used_qubits": 36,
+      "qiskit_o3": {
+        "two_q": 146,
+        "one_q": 277,
+        "rz": 103,
+        "depth": 88,
+        "dead_touches": 0,
+        "fidelity": 0.34683683922655806,
+        "compile_ms": 16.2
+      },
+      "qiskit_o3_free": {
+        "two_q": 37,
+        "one_q": 56,
+        "rz": 70,
+        "depth": 28,
+        "dead_touches": 0,
+        "fidelity": 0.8367316348078169,
+        "compile_ms": 11861.3
+      },
+      "pytket_o2": {
+        "two_q": 151,
+        "one_q": 322,
+        "rz": 669,
+        "depth": 221,
+        "dead_touches": 0,
+        "fidelity": 0.33052891066241963,
+        "compile_ms": 241.6
+      },
+      "lean_v1": {
+        "two_q": 296,
+        "one_q": 572,
+        "rz": 1192,
+        "depth": 654,
+        "dead_touches": 0,
+        "fidelity": 0.13514144704489434,
+        "compile_ms": 7.8
+      },
+      "tier1_v2": {
+        "two_q": 138,
+        "one_q": 256,
+        "rz": 542,
+        "depth": 131,
+        "dead_touches": 0,
+        "fidelity": 0.3999442672055759,
+        "compile_ms": 93.9,
+        "swaps": 34,
+        "stats": {
+          "p1_TT_TO_S": 10,
+          "p1_ZZ_MERGE": 2,
+          "p1_CX_CANCEL": 1,
+          "p1_RZ_COMMUTE_FUSE": 6,
+          "p1_SS_TO_Z": 6,
+          "p1_H_CX_H_TO_CZ": 10,
+          "p2_swaps": 34,
+          "p2_BRIDGE_ZZ_6CX": 1,
+          "p2_BRIDGE_LINEAR": 1,
+          "p2_FUSED_CX_SWAP": 1,
+          "p15_diag_reorders": 1,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -5.48,
+      "v2_vs_tk_2q_pct": -8.61,
+      "v2_vs_v1_2q_pct": -53.38,
+      "v2_vs_o3free_2q_pct": 272.97,
+      "v2_vs_o3free_fid_ratio": 0.478,
+      "v2_vs_o3_fid_ratio": 1.1531,
+      "v2_vs_tk_fid_ratio": 1.21,
+      "v2_vs_v1_fid_ratio": 2.9594
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 3,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          65,
+          66
+        ],
+        [
+          73,
+          82
+        ],
+        [
+          123,
+          124
+        ]
+      ],
+      "orig_gates": 111,
+      "orig_2q": 37,
+      "used_qubits": 41,
+      "qiskit_o3": {
+        "two_q": 134,
+        "one_q": 252,
+        "rz": 87,
+        "depth": 68,
+        "dead_touches": 0,
+        "fidelity": 0.2663947550785806,
+        "compile_ms": 11.1
+      },
+      "qiskit_o3_free": {
+        "two_q": 31,
+        "one_q": 47,
+        "rz": 70,
+        "depth": 13,
+        "dead_touches": 0,
+        "fidelity": 0.8388428901364331,
+        "compile_ms": 181.6
+      },
+      "pytket_o2": {
+        "two_q": 136,
+        "one_q": 292,
+        "rz": 608,
+        "depth": 140,
+        "dead_touches": 0,
+        "fidelity": 0.2362002493996676,
+        "compile_ms": 198.3
+      },
+      "lean_v1": {
+        "two_q": 296,
+        "one_q": 572,
+        "rz": 1192,
+        "depth": 359,
+        "dead_touches": 0,
+        "fidelity": 0.07064487154867898,
+        "compile_ms": 6.7
+      },
+      "tier1_v2": {
+        "two_q": 142,
+        "one_q": 264,
+        "rz": 558,
+        "depth": 129,
+        "dead_touches": 0,
+        "fidelity": 0.24541372367976383,
+        "compile_ms": 83.5,
+        "swaps": 35,
+        "stats": {
+          "p1_TT_TO_S": 10,
+          "p1_ZZ_MERGE": 2,
+          "p1_CX_CANCEL": 1,
+          "p1_RZ_COMMUTE_FUSE": 6,
+          "p1_SS_TO_Z": 6,
+          "p1_H_CX_H_TO_CZ": 10,
+          "p2_swaps": 35,
+          "p2_BRIDGE_LINEAR": 2,
+          "p15_diag_reorders": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": 5.97,
+      "v2_vs_tk_2q_pct": 4.41,
+      "v2_vs_v1_2q_pct": -52.03,
+      "v2_vs_o3free_2q_pct": 358.06,
+      "v2_vs_o3free_fid_ratio": 0.2926,
+      "v2_vs_o3_fid_ratio": 0.9212,
+      "v2_vs_tk_fid_ratio": 1.039,
+      "v2_vs_v1_fid_ratio": 3.4739
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 5,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          8,
+          17
+        ],
+        [
+          25,
+          35
+        ],
+        [
+          56,
+          69
+        ],
+        [
+          82,
+          83
+        ],
+        [
+          103,
+          104
+        ]
+      ],
+      "orig_gates": 121,
+      "orig_2q": 44,
+      "used_qubits": 46,
+      "qiskit_o3": {
+        "two_q": 190,
+        "one_q": 362,
+        "rz": 113,
+        "depth": 69,
+        "dead_touches": 0,
+        "fidelity": 0.24370757228281098,
+        "compile_ms": 16.7
+      },
+      "qiskit_o3_free": {
+        "two_q": 34,
+        "one_q": 49,
+        "rz": 78,
+        "depth": 15,
+        "dead_touches": 0,
+        "fidelity": 0.8293294784697177,
+        "compile_ms": 160.4
+      },
+      "pytket_o2": {
+        "two_q": 190,
+        "one_q": 400,
+        "rz": 831,
+        "depth": 142,
+        "dead_touches": 0,
+        "fidelity": 0.23535392170175937,
+        "compile_ms": 227.6
+      },
+      "lean_v1": {
+        "two_q": 462,
+        "one_q": 904,
+        "rz": 1859,
+        "depth": 970,
+        "dead_touches": 0,
+        "fidelity": 0.036980745825456934,
+        "compile_ms": 7.4
+      },
+      "tier1_v2": {
+        "two_q": 193,
+        "one_q": 366,
+        "rz": 764,
+        "depth": 163,
+        "dead_touches": 0,
+        "fidelity": 0.22578524540022235,
+        "compile_ms": 89.8,
+        "swaps": 52,
+        "stats": {
+          "p1_TT_TO_S": 10,
+          "p1_ZZ_MERGE": 3,
+          "p1_CX_CANCEL": 2,
+          "p1_RZ_COMMUTE_FUSE": 6,
+          "p1_SS_TO_Z": 6,
+          "p1_H_CX_H_TO_CZ": 10,
+          "p2_swaps": 52,
+          "p2_BRIDGE_LINEAR": 1,
+          "p15_diag_reorders": 1,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": 1.58,
+      "v2_vs_tk_2q_pct": 1.58,
+      "v2_vs_v1_2q_pct": -58.23,
+      "v2_vs_o3free_2q_pct": 467.65,
+      "v2_vs_o3free_fid_ratio": 0.2723,
+      "v2_vs_o3_fid_ratio": 0.9265,
+      "v2_vs_tk_fid_ratio": 0.9593,
+      "v2_vs_v1_fid_ratio": 6.1055
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 5,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          11,
+          12
+        ],
+        [
+          36,
+          48
+        ],
+        [
+          59,
+          72
+        ],
+        [
+          63,
+          64
+        ],
+        [
+          107,
+          108
+        ]
+      ],
+      "orig_gates": 121,
+      "orig_2q": 44,
+      "used_qubits": 41,
+      "qiskit_o3": {
+        "two_q": 193,
+        "one_q": 380,
+        "rz": 102,
+        "depth": 61,
+        "dead_touches": 0,
+        "fidelity": 0.2698951018401571,
+        "compile_ms": 18.1
+      },
+      "qiskit_o3_free": {
+        "two_q": 34,
+        "one_q": 54,
+        "rz": 76,
+        "depth": 19,
+        "dead_touches": 0,
+        "fidelity": 0.7636965330406463,
+        "compile_ms": 196.5
+      },
+      "pytket_o2": {
+        "two_q": 193,
+        "one_q": 404,
+        "rz": 836,
+        "depth": 129,
+        "dead_touches": 0,
+        "fidelity": 0.26784918062619545,
+        "compile_ms": 273.0
+      },
+      "lean_v1": {
+        "two_q": 462,
+        "one_q": 904,
+        "rz": 1859,
+        "depth": 653,
+        "dead_touches": 0,
+        "fidelity": 0.0435415298719122,
+        "compile_ms": 7.5
+      },
+      "tier1_v2": {
+        "two_q": 197,
+        "one_q": 374,
+        "rz": 779,
+        "depth": 128,
+        "dead_touches": 0,
+        "fidelity": 0.2672220600164789,
+        "compile_ms": 112.8,
+        "swaps": 52,
+        "stats": {
+          "p1_TT_TO_S": 10,
+          "p1_ZZ_MERGE": 3,
+          "p1_CX_CANCEL": 2,
+          "p1_RZ_COMMUTE_FUSE": 6,
+          "p1_SS_TO_Z": 6,
+          "p1_H_CX_H_TO_CZ": 10,
+          "p2_swaps": 52,
+          "p2_BRIDGE_ZZ_6CX": 1,
+          "p2_BRIDGE_LINEAR": 1,
+          "p15_diag_reorders": 1,
+          "p3_SS_TO_Z": 1,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": 2.07,
+      "v2_vs_tk_2q_pct": 2.07,
+      "v2_vs_v1_2q_pct": -57.36,
+      "v2_vs_o3free_2q_pct": 479.41,
+      "v2_vs_o3free_fid_ratio": 0.3499,
+      "v2_vs_o3_fid_ratio": 0.9901,
+      "v2_vs_tk_fid_ratio": 0.9977,
+      "v2_vs_v1_fid_ratio": 6.1372
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 5,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          7,
+          8
+        ],
+        [
+          50,
+          51
+        ],
+        [
+          80,
+          81
+        ],
+        [
+          89,
+          90
+        ],
+        [
+          104,
+          105
+        ]
+      ],
+      "orig_gates": 121,
+      "orig_2q": 44,
+      "used_qubits": 41,
+      "qiskit_o3": {
+        "two_q": 253,
+        "one_q": 488,
+        "rz": 98,
+        "depth": 96,
+        "dead_touches": 0,
+        "fidelity": 0.1775383921299364,
+        "compile_ms": 15.8
+      },
+      "qiskit_o3_free": {
+        "two_q": 43,
+        "one_q": 72,
+        "rz": 78,
+        "depth": 29,
+        "dead_touches": 0,
+        "fidelity": 0.7279937043696575,
+        "compile_ms": 21097.0
+      },
+      "pytket_o2": {
+        "two_q": 266,
+        "one_q": 552,
+        "rz": 1131,
+        "depth": 300,
+        "dead_touches": 0,
+        "fidelity": 0.16406846710529602,
+        "compile_ms": 218.2
+      },
+      "lean_v1": {
+        "two_q": 622,
+        "one_q": 1224,
+        "rz": 2499,
+        "depth": 1550,
+        "dead_touches": 0,
+        "fidelity": 0.013674040598144001,
+        "compile_ms": 8.1
+      },
+      "tier1_v2": {
+        "two_q": 253,
+        "one_q": 486,
+        "rz": 1004,
+        "depth": 351,
+        "dead_touches": 0,
+        "fidelity": 0.18925492059416485,
+        "compile_ms": 75.2,
+        "swaps": 73,
+        "stats": {
+          "p1_TT_TO_S": 10,
+          "p1_ZZ_MERGE": 3,
+          "p1_CX_CANCEL": 2,
+          "p1_RZ_COMMUTE_FUSE": 6,
+          "p1_SS_TO_Z": 6,
+          "p1_H_CX_H_TO_CZ": 10,
+          "p2_swaps": 73,
+          "p15_diag_reorders": 1,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": 0.0,
+      "v2_vs_tk_2q_pct": -4.89,
+      "v2_vs_v1_2q_pct": -59.32,
+      "v2_vs_o3free_2q_pct": 488.37,
+      "v2_vs_o3free_fid_ratio": 0.26,
+      "v2_vs_o3_fid_ratio": 1.066,
+      "v2_vs_tk_fid_ratio": 1.1535,
+      "v2_vs_v1_fid_ratio": 13.8405
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 1,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          68,
+          69
+        ]
+      ],
+      "orig_gates": 44,
+      "orig_2q": 42,
+      "used_qubits": 40,
+      "qiskit_o3": {
+        "two_q": 60,
+        "one_q": 127,
+        "rz": 131,
+        "depth": 61,
+        "dead_touches": 0,
+        "fidelity": 0.6366208569412097,
+        "compile_ms": 15.7
+      },
+      "qiskit_o3_free": {
+        "two_q": 123,
+        "one_q": 243,
+        "rz": 129,
+        "depth": 114,
+        "dead_touches": 0,
+        "fidelity": 0.5975140344175296,
+        "compile_ms": 107.1
+      },
+      "pytket_o2": {
+        "two_q": 58,
+        "one_q": 117,
+        "rz": 235,
+        "depth": 83,
+        "dead_touches": 0,
+        "fidelity": 0.6582948302394958,
+        "compile_ms": 306.0
+      },
+      "lean_v1": {
+        "two_q": 126,
+        "one_q": 253,
+        "rz": 507,
+        "depth": 345,
+        "dead_touches": 0,
+        "fidelity": 0.44527087961620343,
+        "compile_ms": 10.9
+      },
+      "tier1_v2": {
+        "two_q": 46,
+        "one_q": 93,
+        "rz": 187,
+        "depth": 64,
+        "dead_touches": 0,
+        "fidelity": 0.7391622290684525,
+        "compile_ms": 14.8,
+        "swaps": 0,
+        "stats": {
+          "p1_CX_CANCEL": 1,
+          "p2_BRIDGE_LINEAR_CANCEL": 6,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -23.33,
+      "v2_vs_tk_2q_pct": -20.69,
+      "v2_vs_v1_2q_pct": -63.49,
+      "v2_vs_o3free_2q_pct": -62.6,
+      "v2_vs_o3free_fid_ratio": 1.2371,
+      "v2_vs_o3_fid_ratio": 1.1611,
+      "v2_vs_tk_fid_ratio": 1.1228,
+      "v2_vs_v1_fid_ratio": 1.66
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 1,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          28,
+          29
+        ]
+      ],
+      "orig_gates": 44,
+      "orig_2q": 42,
+      "used_qubits": 41,
+      "qiskit_o3": {
+        "two_q": 58,
+        "one_q": 118,
+        "rz": 119,
+        "depth": 40,
+        "dead_touches": 0,
+        "fidelity": 0.7341510663885369,
+        "compile_ms": 8.5
+      },
+      "qiskit_o3_free": {
+        "two_q": 152,
+        "one_q": 296,
+        "rz": 121,
+        "depth": 98,
+        "dead_touches": 0,
+        "fidelity": 0.44411607138532566,
+        "compile_ms": 57.2
+      },
+      "pytket_o2": {
+        "two_q": 58,
+        "one_q": 117,
+        "rz": 235,
+        "depth": 50,
+        "dead_touches": 0,
+        "fidelity": 0.7275680870338819,
+        "compile_ms": 304.4
+      },
+      "lean_v1": {
+        "two_q": 126,
+        "one_q": 253,
+        "rz": 507,
+        "depth": 359,
+        "dead_touches": 0,
+        "fidelity": 0.5047990774954244,
+        "compile_ms": 4.2
+      },
+      "tier1_v2": {
+        "two_q": 46,
+        "one_q": 93,
+        "rz": 187,
+        "depth": 47,
+        "dead_touches": 0,
+        "fidelity": 0.7698365716355611,
+        "compile_ms": 14.0,
+        "swaps": 0,
+        "stats": {
+          "p1_CX_CANCEL": 1,
+          "p2_BRIDGE_LINEAR_CANCEL": 6,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -20.69,
+      "v2_vs_tk_2q_pct": -20.69,
+      "v2_vs_v1_2q_pct": -63.49,
+      "v2_vs_o3free_2q_pct": -69.74,
+      "v2_vs_o3free_fid_ratio": 1.7334,
+      "v2_vs_o3_fid_ratio": 1.0486,
+      "v2_vs_tk_fid_ratio": 1.0581,
+      "v2_vs_v1_fid_ratio": 1.525
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 1,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          18,
+          31
+        ]
+      ],
+      "orig_gates": 44,
+      "orig_2q": 42,
+      "used_qubits": 45,
+      "qiskit_o3": {
+        "two_q": 58,
+        "one_q": 117,
+        "rz": 121,
+        "depth": 39,
+        "dead_touches": 0,
+        "fidelity": 0.6473081297774973,
+        "compile_ms": 14.4
+      },
+      "qiskit_o3_free": {
+        "two_q": 134,
+        "one_q": 266,
+        "rz": 133,
+        "depth": 122,
+        "dead_touches": 0,
+        "fidelity": 0.48939682201949025,
+        "compile_ms": 11905.5
+      },
+      "pytket_o2": {
+        "two_q": 58,
+        "one_q": 117,
+        "rz": 235,
+        "depth": 58,
+        "dead_touches": 0,
+        "fidelity": 0.6851337187952111,
+        "compile_ms": 252.9
+      },
+      "lean_v1": {
+        "two_q": 126,
+        "one_q": 253,
+        "rz": 507,
+        "depth": 360,
+        "dead_touches": 0,
+        "fidelity": 0.4800332820792368,
+        "compile_ms": 4.3
+      },
+      "tier1_v2": {
+        "two_q": 46,
+        "one_q": 93,
+        "rz": 187,
+        "depth": 47,
+        "dead_touches": 0,
+        "fidelity": 0.7757296782643768,
+        "compile_ms": 12.2,
+        "swaps": 0,
+        "stats": {
+          "p1_CX_CANCEL": 1,
+          "p2_BRIDGE_LINEAR_CANCEL": 6,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -20.69,
+      "v2_vs_tk_2q_pct": -20.69,
+      "v2_vs_v1_2q_pct": -63.49,
+      "v2_vs_o3free_2q_pct": -65.67,
+      "v2_vs_o3free_fid_ratio": 1.5851,
+      "v2_vs_o3_fid_ratio": 1.1984,
+      "v2_vs_tk_fid_ratio": 1.1322,
+      "v2_vs_v1_fid_ratio": 1.616
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 3,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          37,
+          52
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          46,
+          55
+        ]
+      ],
+      "orig_gates": 49,
+      "orig_2q": 46,
+      "used_qubits": 44,
+      "qiskit_o3": {
+        "two_q": 86,
+        "one_q": 170,
+        "rz": 119,
+        "depth": 63,
+        "dead_touches": 0,
+        "fidelity": 0.6365310831080753,
+        "compile_ms": 14.6
+      },
+      "qiskit_o3_free": {
+        "two_q": 105,
+        "one_q": 208,
+        "rz": 129,
+        "depth": 85,
+        "dead_touches": 0,
+        "fidelity": 0.5385040224480839,
+        "compile_ms": 3415.9
+      },
+      "pytket_o2": {
+        "two_q": 83,
+        "one_q": 167,
+        "rz": 336,
+        "depth": 125,
+        "dead_touches": 0,
+        "fidelity": 0.6251959342211557,
+        "compile_ms": 334.9
+      },
+      "lean_v1": {
+        "two_q": 245,
+        "one_q": 491,
+        "rz": 984,
+        "depth": 773,
+        "dead_touches": 0,
+        "fidelity": 0.2804965847200624,
+        "compile_ms": 11.1
+      },
+      "tier1_v2": {
+        "two_q": 76,
+        "one_q": 153,
+        "rz": 308,
+        "depth": 90,
+        "dead_touches": 0,
+        "fidelity": 0.6502426173530268,
+        "compile_ms": 15.8,
+        "swaps": 11,
+        "stats": {
+          "p1_CX_CANCEL": 3,
+          "p2_FUSED_CX_SWAP": 1,
+          "p2_swaps": 11,
+          "p2_BRIDGE_LINEAR_CANCEL": 5,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -11.63,
+      "v2_vs_tk_2q_pct": -8.43,
+      "v2_vs_v1_2q_pct": -68.98,
+      "v2_vs_o3free_2q_pct": -27.62,
+      "v2_vs_o3free_fid_ratio": 1.2075,
+      "v2_vs_o3_fid_ratio": 1.0215,
+      "v2_vs_tk_fid_ratio": 1.0401,
+      "v2_vs_v1_fid_ratio": 2.3182
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 3,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          9,
+          10
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          122,
+          123
+        ]
+      ],
+      "orig_gates": 49,
+      "orig_2q": 46,
+      "used_qubits": 50,
+      "qiskit_o3": {
+        "two_q": 90,
+        "one_q": 177,
+        "rz": 127,
+        "depth": 103,
+        "dead_touches": 0,
+        "fidelity": 0.5990463814317915,
+        "compile_ms": 22.7
+      },
+      "qiskit_o3_free": {
+        "two_q": 145,
+        "one_q": 296,
+        "rz": 150,
+        "depth": 118,
+        "dead_touches": 0,
+        "fidelity": 0.523020539535396,
+        "compile_ms": 159.8
+      },
+      "pytket_o2": {
+        "two_q": 88,
+        "one_q": 177,
+        "rz": 356,
+        "depth": 174,
+        "dead_touches": 0,
+        "fidelity": 0.5896833292885446,
+        "compile_ms": 356.0
+      },
+      "lean_v1": {
+        "two_q": 245,
+        "one_q": 491,
+        "rz": 984,
+        "depth": 440,
+        "dead_touches": 0,
+        "fidelity": 0.17972959227677873,
+        "compile_ms": 9.4
+      },
+      "tier1_v2": {
+        "two_q": 80,
+        "one_q": 161,
+        "rz": 324,
+        "depth": 151,
+        "dead_touches": 0,
+        "fidelity": 0.6234493176612498,
+        "compile_ms": 15.3,
+        "swaps": 11,
+        "stats": {
+          "p1_CX_CANCEL": 2,
+          "p2_swaps": 11,
+          "p2_BRIDGE_LINEAR_CANCEL": 4,
+          "p2_FUSED_CX_SWAP": 1,
+          "p2_BRIDGE_LINEAR": 1,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -11.11,
+      "v2_vs_tk_2q_pct": -9.09,
+      "v2_vs_v1_2q_pct": -67.35,
+      "v2_vs_o3free_2q_pct": -44.83,
+      "v2_vs_o3free_fid_ratio": 1.192,
+      "v2_vs_o3_fid_ratio": 1.0407,
+      "v2_vs_tk_fid_ratio": 1.0573,
+      "v2_vs_v1_fid_ratio": 3.4688
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 3,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          48,
+          49
+        ],
+        [
+          61,
+          62
+        ],
+        [
+          75,
+          90
+        ]
+      ],
+      "orig_gates": 49,
+      "orig_2q": 46,
+      "used_qubits": 42,
+      "qiskit_o3": {
+        "two_q": 90,
+        "one_q": 179,
+        "rz": 123,
+        "depth": 105,
+        "dead_touches": 0,
+        "fidelity": 0.578766830689481,
+        "compile_ms": 18.2
+      },
+      "qiskit_o3_free": {
+        "two_q": 159,
+        "one_q": 308,
+        "rz": 126,
+        "depth": 192,
+        "dead_touches": 0,
+        "fidelity": 0.37230763965807434,
+        "compile_ms": 96.1
+      },
+      "pytket_o2": {
+        "two_q": 103,
+        "one_q": 207,
+        "rz": 416,
+        "depth": 165,
+        "dead_touches": 0,
+        "fidelity": 0.47033405796019284,
+        "compile_ms": 364.7
+      },
+      "lean_v1": {
+        "two_q": 341,
+        "one_q": 683,
+        "rz": 1368,
+        "depth": 848,
+        "dead_touches": 0,
+        "fidelity": 0.12057968215537217,
+        "compile_ms": 11.0
+      },
+      "tier1_v2": {
+        "two_q": 79,
+        "one_q": 159,
+        "rz": 320,
+        "depth": 150,
+        "dead_touches": 0,
+        "fidelity": 0.5928373206265417,
+        "compile_ms": 16.3,
+        "swaps": 11,
+        "stats": {
+          "p1_CX_CANCEL": 2,
+          "p2_swaps": 11,
+          "p2_BRIDGE_LINEAR_CANCEL": 4,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -12.22,
+      "v2_vs_tk_2q_pct": -23.3,
+      "v2_vs_v1_2q_pct": -76.83,
+      "v2_vs_o3free_2q_pct": -50.31,
+      "v2_vs_o3free_fid_ratio": 1.5923,
+      "v2_vs_o3_fid_ratio": 1.0243,
+      "v2_vs_tk_fid_ratio": 1.2605,
+      "v2_vs_v1_fid_ratio": 4.9166
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 5,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          6,
+          7
+        ],
+        [
+          18,
+          31
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          70,
+          71
+        ],
+        [
+          101,
+          102
+        ]
+      ],
+      "orig_gates": 54,
+      "orig_2q": 50,
+      "used_qubits": 49,
+      "qiskit_o3": {
+        "two_q": 167,
+        "one_q": 332,
+        "rz": 139,
+        "depth": 143,
+        "dead_touches": 0,
+        "fidelity": 0.327470739973228,
+        "compile_ms": 13.9
+      },
+      "qiskit_o3_free": {
+        "two_q": 189,
+        "one_q": 373,
+        "rz": 150,
+        "depth": 213,
+        "dead_touches": 0,
+        "fidelity": 0.34925238542036996,
+        "compile_ms": 51.4
+      },
+      "pytket_o2": {
+        "two_q": 190,
+        "one_q": 381,
+        "rz": 765,
+        "depth": 273,
+        "dead_touches": 0,
+        "fidelity": 0.2868805644803506,
+        "compile_ms": 402.5
+      },
+      "lean_v1": {
+        "two_q": 476,
+        "one_q": 953,
+        "rz": 1909,
+        "depth": 1030,
+        "dead_touches": 0,
+        "fidelity": 0.053008289825406736,
+        "compile_ms": 8.3
+      },
+      "tier1_v2": {
+        "two_q": 154,
+        "one_q": 309,
+        "rz": 621,
+        "depth": 263,
+        "dead_touches": 0,
+        "fidelity": 0.3359965353027759,
+        "compile_ms": 22.5,
+        "swaps": 36,
+        "stats": {
+          "p1_CX_CANCEL": 3,
+          "p2_swaps": 36,
+          "p2_BRIDGE_LINEAR_CANCEL": 2,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -7.78,
+      "v2_vs_tk_2q_pct": -18.95,
+      "v2_vs_v1_2q_pct": -67.65,
+      "v2_vs_o3free_2q_pct": -18.52,
+      "v2_vs_o3free_fid_ratio": 0.962,
+      "v2_vs_o3_fid_ratio": 1.026,
+      "v2_vs_tk_fid_ratio": 1.1712,
+      "v2_vs_v1_fid_ratio": 6.3386
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 5,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          31,
+          32
+        ],
+        [
+          50,
+          56
+        ],
+        [
+          72,
+          78
+        ],
+        [
+          83,
+          84
+        ],
+        [
+          108,
+          109
+        ]
+      ],
+      "orig_gates": 54,
+      "orig_2q": 50,
+      "used_qubits": 49,
+      "qiskit_o3": {
+        "two_q": 118,
+        "one_q": 237,
+        "rz": 134,
+        "depth": 70,
+        "dead_touches": 0,
+        "fidelity": 0.5030284045396027,
+        "compile_ms": 19.2
+      },
+      "qiskit_o3_free": {
+        "two_q": 144,
+        "one_q": 288,
+        "rz": 144,
+        "depth": 135,
+        "dead_touches": 0,
+        "fidelity": 0.5088495331486389,
+        "compile_ms": 533.6
+      },
+      "pytket_o2": {
+        "two_q": 125,
+        "one_q": 251,
+        "rz": 505,
+        "depth": 164,
+        "dead_touches": 0,
+        "fidelity": 0.4430597724913993,
+        "compile_ms": 362.1
+      },
+      "lean_v1": {
+        "two_q": 364,
+        "one_q": 729,
+        "rz": 1461,
+        "depth": 471,
+        "dead_touches": 0,
+        "fidelity": 0.08952897177729843,
+        "compile_ms": 15.6
+      },
+      "tier1_v2": {
+        "two_q": 108,
+        "one_q": 217,
+        "rz": 437,
+        "depth": 84,
+        "dead_touches": 0,
+        "fidelity": 0.5076345147962588,
+        "compile_ms": 19.3,
+        "swaps": 21,
+        "stats": {
+          "p1_CX_CANCEL": 3,
+          "p2_swaps": 21,
+          "p2_FUSED_CX_SWAP": 1,
+          "p2_BRIDGE_LINEAR_CANCEL": 3,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -8.47,
+      "v2_vs_tk_2q_pct": -13.6,
+      "v2_vs_v1_2q_pct": -70.33,
+      "v2_vs_o3free_2q_pct": -25.0,
+      "v2_vs_o3free_fid_ratio": 0.9976,
+      "v2_vs_o3_fid_ratio": 1.0092,
+      "v2_vs_tk_fid_ratio": 1.1457,
+      "v2_vs_v1_fid_ratio": 5.6701
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 5,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          32,
+          33
+        ],
+        [
+          49,
+          50
+        ],
+        [
+          92,
+          99
+        ],
+        [
+          94,
+          107
+        ],
+        [
+          107,
+          108
+        ]
+      ],
+      "orig_gates": 54,
+      "orig_2q": 50,
+      "used_qubits": 48,
+      "qiskit_o3": {
+        "two_q": 151,
+        "one_q": 301,
+        "rz": 128,
+        "depth": 91,
+        "dead_touches": 0,
+        "fidelity": 0.3784982412231179,
+        "compile_ms": 10.5
+      },
+      "qiskit_o3_free": {
+        "two_q": 122,
+        "one_q": 245,
+        "rz": 134,
+        "depth": 107,
+        "dead_touches": 0,
+        "fidelity": 0.5073970281846218,
+        "compile_ms": 51.9
+      },
+      "pytket_o2": {
+        "two_q": 153,
+        "one_q": 307,
+        "rz": 617,
+        "depth": 174,
+        "dead_touches": 0,
+        "fidelity": 0.36057969949770863,
+        "compile_ms": 378.6
+      },
+      "lean_v1": {
+        "two_q": 476,
+        "one_q": 953,
+        "rz": 1909,
+        "depth": 1339,
+        "dead_touches": 0,
+        "fidelity": 0.04257912455552762,
+        "compile_ms": 16.1
+      },
+      "tier1_v2": {
+        "two_q": 145,
+        "one_q": 291,
+        "rz": 585,
+        "depth": 162,
+        "dead_touches": 0,
+        "fidelity": 0.37833599176277855,
+        "compile_ms": 21.5,
+        "swaps": 33,
+        "stats": {
+          "p1_CX_CANCEL": 4,
+          "p2_swaps": 33,
+          "p2_BRIDGE_LINEAR_CANCEL": 4,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -3.97,
+      "v2_vs_tk_2q_pct": -5.23,
+      "v2_vs_v1_2q_pct": -69.54,
+      "v2_vs_o3free_2q_pct": 18.85,
+      "v2_vs_o3free_fid_ratio": 0.7456,
+      "v2_vs_o3_fid_ratio": 0.9996,
+      "v2_vs_tk_fid_ratio": 1.0492,
+      "v2_vs_v1_fid_ratio": 8.8855
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 1,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          26,
+          27
+        ]
+      ],
+      "orig_gates": 306,
+      "orig_2q": 92,
+      "used_qubits": 28,
+      "qiskit_o3": {
+        "two_q": 179,
+        "one_q": 432,
+        "rz": 298,
+        "depth": 166,
+        "dead_touches": 0,
+        "fidelity": 0.30936874626626165,
+        "compile_ms": 14.0
+      },
+      "qiskit_o3_free": {
+        "two_q": 84,
+        "one_q": 259,
+        "rz": 271,
+        "depth": 72,
+        "dead_touches": 0,
+        "fidelity": 0.3521474526859555,
+        "compile_ms": 197.6
+      },
+      "pytket_o2": {
+        "two_q": 173,
+        "one_q": 466,
+        "rz": 882,
+        "depth": 314,
+        "dead_touches": 0,
+        "fidelity": 0.3162640798472927,
+        "compile_ms": 599.6
+      },
+      "lean_v1": {
+        "two_q": 204,
+        "one_q": 520,
+        "rz": 1142,
+        "depth": 462,
+        "dead_touches": 0,
+        "fidelity": 0.24677094619501683,
+        "compile_ms": 6.1
+      },
+      "tier1_v2": {
+        "two_q": 163,
+        "one_q": 438,
+        "rz": 978,
+        "depth": 209,
+        "dead_touches": 0,
+        "fidelity": 0.2983589441514396,
+        "compile_ms": 98.3,
+        "swaps": 25,
+        "stats": {
+          "p2_swaps": 25,
+          "p2_FUSED_ZZ_SWAP": 4,
+          "p2_BRIDGE_ZZ_6CX": 3,
+          "p15_diag_reorders": 2,
+          "p3_SWAP_CX_CANCEL_L": 1,
+          "p3_CX_CANCEL": 3,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": -8.94,
+      "v2_vs_tk_2q_pct": -5.78,
+      "v2_vs_v1_2q_pct": -20.1,
+      "v2_vs_o3free_2q_pct": 94.05,
+      "v2_vs_o3free_fid_ratio": 0.8473,
+      "v2_vs_o3_fid_ratio": 0.9644,
+      "v2_vs_tk_fid_ratio": 0.9434,
+      "v2_vs_v1_fid_ratio": 1.2091
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 1,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          88,
+          94
+        ]
+      ],
+      "orig_gates": 306,
+      "orig_2q": 92,
+      "used_qubits": 28,
+      "qiskit_o3": {
+        "two_q": 300,
+        "one_q": 683,
+        "rz": 304,
+        "depth": 265,
+        "dead_touches": 0,
+        "fidelity": 0.0950281309499197,
+        "compile_ms": 26.2
+      },
+      "qiskit_o3_free": {
+        "two_q": 84,
+        "one_q": 261,
+        "rz": 263,
+        "depth": 81,
+        "dead_touches": 0,
+        "fidelity": 0.6507962679950056,
+        "compile_ms": 209.5
+      },
+      "pytket_o2": {
+        "two_q": 289,
+        "one_q": 698,
+        "rz": 1350,
+        "depth": 560,
+        "dead_touches": 0,
+        "fidelity": 0.10086872161105212,
+        "compile_ms": 642.6
+      },
+      "lean_v1": {
+        "two_q": 300,
+        "one_q": 712,
+        "rz": 1526,
+        "depth": 867,
+        "dead_touches": 0,
+        "fidelity": 0.08076816447101248,
+        "compile_ms": 9.1
+      },
+      "tier1_v2": {
+        "two_q": 235,
+        "one_q": 582,
+        "rz": 1266,
+        "depth": 506,
+        "dead_touches": 0,
+        "fidelity": 0.1254701192710575,
+        "compile_ms": 165.0,
+        "swaps": 47,
+        "stats": {
+          "p2_swaps": 47,
+          "p2_BRIDGE_ZZ_6CX": 1,
+          "p2_FUSED_ZZ_SWAP": 1,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -21.67,
+      "v2_vs_tk_2q_pct": -18.69,
+      "v2_vs_v1_2q_pct": -21.67,
+      "v2_vs_o3free_2q_pct": 179.76,
+      "v2_vs_o3free_fid_ratio": 0.1928,
+      "v2_vs_o3_fid_ratio": 1.3203,
+      "v2_vs_tk_fid_ratio": 1.2439,
+      "v2_vs_v1_fid_ratio": 1.5535
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 1,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          109,
+          113
+        ]
+      ],
+      "orig_gates": 288,
+      "orig_2q": 92,
+      "used_qubits": 25,
+      "qiskit_o3": {
+        "two_q": 188,
+        "one_q": 446,
+        "rz": 297,
+        "depth": 187,
+        "dead_touches": 0,
+        "fidelity": 0.1375315835745973,
+        "compile_ms": 24.3
+      },
+      "qiskit_o3_free": {
+        "two_q": 124,
+        "one_q": 321,
+        "rz": 282,
+        "depth": 122,
+        "dead_touches": 0,
+        "fidelity": 0.5533052300639644,
+        "compile_ms": 792.6
+      },
+      "pytket_o2": {
+        "two_q": 203,
+        "one_q": 512,
+        "rz": 980,
+        "depth": 331,
+        "dead_touches": 0,
+        "fidelity": 0.11992188019016711,
+        "compile_ms": 566.1
+      },
+      "lean_v1": {
+        "two_q": 204,
+        "one_q": 508,
+        "rz": 1112,
+        "depth": 488,
+        "dead_touches": 0,
+        "fidelity": 0.07048863226087557,
+        "compile_ms": 10.8
+      },
+      "tier1_v2": {
+        "two_q": 177,
+        "one_q": 454,
+        "rz": 1004,
+        "depth": 227,
+        "dead_touches": 0,
+        "fidelity": 0.12183481753008385,
+        "compile_ms": 182.5,
+        "swaps": 23,
+        "stats": {
+          "p2_BRIDGE_ZZ_6CX": 5,
+          "p2_swaps": 23,
+          "p15_diag_reorders": 2,
+          "p3_CX_CANCEL": 2,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -5.85,
+      "v2_vs_tk_2q_pct": -12.81,
+      "v2_vs_v1_2q_pct": -13.24,
+      "v2_vs_o3free_2q_pct": 42.74,
+      "v2_vs_o3free_fid_ratio": 0.2202,
+      "v2_vs_o3_fid_ratio": 0.8859,
+      "v2_vs_tk_fid_ratio": 1.016,
+      "v2_vs_v1_fid_ratio": 1.7284
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 3,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          25,
+          26
+        ],
+        [
+          33,
+          37
+        ],
+        [
+          70,
+          71
+        ]
+      ],
+      "orig_gates": 324,
+      "orig_2q": 100,
+      "used_qubits": 29,
+      "qiskit_o3": {
+        "two_q": 435,
+        "one_q": 955,
+        "rz": 362,
+        "depth": 193,
+        "dead_touches": 0,
+        "fidelity": 0.07668012315190316,
+        "compile_ms": 35.2
+      },
+      "qiskit_o3_free": {
+        "two_q": 125,
+        "one_q": 340,
+        "rz": 300,
+        "depth": 148,
+        "dead_touches": 0,
+        "fidelity": 0.5822439991596768,
+        "compile_ms": 367.5
+      },
+      "pytket_o2": {
+        "two_q": 448,
+        "one_q": 1014,
+        "rz": 1992,
+        "depth": 430,
+        "dead_touches": 0,
+        "fidelity": 0.06868112271714415,
+        "compile_ms": 819.1
+      },
+      "lean_v1": {
+        "two_q": 468,
+        "one_q": 1052,
+        "rz": 2212,
+        "depth": 814,
+        "dead_touches": 0,
+        "fidelity": 0.05637056788317744,
+        "compile_ms": 9.6
+      },
+      "tier1_v2": {
+        "two_q": 335,
+        "one_q": 786,
+        "rz": 1680,
+        "depth": 319,
+        "dead_touches": 0,
+        "fidelity": 0.13913961371100395,
+        "compile_ms": 448.2,
+        "swaps": 87,
+        "stats": {
+          "p2_BRIDGE_ZZ_6CX": 3,
+          "p2_swaps": 87,
+          "p2_FUSED_ZZ_SWAP": 17,
+          "p15_diag_reorders": 2,
+          "p3_SWAP_CX_CANCEL_L": 1,
+          "p3_CX_CANCEL": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": -22.99,
+      "v2_vs_tk_2q_pct": -25.22,
+      "v2_vs_v1_2q_pct": -28.42,
+      "v2_vs_o3free_2q_pct": 168.0,
+      "v2_vs_o3free_fid_ratio": 0.239,
+      "v2_vs_o3_fid_ratio": 1.8145,
+      "v2_vs_tk_fid_ratio": 2.0259,
+      "v2_vs_v1_fid_ratio": 2.4683
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 3,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          27,
+          28
+        ],
+        [
+          70,
+          71
+        ],
+        [
+          92,
+          99
+        ]
+      ],
+      "orig_gates": 330,
+      "orig_2q": 100,
+      "used_qubits": 30,
+      "qiskit_o3": {
+        "two_q": 437,
+        "one_q": 963,
+        "rz": 370,
+        "depth": 234,
+        "dead_touches": 0,
+        "fidelity": 0.060141790071208207,
+        "compile_ms": 27.4
+      },
+      "qiskit_o3_free": {
+        "two_q": 123,
+        "one_q": 342,
+        "rz": 309,
+        "depth": 108,
+        "dead_touches": 0,
+        "fidelity": 0.6351084353285024,
+        "compile_ms": 3029.1
+      },
+      "pytket_o2": {
+        "two_q": 431,
+        "one_q": 988,
+        "rz": 1932,
+        "depth": 469,
+        "dead_touches": 0,
+        "fidelity": 0.05764524502045394,
+        "compile_ms": 790.5
+      },
+      "lean_v1": {
+        "two_q": 468,
+        "one_q": 1056,
+        "rz": 2222,
+        "depth": 950,
+        "dead_touches": 0,
+        "fidelity": 0.04682769062183911,
+        "compile_ms": 8.0
+      },
+      "tier1_v2": {
+        "two_q": 338,
+        "one_q": 796,
+        "rz": 1702,
+        "depth": 298,
+        "dead_touches": 0,
+        "fidelity": 0.10679025646993374,
+        "compile_ms": 467.8,
+        "swaps": 86,
+        "stats": {
+          "p2_BRIDGE_ZZ_6CX": 2,
+          "p2_swaps": 86,
+          "p2_FUSED_ZZ_SWAP": 12,
+          "p15_diag_reorders": 2,
+          "p3_SWAP_CX_CANCEL_L": 1,
+          "p3_CX_CANCEL": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": -22.65,
+      "v2_vs_tk_2q_pct": -21.58,
+      "v2_vs_v1_2q_pct": -27.78,
+      "v2_vs_o3free_2q_pct": 174.8,
+      "v2_vs_o3free_fid_ratio": 0.1681,
+      "v2_vs_o3_fid_ratio": 1.7756,
+      "v2_vs_tk_fid_ratio": 1.8525,
+      "v2_vs_v1_fid_ratio": 2.2805
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 3,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          44,
+          45
+        ],
+        [
+          59,
+          60
+        ],
+        [
+          62,
+          63
+        ]
+      ],
+      "orig_gates": 324,
+      "orig_2q": 100,
+      "used_qubits": 29,
+      "qiskit_o3": {
+        "two_q": 501,
+        "one_q": 1079,
+        "rz": 376,
+        "depth": 311,
+        "dead_touches": 0,
+        "fidelity": 0.052771915922077764,
+        "compile_ms": 40.3
+      },
+      "qiskit_o3_free": {
+        "two_q": 165,
+        "one_q": 421,
+        "rz": 323,
+        "depth": 166,
+        "dead_touches": 0,
+        "fidelity": 0.5098450895563028,
+        "compile_ms": 1655.1
+      },
+      "pytket_o2": {
+        "two_q": 565,
+        "one_q": 1252,
+        "rz": 2462,
+        "depth": 665,
+        "dead_touches": 0,
+        "fidelity": 0.03431744742987194,
+        "compile_ms": 773.1
+      },
+      "lean_v1": {
+        "two_q": 564,
+        "one_q": 1244,
+        "rz": 2596,
+        "depth": 1605,
+        "dead_touches": 0,
+        "fidelity": 0.03732999444553298,
+        "compile_ms": 9.1
+      },
+      "tier1_v2": {
+        "two_q": 401,
+        "one_q": 918,
+        "rz": 1944,
+        "depth": 515,
+        "dead_touches": 0,
+        "fidelity": 0.09972027956648621,
+        "compile_ms": 638.2,
+        "swaps": 99,
+        "stats": {
+          "p2_BRIDGE_ZZ_6CX": 3,
+          "p2_swaps": 99,
+          "p2_FUSED_ZZ_SWAP": 4,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "MITM_ABSORB"
+        }
+      },
+      "v2_vs_o3_2q_pct": -19.96,
+      "v2_vs_tk_2q_pct": -29.03,
+      "v2_vs_v1_2q_pct": -28.9,
+      "v2_vs_o3free_2q_pct": 143.03,
+      "v2_vs_o3free_fid_ratio": 0.1956,
+      "v2_vs_o3_fid_ratio": 1.8896,
+      "v2_vs_tk_fid_ratio": 2.9058,
+      "v2_vs_v1_fid_ratio": 2.6713
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 5,
+      "seed_idx": 0,
+      "dead_edges": [
+        [
+          25,
+          26
+        ],
+        [
+          37,
+          52
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          49,
+          50
+        ],
+        [
+          105,
+          106
+        ]
+      ],
+      "orig_gates": 348,
+      "orig_2q": 108,
+      "used_qubits": 31,
+      "qiskit_o3": {
+        "two_q": 529,
+        "one_q": 1145,
+        "rz": 387,
+        "depth": 245,
+        "dead_touches": 0,
+        "fidelity": 0.04304885006276306,
+        "compile_ms": 43.8
+      },
+      "qiskit_o3_free": {
+        "two_q": 170,
+        "one_q": 435,
+        "rz": 336,
+        "depth": 118,
+        "dead_touches": 0,
+        "fidelity": 0.506206999071729,
+        "compile_ms": 172.9
+      },
+      "pytket_o2": {
+        "two_q": 511,
+        "one_q": 1150,
+        "rz": 2254,
+        "depth": 369,
+        "dead_touches": 0,
+        "fidelity": 0.04820265029359781,
+        "compile_ms": 835.9
+      },
+      "lean_v1": {
+        "two_q": 604,
+        "one_q": 1332,
+        "rz": 2780,
+        "depth": 1210,
+        "dead_touches": 0,
+        "fidelity": 0.026321867650043535,
+        "compile_ms": 10.6
+      },
+      "tier1_v2": {
+        "two_q": 428,
+        "one_q": 980,
+        "rz": 2076,
+        "depth": 333,
+        "dead_touches": 0,
+        "fidelity": 0.07715340491825429,
+        "compile_ms": 890.3,
+        "swaps": 114,
+        "stats": {
+          "p2_BRIDGE_ZZ_6CX": 2,
+          "p2_FUSED_ZZ_SWAP": 15,
+          "p2_swaps": 114,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": -19.09,
+      "v2_vs_tk_2q_pct": -16.24,
+      "v2_vs_v1_2q_pct": -29.14,
+      "v2_vs_o3free_2q_pct": 151.76,
+      "v2_vs_o3free_fid_ratio": 0.1524,
+      "v2_vs_o3_fid_ratio": 1.7922,
+      "v2_vs_tk_fid_ratio": 1.6006,
+      "v2_vs_v1_fid_ratio": 2.9312
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 5,
+      "seed_idx": 1,
+      "dead_edges": [
+        [
+          29,
+          36
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          54,
+          61
+        ],
+        [
+          122,
+          123
+        ],
+        [
+          125,
+          126
+        ]
+      ],
+      "orig_gates": 348,
+      "orig_2q": 108,
+      "used_qubits": 31,
+      "qiskit_o3": {
+        "two_q": 532,
+        "one_q": 1145,
+        "rz": 399,
+        "depth": 303,
+        "dead_touches": 0,
+        "fidelity": 0.022091988803656117,
+        "compile_ms": 24.3
+      },
+      "qiskit_o3_free": {
+        "two_q": 150,
+        "one_q": 391,
+        "rz": 321,
+        "depth": 148,
+        "dead_touches": 0,
+        "fidelity": 0.5322812456303617,
+        "compile_ms": 140.1
+      },
+      "pytket_o2": {
+        "two_q": 520,
+        "one_q": 1168,
+        "rz": 2290,
+        "depth": 451,
+        "dead_touches": 0,
+        "fidelity": 0.024178418298005475,
+        "compile_ms": 850.0
+      },
+      "lean_v1": {
+        "two_q": 604,
+        "one_q": 1332,
+        "rz": 2780,
+        "depth": 1139,
+        "dead_touches": 0,
+        "fidelity": 0.010732278867243835,
+        "compile_ms": 9.5
+      },
+      "tier1_v2": {
+        "two_q": 442,
+        "one_q": 1008,
+        "rz": 2132,
+        "depth": 427,
+        "dead_touches": 0,
+        "fidelity": 0.03872707261693249,
+        "compile_ms": 872.4,
+        "swaps": 110,
+        "stats": {
+          "p2_BRIDGE_ZZ_6CX": 2,
+          "p2_FUSED_ZZ_SWAP": 2,
+          "p2_swaps": 110,
+          "p15_diag_reorders": 2,
+          "winning_strategy": "MITM_BALANCED"
+        }
+      },
+      "v2_vs_o3_2q_pct": -16.92,
+      "v2_vs_tk_2q_pct": -15.0,
+      "v2_vs_v1_2q_pct": -26.82,
+      "v2_vs_o3free_2q_pct": 194.67,
+      "v2_vs_o3free_fid_ratio": 0.0728,
+      "v2_vs_o3_fid_ratio": 1.753,
+      "v2_vs_tk_fid_ratio": 1.6017,
+      "v2_vs_v1_fid_ratio": 3.6085
+    },
+    {
+      "backend": "fake_torino",
+      "backend_key": "torino",
+      "native_2q": "cz",
+      "num_qubits": 133,
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 5,
+      "seed_idx": 2,
+      "dead_edges": [
+        [
+          27,
+          28
+        ],
+        [
+          59,
+          60
+        ],
+        [
+          67,
+          68
+        ],
+        [
+          101,
+          102
+        ],
+        [
+          120,
+          121
+        ]
+      ],
+      "orig_gates": 360,
+      "orig_2q": 108,
+      "used_qubits": 33,
+      "qiskit_o3": {
+        "two_q": 499,
+        "one_q": 1095,
+        "rz": 414,
+        "depth": 236,
+        "dead_touches": 0,
+        "fidelity": 0.030183980375364156,
+        "compile_ms": 46.9
+      },
+      "qiskit_o3_free": {
+        "two_q": 147,
+        "one_q": 395,
+        "rz": 332,
+        "depth": 136,
+        "dead_touches": 0,
+        "fidelity": 0.5538275390205157,
+        "compile_ms": 6854.3
+      },
+      "pytket_o2": {
+        "two_q": 509,
+        "one_q": 1154,
+        "rz": 2258,
+        "depth": 510,
+        "dead_touches": 0,
+        "fidelity": 0.02306455735331328,
+        "compile_ms": 659.7
+      },
+      "lean_v1": {
+        "two_q": 604,
+        "one_q": 1340,
+        "rz": 2800,
+        "depth": 1184,
+        "dead_touches": 0,
+        "fidelity": 0.012690710411461865,
+        "compile_ms": 8.9
+      },
+      "tier1_v2": {
+        "two_q": 423,
+        "one_q": 978,
+        "rz": 2076,
+        "depth": 420,
+        "dead_touches": 0,
+        "fidelity": 0.052595522120240816,
+        "compile_ms": 654.3,
+        "swaps": 113,
+        "stats": {
+          "p2_BRIDGE_ZZ_6CX": 2,
+          "p2_FUSED_ZZ_SWAP": 14,
+          "p2_swaps": 113,
+          "p15_diag_reorders": 2,
+          "p3_SWAP_CX_CANCEL_L": 1,
+          "p3_CX_CANCEL": 1,
+          "winning_strategy": "SABRE_DECAY"
+        }
+      },
+      "v2_vs_o3_2q_pct": -15.23,
+      "v2_vs_tk_2q_pct": -16.9,
+      "v2_vs_v1_2q_pct": -29.97,
+      "v2_vs_o3free_2q_pct": 187.76,
+      "v2_vs_o3free_fid_ratio": 0.095,
+      "v2_vs_o3_fid_ratio": 1.7425,
+      "v2_vs_tk_fid_ratio": 2.2804,
+      "v2_vs_v1_fid_ratio": 4.1444
+    }
+  ],
+  "lean_certs": [
+    {
+      "cert_tag": "C00_sher_QAOA_1d_s0",
+      "backend": "fake_sherbrooke",
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 1,
+      "seed_idx": 0,
+      "orig_gates": 218,
+      "final_gates": 291,
+      "swaps": 23,
+      "winning_strategy": "MITM_ABSORB",
+      "lean_verified": true,
+      "lean_ms": 4899.8,
+      "axioms": [
+        "'QuantumJIT.Tier1Cert_C00_sher_QAOA_1d_s0.resynth_equiv_perm' depends on axioms: [propext, Quot.sound]",
+        "'QuantumJIT.Tier1Cert_C00_sher_QAOA_1d_s0.resynth_hardware_valid' depends on axioms: [propext]"
+      ],
+      "error": ""
+    },
+    {
+      "cert_tag": "C01_sher_QAOA_5d_s0",
+      "backend": "fake_sherbrooke",
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 5,
+      "seed_idx": 0,
+      "orig_gates": 245,
+      "final_gates": 612,
+      "swaps": 127,
+      "winning_strategy": "SABRE_DECAY",
+      "lean_verified": true,
+      "lean_ms": 29138.8,
+      "axioms": [
+        "'QuantumJIT.Tier1Cert_C01_sher_QAOA_5d_s0.resynth_equiv_perm' depends on axioms: [propext, Quot.sound]",
+        "'QuantumJIT.Tier1Cert_C01_sher_QAOA_5d_s0.resynth_hardware_valid' depends on axioms: [propext]"
+      ],
+      "error": ""
+    },
+    {
+      "cert_tag": "C02_sher_Clif_1d_s0",
+      "backend": "fake_sherbrooke",
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 1,
+      "seed_idx": 0,
+      "orig_gates": 101,
+      "final_gates": 102,
+      "swaps": 14,
+      "winning_strategy": "SABRE_DECAY",
+      "lean_verified": true,
+      "lean_ms": 1867.9,
+      "axioms": [
+        "'QuantumJIT.Tier1Cert_C02_sher_Clif_1d_s0.resynth_equiv_perm' depends on axioms: [propext, Quot.sound]",
+        "'QuantumJIT.Tier1Cert_C02_sher_Clif_1d_s0.resynth_hardware_valid' depends on axioms: [propext]"
+      ],
+      "error": ""
+    },
+    {
+      "cert_tag": "C03_sher_Clif_5d_s0",
+      "backend": "fake_sherbrooke",
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 5,
+      "seed_idx": 0,
+      "orig_gates": 121,
+      "final_gates": 228,
+      "swaps": 54,
+      "winning_strategy": "MITM_ABSORB",
+      "lean_verified": true,
+      "lean_ms": 4910.6,
+      "axioms": [
+        "'QuantumJIT.Tier1Cert_C03_sher_Clif_5d_s0.resynth_equiv_perm' depends on axioms: [propext, Quot.sound]",
+        "'QuantumJIT.Tier1Cert_C03_sher_Clif_5d_s0.resynth_hardware_valid' depends on axioms: [propext]"
+      ],
+      "error": ""
+    },
+    {
+      "cert_tag": "C04_sher_GHZ__1d_s0",
+      "backend": "fake_sherbrooke",
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 1,
+      "seed_idx": 0,
+      "orig_gates": 44,
+      "final_gates": 48,
+      "swaps": 1,
+      "winning_strategy": "MITM_ABSORB",
+      "lean_verified": true,
+      "lean_ms": 681.7,
+      "axioms": [
+        "'QuantumJIT.Tier1Cert_C04_sher_GHZ__1d_s0.resynth_equiv_perm' depends on axioms: [propext, Quot.sound]",
+        "'QuantumJIT.Tier1Cert_C04_sher_GHZ__1d_s0.resynth_hardware_valid' depends on axioms: [propext]"
+      ],
+      "error": ""
+    },
+    {
+      "cert_tag": "C05_sher_GHZ__5d_s0",
+      "backend": "fake_sherbrooke",
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 5,
+      "seed_idx": 0,
+      "orig_gates": 54,
+      "final_gates": 114,
+      "swaps": 20,
+      "winning_strategy": "MITM_ABSORB",
+      "lean_verified": true,
+      "lean_ms": 2225.5,
+      "axioms": [
+        "'QuantumJIT.Tier1Cert_C05_sher_GHZ__5d_s0.resynth_equiv_perm' depends on axioms: [propext, Quot.sound]",
+        "'QuantumJIT.Tier1Cert_C05_sher_GHZ__5d_s0.resynth_hardware_valid' depends on axioms: [propext]"
+      ],
+      "error": ""
+    },
+    {
+      "cert_tag": "C06_sher_Trot_1d_s0",
+      "backend": "fake_sherbrooke",
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 1,
+      "seed_idx": 0,
+      "orig_gates": 294,
+      "final_gates": 371,
+      "swaps": 23,
+      "winning_strategy": "SABRE_DECAY",
+      "lean_verified": true,
+      "lean_ms": 14801.7,
+      "axioms": [
+        "'QuantumJIT.Tier1Cert_C06_sher_Trot_1d_s0.resynth_equiv_perm' depends on axioms: [propext, Quot.sound]",
+        "'QuantumJIT.Tier1Cert_C06_sher_Trot_1d_s0.resynth_hardware_valid' depends on axioms: [propext]"
+      ],
+      "error": ""
+    },
+    {
+      "cert_tag": "C07_sher_Trot_5d_s0",
+      "backend": "fake_sherbrooke",
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 5,
+      "seed_idx": 0,
+      "orig_gates": 360,
+      "final_gates": 682,
+      "swaps": 110,
+      "winning_strategy": "SABRE_DECAY",
+      "lean_verified": true,
+      "lean_ms": 19960.3,
+      "axioms": [
+        "'QuantumJIT.Tier1Cert_C07_sher_Trot_5d_s0.resynth_equiv_perm' depends on axioms: [propext, Quot.sound]",
+        "'QuantumJIT.Tier1Cert_C07_sher_Trot_5d_s0.resynth_hardware_valid' depends on axioms: [propext]"
+      ],
+      "error": ""
+    },
+    {
+      "cert_tag": "C08_tori_QAOA_1d_s0",
+      "backend": "fake_torino",
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 1,
+      "seed_idx": 0,
+      "orig_gates": 215,
+      "final_gates": 289,
+      "swaps": 22,
+      "winning_strategy": "MITM_ABSORB",
+      "lean_verified": true,
+      "lean_ms": 4767.2,
+      "axioms": [
+        "'QuantumJIT.Tier1Cert_C08_tori_QAOA_1d_s0.resynth_equiv_perm' depends on axioms: [propext, Quot.sound]",
+        "'QuantumJIT.Tier1Cert_C08_tori_QAOA_1d_s0.resynth_hardware_valid' depends on axioms: [propext]"
+      ],
+      "error": ""
+    },
+    {
+      "cert_tag": "C09_tori_QAOA_5d_s0",
+      "backend": "fake_torino",
+      "active_qubits": 100,
+      "family": "QAOA_MaxCut_2Layer",
+      "k_dead": 5,
+      "seed_idx": 0,
+      "orig_gates": 266,
+      "final_gates": 562,
+      "swaps": 98,
+      "winning_strategy": "MITM_ABSORB",
+      "lean_verified": true,
+      "lean_ms": 12484.5,
+      "axioms": [
+        "'QuantumJIT.Tier1Cert_C09_tori_QAOA_5d_s0.resynth_equiv_perm' depends on axioms: [propext, Quot.sound]",
+        "'QuantumJIT.Tier1Cert_C09_tori_QAOA_5d_s0.resynth_hardware_valid' depends on axioms: [propext]"
+      ],
+      "error": ""
+    },
+    {
+      "cert_tag": "C10_tori_Clif_1d_s0",
+      "backend": "fake_torino",
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 1,
+      "seed_idx": 0,
+      "orig_gates": 101,
+      "final_gates": 99,
+      "swaps": 13,
+      "winning_strategy": "SABRE_DECAY",
+      "lean_verified": true,
+      "lean_ms": 2328.1,
+      "axioms": [
+        "'QuantumJIT.Tier1Cert_C10_tori_Clif_1d_s0.resynth_equiv_perm' depends on axioms: [propext, Quot.sound]",
+        "'QuantumJIT.Tier1Cert_C10_tori_Clif_1d_s0.resynth_hardware_valid' depends on axioms: [propext]"
+      ],
+      "error": ""
+    },
+    {
+      "cert_tag": "C11_tori_Clif_5d_s0",
+      "backend": "fake_torino",
+      "active_qubits": 100,
+      "family": "Clifford_T_PhaseGadget",
+      "k_dead": 5,
+      "seed_idx": 0,
+      "orig_gates": 121,
+      "final_gates": 225,
+      "swaps": 52,
+      "winning_strategy": "MITM_ABSORB",
+      "lean_verified": true,
+      "lean_ms": 4346.8,
+      "axioms": [
+        "'QuantumJIT.Tier1Cert_C11_tori_Clif_5d_s0.resynth_equiv_perm' depends on axioms: [propext, Quot.sound]",
+        "'QuantumJIT.Tier1Cert_C11_tori_Clif_5d_s0.resynth_hardware_valid' depends on axioms: [propext]"
+      ],
+      "error": ""
+    },
+    {
+      "cert_tag": "C12_tori_GHZ__1d_s0",
+      "backend": "fake_torino",
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 1,
+      "seed_idx": 0,
+      "orig_gates": 44,
+      "final_gates": 48,
+      "swaps": 0,
+      "winning_strategy": "MITM_ABSORB",
+      "lean_verified": true,
+      "lean_ms": 531.6,
+      "axioms": [
+        "'QuantumJIT.Tier1Cert_C12_tori_GHZ__1d_s0.resynth_equiv_perm' depends on axioms: [propext, Quot.sound]",
+        "'QuantumJIT.Tier1Cert_C12_tori_GHZ__1d_s0.resynth_hardware_valid' depends on axioms: [propext]"
+      ],
+      "error": ""
+    },
+    {
+      "cert_tag": "C13_tori_GHZ__5d_s0",
+      "backend": "fake_torino",
+      "active_qubits": 100,
+      "family": "GHZ_Entangling_Ladder",
+      "k_dead": 5,
+      "seed_idx": 0,
+      "orig_gates": 54,
+      "final_gates": 158,
+      "swaps": 36,
+      "winning_strategy": "MITM_ABSORB",
+      "lean_verified": true,
+      "lean_ms": 2638.3,
+      "axioms": [
+        "'QuantumJIT.Tier1Cert_C13_tori_GHZ__5d_s0.resynth_equiv_perm' depends on axioms: [propext, Quot.sound]",
+        "'QuantumJIT.Tier1Cert_C13_tori_GHZ__5d_s0.resynth_hardware_valid' depends on axioms: [propext]"
+      ],
+      "error": ""
+    },
+    {
+      "cert_tag": "C14_tori_Trot_1d_s0",
+      "backend": "fake_torino",
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 1,
+      "seed_idx": 0,
+      "orig_gates": 306,
+      "final_gates": 377,
+      "swaps": 25,
+      "winning_strategy": "SABRE_DECAY",
+      "lean_verified": true,
+      "lean_ms": 12376.9,
+      "axioms": [
+        "'QuantumJIT.Tier1Cert_C14_tori_Trot_1d_s0.resynth_equiv_perm' depends on axioms: [propext, Quot.sound]",
+        "'QuantumJIT.Tier1Cert_C14_tori_Trot_1d_s0.resynth_hardware_valid' depends on axioms: [propext]"
+      ],
+      "error": ""
+    },
+    {
+      "cert_tag": "C15_tori_Trot_5d_s0",
+      "backend": "fake_torino",
+      "active_qubits": 100,
+      "family": "Trotter_Ising_Chain",
+      "k_dead": 5,
+      "seed_idx": 0,
+      "orig_gates": 348,
+      "final_gates": 668,
+      "swaps": 114,
+      "winning_strategy": "SABRE_DECAY",
+      "lean_verified": true,
+      "lean_ms": 14213.3,
+      "axioms": [
+        "'QuantumJIT.Tier1Cert_C15_tori_Trot_5d_s0.resynth_equiv_perm' depends on axioms: [propext, Quot.sound]",
+        "'QuantumJIT.Tier1Cert_C15_tori_Trot_5d_s0.resynth_hardware_valid' depends on axioms: [propext]"
+      ],
+      "error": ""
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+lean/.lake/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+.DS_Store

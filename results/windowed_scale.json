@@ -1,0 +1,57 @@
+{
+  "description": "W independent 5->4-gate window certificates, each lifted with CircuitEquiv.context; sequential vs parallel wall time. No large circuit is built.",
+  "n_qubits": 1024,
+  "workers": 8,
+  "results": [
+    {
+      "n_qubits": 1024,
+      "rewrite_windows": 1,
+      "workers": 8,
+      "passed_windows": 1,
+      "sequential_wall_ms": 272.98,
+      "parallel_wall_ms": 269.22,
+      "median_single_window_ms_sequential": 272.3,
+      "speedup_x": 1.01
+    },
+    {
+      "n_qubits": 1024,
+      "rewrite_windows": 4,
+      "workers": 8,
+      "passed_windows": 4,
+      "sequential_wall_ms": 1105.22,
+      "parallel_wall_ms": 329.81,
+      "median_single_window_ms_sequential": 278.19,
+      "speedup_x": 3.35
+    },
+    {
+      "n_qubits": 1024,
+      "rewrite_windows": 8,
+      "workers": 8,
+      "passed_windows": 8,
+      "sequential_wall_ms": 2231.45,
+      "parallel_wall_ms": 528.69,
+      "median_single_window_ms_sequential": 276.42,
+      "speedup_x": 4.22
+    },
+    {
+      "n_qubits": 1024,
+      "rewrite_windows": 16,
+      "workers": 8,
+      "passed_windows": 16,
+      "sequential_wall_ms": 4769.72,
+      "parallel_wall_ms": 972.01,
+      "median_single_window_ms_sequential": 298.81,
+      "speedup_x": 4.91
+    },
+    {
+      "n_qubits": 1024,
+      "rewrite_windows": 32,
+      "workers": 8,
+      "passed_windows": 32,
+      "sequential_wall_ms": 9442.73,
+      "parallel_wall_ms": 1954.21,
+      "median_single_window_ms_sequential": 292.18,
+      "speedup_x": 4.83
+    }
+  ]
+}

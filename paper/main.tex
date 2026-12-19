@@ -1,0 +1,344 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{placeins}
+
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.7}
+\renewcommand{\dblfloatpagefraction}{0.65}
+\hypersetup{
+  pdftitle={Verifying Quantum Circuit Rewrites in Lean 4},
+  pdfauthor={Jacob Sussman},
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=cyan!50!black
+}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{\textbf{Verifying Quantum Circuit Rewrites in Lean~4}\\[3pt]
+\large Translation validation for dead-coupler routing, with experiments on IBM Heron hardware}
+
+\author{Jacob Sussman\\
+\small December 19, 2026 \quad$\cdot$\quad Companion repository: \href{https://github.com/jacobalansussman/lean-quantum-jit}{\code{lean-quantum-jit}}}
+
+\date{}
+
+\begin{document}
+\maketitle
+\raggedbottom
+
+\begin{abstract}
+A quantum compiler can preserve the ideal action of a circuit while changing how faults propagate. In quantum error correction, two circuits that measure the same stabilizer can spread a single ancilla fault to different data qubits. We study both properties in \code{lean-quantum-jit}, a Lean~4 framework for verifying quantum circuit rewrites.
+
+Lean checks that a routed circuit respects the coupling map and preserves output amplitudes for every input up to a declared qubit permutation. All 16 sampled routes on 127- and 133-qubit registers passed, with a median check time of 7.9\,s. The proofs cover the symbolic circuit before native gate decomposition.
+
+Across 72 synthetic instances with fixed placement, our permutation-tracking router used 7.4\% fewer native two-qubit gates on average than Qiskit~\code{O3} at 15.4\% greater depth. Letting Qiskit choose the placement cut its mean count from 230.7 to 94.5. In separate 36- and 50-wire mirror experiments on IBM Heron~r2, free-layout Qiskit returned all zeros more often than pinned Qiskit or our layout-preserving bridge router.
+
+For individual stabilizer checks, we prove bounds on the residual data error from a single ancilla fault. In a separate surface-code simulation at $d=6$ and $p=10^{-3}$, changing only the CNOT order in two merged checks increased observed logical failures from 44 to 93 in 800,000 shots per schedule.
+\end{abstract}
+
+\section{Introduction}
+Quantum compilation requires reasoning about both the computation a circuit performs and its response to physical faults. These properties can diverge even when a compiler changes only the order of a few gates. In quantum error correction (QEC), an ancilla interacts with several data qubits to measure a stabilizer. A fault partway through that sequence can propagate through the remaining gates. Reordering the gates changes which data qubits the fault can reach, even if the circuit measures exactly the same stabilizer.
+
+We study two ways to adapt a circuit to a hardware defect. To work around a disabled data qubit, we merge neighboring stabilizer checks and examine how gate order affects fault propagation. To bypass a disabled coupler, we move the interacting qubits and verify that later gates still act on the intended states.
+
+Consider routing on a 127-qubit Eagle coupling map. A $ZZ$ rotation and a CNOT act on logical qubits 19 and 20. With their direct coupler disabled, our router moves each qubit five hops and performs the rotation on wires 2 and 3. Leaving the pair there saves ten SWAPs. The CNOT must now run from wire~2 to wire~3.
+
+Suppose the router targets wire~1 by mistake. Wire~2 connects to both 1 and 3, so a connectivity check accepts either choice. An ideal round trip also misses the error because $V^\dagger V=I$ for either compiled unitary $V$.
+
+We use \emph{translation validation}~\cite{pnueli1998translation,necula2000translation} to check the forward computation. Our Python router builds a proof from local gate identities. The Lean~4 kernel~\cite{moura2021lean4} checks equivalence up to the output permutation and verifies each two-qubit interaction against the coupling map. For QEC, we separately track Pauli faults through individual checks in Lean and simulate repeated rounds of syndrome extraction to estimate logical failure rates.
+
+We make four contributions.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \textbf{Proof library (\S\ref{sec:lean}).} We formalize gate semantics, output permutations, and routing costs, and verify a 143-edge Eagle coupling table.
+\item \textbf{Verification cost (\S\ref{sec:pipeline}).} We time whole-route checks and measure the effects of register width, parallelism, and server reuse on local checks.
+\item \textbf{Routing and execution (\S\ref{sec:routing}--\S\ref{sec:hardware}).} We compare five compiler configurations on two snapshots and publish the circuits, layouts, and shot histograms from two IBM Heron~r2 jobs.
+\item \textbf{Optimization and QEC (\S\ref{sec:zx}--\S\ref{sec:qec}).} We benchmark a certified peephole pass against PyZX and study how gate order affects fault propagation in surface and bicycle codes.
+\end{enumerate}
+
+\section{Related Work}
+\paragraph{Verified compilation.} VOQC~\cite{hietala2021voqc} verifies circuit mapping and optimization passes in Coq, including optimizations adapted from Nam et al.~\cite{nam2018automated}. QWIRE~\cite{paykin2017qwire} embeds a quantum circuit language in Coq. CertiQ~\cite{shi2019certiq} and Giallar~\cite{tao2022giallar} target Qiskit compiler passes, and Quartz~\cite{xu2022quartz} generates rewrite rules for superoptimization. Our approach places the proof obligation on each proposed rewrite. A successful check establishes a property of the supplied circuit pair but gives no guarantee that the router will find a valid route on another input.
+
+\paragraph{Equivalence checking and routing.} Decision diagrams~\cite{burgholzer2021qcec} and ZX-calculus simplification~\cite{kissinger2020pyzx,duncan2020graph,kissinger2020tcount} can establish circuit equivalence without a compiler trace. Our validator uses a trace to construct a proof that a reader can replay in Lean. Tracking permutations is standard in SWAP-based routers such as SABRE~\cite{li2019sabre}. We compare with Qiskit and pytket~\cite{sivarajah2020tket} and report the effect of giving Qiskit a choice of starting layout.
+
+\paragraph{Error correction.} Our experiments draw on hook-error orientation for rotated surface codes~\cite{tomita2014low}, super-stabilizer methods for fabrication defects~\cite{auger2017fault,strikis2023quantum}, and the Gross and Two-Gross bivariate bicycle codes~\cite{bravyi2024high}. We simulate both code families in Stim~\cite{gidney2021stim}. We use PyMatching~\cite{higgott} for the surface code and belief propagation with ordered statistics decoding (BP+OSD)~\cite{roffe2020decoding,panteleev2021degenerate} for the bicycle codes.
+
+\section{The Lean~4 Verification Library}
+\label{sec:lean}
+\paragraph{Exact Clifford+$T$ amplitudes.} We represent amplitudes in the dyadic cyclotomic ring $\mathbb{Z}[\omega,\tfrac12]$, where $\omega=e^{i\pi/4}$ and $1/\sqrt{2}=(\omega-\omega^3)/2$. Each amplitude stores four integer coefficients and a power-of-two denominator. The relation \code{Amp.equiv} compares these representations by cross-multiplication. A state maps each $n$-bit assignment to an amplitude. Gates transform states, and \code{CircuitEquiv} requires pointwise equality of output amplitudes for every input, including agreement on global phase. The local rewrite lemmas apply at arbitrary register widths. We do not separately prove unitarity.
+
+\paragraph{Symbolic rotations.} In a \code{PhaseModel}, $R_Z(a)$ has diagonal entries $(f(-a),f(a))$. The model supplies algebraic laws including $f(a+b)=f(a)f(b)$ and $f(-a)f(a)=1$. The rewrite theorems hold for any model satisfying the stated hypotheses. We construct one instance, \code{PhaseModel.cliffordT}, which maps integers $k$ to the eight phases $\omega^k$. A concrete real-angle model with $f(a)=e^{ia/2}$ and a proof relating it to floating-point gate parameters remain open.
+
+\paragraph{Permutation-tracking equivalence.} A router may leave logical qubits at new physical locations. Given a phase model $M$ and a bijection $\sigma$ with proofs of both inverse laws, \code{PCircuitEquivPerm} requires
+\[
+  \operatorname{eval}_M(c_2,\psi)
+    = P_\sigma\bigl(\operatorname{eval}_M(c_1,\psi)\bigr)
+    \quad\text{for every }\psi,
+\]
+where $P_\sigma$ relabels the outputs of the original circuit. In \code{DemoPermuted127}, the proof tracks the move from $(19,20)$ onto $(2,3)$ and every subsequent swap, giving the caller a machine-checked map for locating each logical output.
+
+For a CNOT on a path of $k\ge 2$ edges, a linear bridge restores the intermediate wires. One-way and meet-in-the-middle SWAP chains leave the layout permuted. The exact gate counts in Table~\ref{tab:counts} describe these constructions without establishing optimality. We measure depth separately in Python.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{CNOT counts on a path of $k\ge 2$ edges. The \code{GateCounts} module proves the last three formulas. Adjacent wires need one CNOT.}
+\label{tab:counts}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Construction & CNOTs & Output layout \\
+\midrule
+SWAP there, CX, SWAP back & $6k-5$ & preserved \\
+Linear bridge & $4k-4$ & preserved \\
+One-way SWAP chain + CX & $3k-2$ & permuted \\
+Meet-in-the-middle + CX & $3k-2$ & permuted \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A two-hop bridge identity.} Let $C_{uv}$ denote a CNOT from $u$ to $v$. In execution order, $C_{bc}\,C_{ab}\,C_{bc}\,C_{ab}$ maps $(a,b,c)$ to $(a,b,c\oplus a)$ on basis states. The first three gates update $c$ and the fourth restores $b$, whatever its initial value. If another $C_{ab}$ follows, the adjacent pair cancels. The three-gate prefix is itself an involution. Placing $R_Z$ on $c$ between two copies of that prefix implements a two-hop $ZZ$ phase gadget with six CNOTs. Lean proves both rewrites for arbitrary input states.
+
+\paragraph{Coupling maps.} A packed table supports fast adjacency checks. The theorem \code{hardwareValidFast\_\allowbreak{}sound} transfers a successful check to an explicit edge list if every positive lookup denotes a listed edge. For the Eagle demo, \code{EagleTableSound} proves this condition for all $127^2$ ordered pairs and checks both orientations of all 143 edges. Python compares the list with the 144-edge \code{FakeSherbrooke} map minus $(19,20)$. Benchmark instances trust Python to supply the correct table. Adjacency is undirected and excludes timing and calibration quality.
+
+\paragraph{Axiom audit.} The 20 modules contain 11,743 lines of Lean~4.20.0 and use no Mathlib. Of 998 non-internal theorems audited by \code{AxiomSweep.lean}, 567 use no axioms and the rest use only standard Lean axioms (Table~\ref{tab:axioms}). None depend on project-defined axioms, \code{sorryAx}, or \code{Lean.ofReduceBool} (\code{native\_decide}).
+
+\begin{table}[t]
+\centering\small
+\caption{Transitive axiom dependencies of the 998 non-internal library theorems.}
+\label{tab:axioms}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Axiom footprint & Theorems \\
+\midrule
+None & 567 \\
+\code{propext} and/or \code{Quot.sound} only & 407 \\
+Both plus \code{Classical.choice} & 24 \\
+Other (\code{sorryAx}, \code{ofReduceBool}, custom) & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Checking Certificates}
+\label{sec:pipeline}
+For each sampled route, Python writes the two circuits, output permutation, packed coupling table, and proof trace to a Lean file. The harness requires a clean exit, no diagnostics, and exactly two axiom reports, one for equivalence and one for adjacency. Both must use only the standard axioms in Table~\ref{tab:axioms}. We trust the Lean kernel, the semantic definitions, and the harness that encodes the problem. A proof about the wrong map would give no assurance about the device.
+
+Our sample covers both devices and all four families in Section~\ref{sec:routing} at seed~0 with one or five disabled couplers. Lean verified all 16 \code{v2} certificates (44--360 input gates and 48--682 routed gates). With four checks in parallel on an eight-core Apple~M1, the median check took 7.9\,s and the slowest took 52.6\,s. Translation to native gates and single-qubit optimization happen afterwards in Qiskit, outside the proof.
+
+\paragraph{Register width and parallelism.} We kept a ten-gate input on six active wires fixed while varying the enclosing register from 10 to 1,024 qubits. Median check times ranged from 122 to 149\,ms over five fresh Lean processes per width. This experiment varies only register size. In a separate throughput test, 32 independent rewrites from five gates to four took 9.44\,s sequentially and 1.95\,s with eight workers ($4.8\times$ speedup). Each proof used \code{CircuitEquiv.context} to lift a local identity to an arbitrary surrounding circuit.
+
+\paragraph{Persistent Lean server.} Across ten small cases, including two invalid certificates, a warm \code{lean --server} process reduced median latency from 127 to 55\,ms. We found a failure mode in our language server client. Both sides can issue JSON-RPC requests with the same numeric ID. A client that matches only the ID can mistake a server request for the response to \code{waitForDiagnostics} and accept an invalid file before elaboration finishes. The client now distinguishes responses by the absence of a \code{method} field, acknowledges server requests, and enforces a timeout.
+
+In a separate test on 80 template-generated 127-qubit files, the client accepted all 20 valid controls and rejected all 60 malformed files. The six defect classes were reversed bridge direction, a missing CNOT, a phase/Hadamard mismatch, invalid commutation, a forbidden coupler, and a proof placeholder. The routing and peephole certificates use fresh command-line checks.
+
+\section{Routing Benchmarks}
+\label{sec:routing}
+\paragraph{Design.} The 72 synthetic cases use 25--55 inputs on two device snapshots, \code{FakeSherbrooke} (127 qubits, ECR) and \code{FakeTorino} (133 qubits, CZ). For each device and family we used three seeds and disabled one, three, or five edges. We tested arbitrary-angle phase gadgets, two QAOA-style cost layers with a mixer between them, an Ising-inspired Trotter workload, and a GHZ-style CNOT ladder.
+
+We removed the disabled edges from the target graph and lowered every output to the same device basis (parameterized $R_Z$, SX, X, and ECR or CZ). We report native two-qubit gate count, Qiskit circuit depth including virtual $R_Z$ gates, and a score $\prod_g(1-\epsilon_g)$ using snapshot two-qubit errors and SX errors for both SX and X. This product summarizes the gate list. It omits idle decoherence, crosstalk, and readout error, which limits its use as a fidelity estimate.
+
+\paragraph{Compilers.} The bridge router (\code{v1}) restores intermediate qubits after each detour. The permutation-tracking router (\code{v2}) can move states from either end of a path and cancel adjacent gates. Both start from the supplied placement. We ran Qiskit~\code{O3} with an identity \code{initial\_layout} (\emph{pinned}) and on a compact input with unconstrained placement (\emph{free}). The pinned pytket pipeline applies peephole optimization, routing, synthesis, and rebasing before native translation in Qiskit. Pinning fixes only the starting assignment. Optimization and lowering still differ.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Means over 72 synthetic instances. W/T/L counts cases where \code{v2} used fewer, the same number of, or more two-qubit gates than the baseline.}
+\label{tab:routing}
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+Compiler & 2Q & Depth & Score & \code{v2} W/T/L \\
+\midrule
+Qiskit \code{O3}, free & 94.5 & 92.8 & 0.557 & 15/0/57 \\
+Qiskit \code{O3}, pinned & 230.7 & 183.2 & 0.262 & 44/6/22 \\
+pytket, pinned & 236.1 & 232.9 & 0.258 & 50/4/18 \\
+\code{v1}, bridges & 366.4 & 698.7 & 0.131 & 72/0/0 \\
+\code{v2}, permutations & 213.6 & 211.5 & 0.281 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig_routing.pdf}
+  \caption{Mean native two-qubit count over 18 instances per family. With placement pinned, \code{v2} uses fewer gates than Qiskit and pytket on Trotter and GHZ circuits. Free-layout Qiskit has the lowest mean in every family except GHZ, where \code{v2} leads.}
+  \label{fig:routing}
+\end{figure*}
+
+\paragraph{Results.} At fixed placement, \code{v2} reduced mean native two-qubit count by 41.7\% relative to \code{v1}, 9.5\% relative to pytket, and 7.4\% relative to Qiskit~\code{O3} (Table~\ref{tab:routing}). Its mean depth was 211.5, below pytket's 232.9 and 15.4\% above pinned Qiskit's 183.2. Against pinned Qiskit, \code{v2} used fewer two-qubit gates on 44 instances, tied on six, and used more on 22.
+
+The savings came from Trotter ($-16.3\%$) and GHZ ($-11.2\%$) circuits. In some GHZ cases the generator appends a CNOT that cancels against the router's own bridge, which favors \code{v2}. Counts rose for QAOA ($+0.6\%$) and phase gadgets ($+2.1\%$). Free placement on compact inputs cut Qiskit's mean gate count from 230.7 to 94.5 and depth from 183.2 to 92.8 (Table~\ref{tab:routing}, Figure~\ref{fig:routing}). This change in two-qubit count exceeded the differences among the pinned pipelines.
+
+\section{Mirrors on IBM Heron}
+\label{sec:hardware}
+Does a lower two-qubit count predict how often a circuit returns to its initial state? We compared the layout-preserving bridge router (\code{v1}) with pinned and free-layout Qiskit~\code{O3} on IBM's 156-qubit Heron~r2 processor \code{ibm\_fez}~\cite{ibmfez}. These jobs did not exercise the permutation-tracking router (\code{v2}).
+
+\paragraph{Protocol.} We ran one three-circuit \code{SamplerV2} job per width with 4,096 shots per arm. Breadth-first search from qubit~0 selected connected registers of 36 and 50 wires. Within each register we excluded edges in descending order of calibrated CZ error, skipping any removal that would disconnect the register. We excluded two edges at 36 wires and three at 50. These software exclusions reflect calibration snapshots. We did not measure drift over time.
+
+Each payload puts 16 wires into superposition with Hadamards. It applies $ZZ$ phase gadgets on allowed, excluded, and two-hop pairs, rotations on CNOT controls, and Hadamard-conjugated CNOTs. The payloads touch 30 and 36 inputs, respectively. Lean verified the symbolic forward bridge rewrite and packed-table adjacency. Each $k$-hop $ZZ$ bridge uses $4k-2$ CNOTs and one $R_Z$. The proof excludes floating-point conversion, native lowering, inversion, measurement, and both Qiskit baselines.
+
+For each native forward circuit $V$, we inserted a barrier and appended its physical inverse $V^\dagger$, compiling the inverse with identity placement and routing disabled. This undoes the forward permutation in the ideal circuit. We measured each logical input at its initial physical location, including idle inputs and excluding extra routing workspace. The pinned arms shared a readout set. Free-layout Qiskit overlapped with that set on 3 of 36 and 8 of 50 wires. It touched four extra unmeasured wires at 36 wires. Both pinned arms touched nine extra wires at 50. Mirrors can cancel coherent errors~\cite{proctor}. Their return rates describe these round trips, leaving forward equivalence to a separate check.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Mirrors on \code{ibm\_fez} (4,096 shots per arm). Hits count all-zero outcomes. Marginal 95\% Wilson intervals capture binomial shot uncertainty. Depth includes virtual rotations and final measurements.}
+\label{tab:hardware}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Wires & Arm & CZ & Depth & Hits & Return \% [95\% CI] \\
+\midrule
+36 & Bridge (\code{v1}) & 316 & 809 & 0 & 0 [0, 0.094] \\
+ & Qiskit \code{O3}, pinned & 336 & 343 & 24 & 0.586 [0.394, 0.870] \\
+ & Qiskit \code{O3}, free & 226 & 449 & 65 & 1.587 [1.247, 2.017] \\
+\midrule
+50 & Bridge (\code{v1}) & 528 & 1277 & 0 & 0 [0, 0.094] \\
+ & Qiskit \code{O3}, pinned & 442 & 526 & 1 & 0.024 [0.004, 0.138] \\
+ & Qiskit \code{O3}, free & 250 & 324 & 39 & 0.952 [0.697, 1.299] \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Neither CZ count nor depth alone ranked the three 36-wire arms by observed return rate. Depth counts virtual $R_Z$ gates and gives no direct measure of pulse duration. The gate-error product also differed substantially from the observed return fraction (0.523 vs.\ 0.0159 for free-layout Qiskit at 36 wires). With one job per width, we cannot isolate the contributions of duration, coupler use, readout selection, and other sources of noise.
+
+\section{Peephole Optimization}
+\label{sec:zx}
+We paired a Python Clifford+$T$ optimizer with a Lean~4 checker that verifies a sequence of edits by reflection. The optimizer cancels adjacent gates, commutes gates on disjoint wires, and merges CX--phase--CX gadgets. The checker's soundness theorem lifts a successful check to whole-circuit \code{CircuitEquiv}. Lean verified all 13 structured circuits (50--200 wires, 126--538 input gates). The median check took 2.0\,s and the longest took 8.7\,s, excluding the one-time build of the shared checker.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Peephole optimization on 13 structured circuits (1,803 input two-qubit gates and 1,053 input $T$ gates). Each row compares totals on the same subset of circuits. The 120\,s per-circuit limit applies to the last two PyZX pipelines.}
+\label{tab:zx}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{PyZX} & \multicolumn{2}{c}{Ours (certified)} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+PyZX pipeline & Completed & 2Q & $T$ & 2Q & $T$ \\
+\midrule
+\code{basic\_optimization} & 13/13 & 1392 & 539 & 667 & 261 \\
+\code{full\_reduce} + extract & 13/13 & 996 & 261 & 667 & 261 \\
+\code{full\_optimize} & 9/13 & 402 & 106 & 406 & 106 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Our pass matched the $T$-count of PyZX \code{full\_reduce} with extraction on each of the 13 circuits and used 667 two-qubit gates in total, compared with 996 for PyZX. On the nine circuits that \code{full\_optimize} completed, both passes produced 106 $T$ gates in total. PyZX used four fewer two-qubit gates (Table~\ref{tab:zx}).
+
+We also tested ten random circuits from PyZX's \code{CNOT\_\allowbreak{}HAD\_\allowbreak{}PHASE\_\allowbreak{}circuit} generator. Our pass removed 12.7\% of the $T$ gates (821 to 717), compared with 30.7\% for PyZX \code{basic\_optimization} (821 to 569). We generated no Lean certificates for this sweep. PyZX checked our output against the input on the 20-wire instances. At 50 wires we compared counts only.
+
+\section{Fault Propagation in QEC}
+\label{sec:qec}
+Two CNOT orders can measure the same stabilizer yet spread an ancilla fault to different data qubits. We examine that distinction at two scales. Lean bounds the residual error in one check. Stim estimates how often a decoder fails after several rounds of syndrome extraction.
+
+\subsection{Single-check proofs in Lean}
+The \code{QEC} module propagates a single ancilla Pauli fault through the remainder of a serial check using a phase-free symplectic representation. We supply the check supports and gauge operators explicitly. A separate module, \code{QECDistance}, enumerates bounded-weight binary errors and tests for zero syndrome with a logical flip. It requires the correct column count and a supplied logical observable. Its small examples include the Steane code and are independent of the simulations below.
+
+For two weight-six super-stabilizers on a $d=5$ rotated surface-code patch with one disabled data qubit, the worst-case residual weight modulo the local gauge group is 1 in the gauge-aligned order and 2 in the comparison order (\code{super\_\allowbreak{}schedules\_\allowbreak{}max\_\allowbreak{}residual\_\allowbreak{}weight}). For one weight-six Gross $X$ check, the grouped and interleaved orders both give worst-case weight 3 modulo the check. The interleaved order passes a hook-error test on a chosen left-block row but fails the corresponding test on a right-block column (\code{gross\_\allowbreak{}good\_\allowbreak{}schedule\_\allowbreak{}fails\_\allowbreak{}on\_\allowbreak{}r\_\allowbreak{}axis}). Such a test alone cannot establish code distance.
+
+\subsection{A surface code with a disabled qubit}
+We simulated $d$ rounds of $Z$-basis memory in Stim~\cite{gidney2021stim} and decoded with PyMatching~\cite{higgott}. We applied depolarizing noise at rate $p$ after each CNOT and ancilla Hadamard, and bit flips at rate $p$ before and after ancilla measurement/reset and before final data readout. We omitted idle noise. We merged the four plaquettes around a disabled data qubit into two weight-six super-stabilizers, each measured directly by a single ancilla. This idealized coupling increased the cycle from four to 16 CNOT layers. Planar hardware would instead measure local gauge operators~\cite{auger2017fault,strikis2023quantum}.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Surface-code logical failures at $p=10^{-3}$ with one disabled data qubit. Arm~A uses gauge-aligned order. Arm~B changes gate order for the indicated checks. Ratios are B/A with conditional 95\% Poisson rate-ratio intervals.}
+\label{tab:surface}
+\begin{tabular}{@{}lrrc@{}}
+\toprule
+Changed checks & A & B & Ratio [95\% CI] \\
+\midrule
+$d{=}5$, whole patch & 70/200k & 659/200k & 9.4 [7.4, 12.2] \\
+$d{=}7$, whole patch & 13/800k & 376/800k & 29 [17, 55] \\
+$d{=}6$, merged only & 44/800k & 93/800k & 2.1 [1.5, 3.1] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig_surface.pdf}
+  \caption{Rotated surface-code logical error probability (200,000--800,000 shots per point, 95\% Wilson intervals). Panel~(a) varies both bulk and merged-check order at $d=7$. Panel~(b) varies only the two merged checks at $d=6$. Each panel includes an intact patch for reference.}
+  \label{fig:surface}
+\end{figure*}
+
+At $d=6$ we changed only the order within the two merged checks. At $p=0.001$, failures rose from 44 to 93 in 800,000 shots per arm, a ratio of $2.11$. At $p=0.005$ the ratio was $1.21$ (Figure~\ref{fig:surface}). The larger ratios at $d=5$ and $d=7$ also involve a change in bulk plaquette order (Table~\ref{tab:surface}). Both distance and protocol differ from the $d=6$ experiment, so these ratios cannot isolate the bulk contribution. For independent Poisson counts with equal exposure, we transform an exact binomial interval for arm~B's share of failures to odds.
+
+A separate $d=7$ comparison holds the patch size fixed. Stim's shortest graphlike error, an upper bound on circuit distance, had length 7 for the intact patch, 6 for the gauge-aligned repair, 5 after changing the merged checks, and 3 after also changing bulk order.
+
+\subsection{Bivariate bicycle schedules}
+We built parity-check matrices for the $[[144,12,12]]$ Gross and $[[288,12,18]]$ Two-Gross codes from the polynomials of Bravyi et al.~\cite{bravyi2024high} and checked $k=12$ by rank on the intact codes. For selected sets of one to five disabled data qubits we combined affected checks to eliminate support on the disabled sites. We then scheduled CNOTs with CP-SAT under collision and commutation constraints.
+
+The \emph{interleaved} policy assigns opposite layer parities to left- and right-block interactions within each check, with a soft constraint on severely imbalanced merged checks. The \emph{grouped} policy places all left-block interactions first. On each intact code the solver found a seven-layer interleaved schedule and ruled out six layers under the imposed constraints. It found grouped schedules of nine layers for Gross and ten for Two-Gross.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig_qldpc.pdf}
+  \caption{Block failure probability at $p=0.005$ for four rounds of $Z$ memory with BP+OSD decoding (3,000 shots per Gross arm and 2,000 per Two-Gross arm). Bars give 95\% Wilson intervals. Triangles mark zero observed failures at the plot floor, with the upper endpoint shown above.}
+  \label{fig:qldpc}
+\end{figure*}
+
+We simulated four rounds of $Z$ memory at $p=0.005$ without idle noise and decoded with up to 30 min-sum BP iterations and an OSD fallback~\cite{roffe2020decoding,panteleev2021degenerate}. An error on any tracked logical bit counted as a block failure. On intact Gross, the interleaved and grouped schedules produced 5 and 142 block failures, respectively (Figure~\ref{fig:qldpc}). On the four damaged Gross instances, the grouped failure count was 3.6--5.3 times the interleaved count. Two-Gross had 0--2 interleaved and 6--20 grouped failures. On intact codes, BP convergence rates were 64\% vs.\ 19\% for Gross and 36\% vs.\ 3\% for Two-Gross, counting zero syndromes as converged.
+
+This comparison uses a constrained grouped baseline. It does not evaluate the published seven-layer circuit~\cite{bravyi2024high}. Merged checks of weight 10--14 assume direct ancilla connectivity. CP-SAT ran in parallel without a fixed seed. The single-check proofs cover neither the solver's schedules nor the distance of the modified codes.
+
+\section{Scope and Future Work}
+\label{sec:limits}
+Five other modules address related proof obligations. Under an extended phase model, \code{CrossISA} proves identities such as CX--$R_Z$--CX $\equiv R_{ZZ}$. Its native-gate predicates constrain two-qubit gate types. They do not validate the benchmark transpiler. \code{DynamicalDecoupling} proves disjoint-gate commutations and identity insertions ($XX$, $(XZ)^4$) without modeling time. \code{Approx} and \code{EndToEndApprox} compose assumed block error bounds in an abstract metric. Deriving those bounds for a concrete synthesis method such as Gridsynth~\cite{ross2016optimal} is a separate task. \code{Photonic} proves two-mode interferometer unitarity under abstract trigonometric laws. The library constructs no instance of the metric or of the trigonometric laws.
+
+The results suggest three next steps.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \textbf{Placement and lowering.} Verify the initial assignment and final permutation using \code{mapPCircuit} and \code{PCircuitEquivPerm}. Check each packed table against the device specification and verify native decomposition.
+\item \textbf{Angles and workloads.} Construct a real-angle \code{PhaseModel} with approximation bounds. Certify all 72 routing cases and evaluate arithmetic circuits~\cite{nam2018automated} and QASMBench.
+\item \textbf{Hardware and QEC controls.} Repeat the hardware study with \code{v2}, multiple seeds, matched readout sets where possible, and recorded scheduled durations. Derive bicycle-code checks and logical bases in Lean. Compare with the published schedule over $d$ rounds in both memory bases with idle noise.
+\end{enumerate}
+
+\paragraph{Reproducibility.} The repository includes code, pinned package versions, data, and plotting scripts. The offline benchmarks ran on an eight-core Apple~M1 with Linux except for the bicycle study, which ran on a cloud VM. Both \code{ibm\_fez} records include job IDs, OpenQASM~2 exports, layouts, and raw counts. The offline test \code{sim/test\_ibm\_live\_bench.py} replays both symbolic bridge proofs and checks the saved inverses up to global phase, measurement maps, CZ counts, depths, and Wilson intervals.
+
+\newpage
+\section{Conclusion}
+Lean proves why the Eagle CNOT belongs on wires 2 and 3. For quantum error correction, the order of gates matters even when they act on the right qubits. Two schedules measured the same stabilizers, yet their observed logical failure rates differed by a factor of 2.1 at $d=6$ and $p=10^{-3}$. We can bound fault propagation locally in Lean and test the consequences for a logical qubit by simulating the full circuit and decoder.
+
+\FloatBarrier
+\begin{thebibliography}{99}\setlength{\itemsep}{0.5pt}\setlength{\parskip}{0pt}\footnotesize
+\bibitem{moura2021lean4} L.~de~Moura and S.~Ullrich, ``The Lean 4 theorem prover and programming language,'' in \emph{CADE-28}, 2021, pp.~625--635.
+\bibitem{hietala2021voqc} K.~Hietala, R.~Rand, S.-H.~Hung, X.~Wu, and M.~Hicks, ``A verified optimizer for quantum circuits,'' \emph{Proc.\ ACM Program.\ Lang.\ (POPL)}, vol.~5, 2021.
+\bibitem{paykin2017qwire} J.~Paykin, R.~Rand, and S.~Zdancewic, ``QWIRE: A core language for quantum circuits,'' in \emph{POPL}, 2017, pp.~846--858.
+\bibitem{shi2019certiq} Y.~Shi et al., ``CertiQ: A mostly-automated verification of a realistic quantum compiler,'' \emph{arXiv:1908.08963}, 2019.
+\bibitem{tao2022giallar} R.~Tao, Y.~Shi, J.~Yao, X.~Li, A.~Javadi-Abhari, A.~W.~Cross, F.~T.~Chong, and R.~Gu, ``Giallar: Push-button verification for the Qiskit quantum compiler,'' in \emph{PLDI}, 2022.
+\bibitem{burgholzer2021qcec} L.~Burgholzer and R.~Wille, ``Advanced equivalence checking for quantum circuits,'' \emph{IEEE Trans.\ CAD}, vol.~40, no.~9, pp.~1810--1824, 2021.
+\bibitem{pnueli1998translation} A.~Pnueli, M.~Siegel, and E.~Singerman, ``Translation validation,'' in \emph{TACAS}, 1998, pp.~151--166.
+\bibitem{necula2000translation} G.~C.~Necula, ``Translation validation for an optimizing compiler,'' in \emph{PLDI}, 2000, pp.~83--94.
+\bibitem{xu2022quartz} M.~Xu, Z.~Li, O.~Padon, S.~Lin, J.~Pointing, A.~Hirth, H.~Ma, J.~Palsberg, A.~Aiken, U.~A.~Acar, and Z.~Jia, ``Quartz: Superoptimization of quantum circuits,'' in \emph{PLDI}, 2022, pp.~625--640.
+\bibitem{nam2018automated} Y.~Nam, N.~J.~Ross, Y.~Su, A.~M.~Childs, and D.~Maslov, ``Automated optimization of large quantum circuits with continuous parameters,'' \emph{npj Quantum Inf.}, vol.~4, 23, 2018.
+\bibitem{li2019sabre} G.~Li, Y.~Ding, and Y.~Xie, ``Tackling the qubit mapping problem for NISQ-era quantum devices,'' in \emph{ASPLOS}, 2019, pp.~1001--1014.
+\bibitem{sivarajah2020tket} S.~Sivarajah et al., ``t$|$ket$\rangle$: A retargetable compiler for NISQ devices,'' \emph{Quantum Sci.\ Technol.}, vol.~6, 014003, 2020.
+\bibitem{kissinger2020pyzx} A.~Kissinger and J.~van~de~Wetering, ``PyZX: Large scale automated diagrammatic reasoning,'' in \emph{QPL}, 2020, pp.~229--241.
+\bibitem{duncan2020graph} R.~Duncan, A.~Kissinger, S.~Perdrix, and J.~van~de~Wetering, ``Graph-theoretic simplification of quantum circuits with the ZX-calculus,'' \emph{Quantum}, vol.~4, p.~279, 2020.
+\bibitem{kissinger2020tcount} A.~Kissinger and J.~van~de~Wetering, ``Reducing the number of non-Clifford gates in quantum circuits,'' \emph{Phys.\ Rev.\ A}, vol.~102, 022406, 2020.
+\bibitem{ross2016optimal} N.~J.~Ross and P.~Selinger, ``Optimal ancilla-free Clifford+$T$ approximation of $z$-rotations,'' \emph{Quantum Inf.\ Comput.}, vol.~16, pp.~901--953, 2016.
+\bibitem{bravyi2024high} S.~Bravyi, A.~W.~Cross, J.~M.~Gambetta, D.~Maslov, P.~Rall, and T.~J.~Yoder, ``High-threshold and low-overhead fault-tolerant quantum memory,'' \emph{Nature}, vol.~627, pp.~778--782, 2024.
+\bibitem{gidney2021stim} C.~Gidney, ``Stim: a fast stabilizer circuit simulator,'' \emph{Quantum}, vol.~5, p.~497, 2021.
+\bibitem{roffe2020decoding} J.~Roffe, D.~R.~White, S.~Burton, and E.~Campbell, ``Decoding across the quantum low-density parity-check code landscape,'' \emph{Phys.\ Rev.\ Research}, vol.~2, 043423, 2020.
+\bibitem{panteleev2021degenerate} P.~Panteleev and G.~Kalachev, ``Degenerate quantum LDPC codes with good finite length performance,'' \emph{Quantum}, vol.~5, p.~585, 2021.
+\bibitem{tomita2014low} Y.~Tomita and K.~M.~Svore, ``Low-distance surface codes under realistic quantum noise,'' \emph{Phys.\ Rev.\ A}, vol.~90, 062320, 2014.
+\bibitem{auger2017fault} J.~M.~Auger, H.~Anwar, M.~Gimeno-Segovia, T.~M.~Stace, and D.~E.~Browne, ``Fault-tolerance thresholds for the surface code with fabrication errors,'' \emph{Phys.\ Rev.\ A}, vol.~96, 042316, 2017.
+\bibitem{strikis2023quantum} A.~Strikis, S.~C.~Benjamin, and B.~J.~Brown, ``Quantum computing is scalable on a planar array of qubits with fabrication defects,'' \emph{Phys.\ Rev.\ Applied}, vol.~19, 064081, 2023.
+\bibitem{higgott} O.~Higgott and C.~Gidney, \href{https://doi.org/10.22331/q-2025-01-20-1600}{Sparse Blossom: correcting a million errors per core second with minimum-weight matching}, \emph{Quantum}, vol.~9, 1600, 2025.
+\bibitem{ibmfez} IBM Quantum, \href{https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information}{View backend details}, IBM Quantum Documentation, example for \code{ibm\_fez}.
+\bibitem{proctor} T.~Proctor et al., \href{https://doi.org/10.1038/s41567-021-01409-7}{Measuring the capabilities of quantum computers}, \emph{Nature Physics}, vol.~18, pp.~75--79, 2022.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>lean-quantum-jit — 127-qubit heavy-hex dead-coupler routing demo</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: #0e1626;
+    --border: #1e2d4a;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --emerald: #34d399;
+    --rose: #fb7185;
+    --amber: #fbbf24;
+    --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: radial-gradient(circle at top right, #111d38 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(14, 22, 38, 0.85);
+    backdrop-filter: blur(8px);
+  }
+  .title h1 { margin: 0; font-size: 20px; letter-spacing: 0.3px; }
+  .title span { color: var(--cyan); }
+  .subtitle { color: var(--muted); font-size: 13px; margin-top: 3px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 13px;
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    background: rgba(52, 211, 153, 0.12);
+    color: var(--emerald);
+  }
+  .badge.err {
+    border-color: rgba(251, 113, 133, 0.5);
+    background: rgba(251, 113, 133, 0.14);
+    color: var(--rose);
+  }
+  .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 10px currentColor;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 18px;
+    padding: 18px 24px 28px;
+    max-width: 1580px;
+    margin: 0 auto;
+  }
+  @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  button {
+    background: #17243d;
+    color: var(--text);
+    border: 1px solid #2a3e63;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-1px); }
+  button.primary { background: rgba(34, 211, 238, 0.14); border-color: var(--cyan); color: var(--cyan); }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted);
+    margin-top: 8px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .swatch { width: 16px; height: 4px; border-radius: 2px; }
+  svg#chip {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #080d18;
+    border-radius: 10px;
+    border: 1px solid #162238;
+  }
+  .edge-hit { cursor: pointer; stroke: transparent; stroke-width: 14; }
+  .edge-line { transition: stroke 0.15s, stroke-width 0.15s; pointer-events: none; }
+  .edge-dead { stroke: var(--rose) !important; stroke-width: 4.5 !important; stroke-dasharray: 6 4; }
+  .edge-detour { stroke: var(--cyan) !important; stroke-width: 4.5 !important; filter: drop-shadow(0 0 5px #22d3ee); }
+  .edge-cz { stroke: var(--violet) !important; stroke-width: 4 !important; filter: drop-shadow(0 0 4px #a78bfa); }
+  .q-node { fill: #16243d; stroke: #475569; stroke-width: 1.5; }
+  .q-text { fill: #cbd5e1; font-size: 8.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .metric-box {
+    background: #0a101d;
+    border: 1px solid #1a2944;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .metric-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+  .metric-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+  .metric-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .c-rose { color: var(--rose); }
+  .c-amber { color: var(--amber); }
+  .c-emerald { color: var(--emerald); }
+  .c-cyan { color: var(--cyan); }
+  .pass-list {
+    max-height: 155px;
+    overflow-y: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    background: #090f1b;
+    border: 1px solid #1a2944;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 14px;
+  }
+  .pass-row { padding: 3px 0; border-bottom: 1px dashed #162238; }
+  .pass-row:last-child { border-bottom: none; }
+  pre#cert {
+    margin: 0;
+    max-height: 310px;
+    overflow: auto;
+    background: #060a12;
+    border: 1px solid #1a2944;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #bae6fd;
+  }
+  .hilbert-bar {
+    font-size: 12px;
+    color: var(--muted);
+    background: rgba(34, 211, 238, 0.06);
+    border: 1px solid rgba(34, 211, 238, 0.22);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+  .hilbert-bar strong { color: var(--cyan); }
+</style>
+</head>
+<body>
+<header>
+  <div class="title">
+    <h1><span>lean-quantum-jit</span> :: 127-Qubit Heavy-Hex Dead-Coupler Routing Demo</h1>
+    <div class="subtitle">Click a coupler to mark it dead and see the bridge detour and the Lean 4 certificate text it generates. Illustration only: error rates are synthetic and this page does not run Lean.</div>
+  </div>
+  <div id="statusBadge" class="badge"><span class="dot"></span><span id="statusText">Ready</span></div>
+</header>
+
+<div class="layout">
+  <div class="card">
+    <h2>
+      <span>IBM Eagle 127-Qubit Heavy-Hex Coupling Map (144 Couplers)</span>
+      <span id="liveCount" style="color: var(--cyan); font-weight: 700;">143 / 144 Live</span>
+    </h2>
+    <div class="controls">
+      <button class="primary" onclick="applyPreset([[19,20]])">Default Outage (19–20)</button>
+      <button onclick="applyPreset([[60,61]])">Central Outage (60–61)</button>
+      <button onclick="applyPreset([[19,20],[60,61],[98,99]])">3-Coupler TLS Storm</button>
+      <button onclick="applyPreset([[19,20],[42,43],[60,61],[80,81],[98,99]])">5-Coupler Stress</button>
+      <button onclick="applyPreset([])">Restore All Live</button>
+    </div>
+    <svg id="chip" viewBox="0 0 880 620"></svg>
+    <div class="legend">
+      <div class="legend-item"><span class="swatch" style="background:#334155"></span>Live Coupler (click to kill)</div>
+      <div class="legend-item"><span class="swatch" style="background:#fb7185"></span>Dead Coupler</div>
+      <div class="legend-item"><span class="swatch" style="background:#22d3ee"></span>Linear-Bridge Detour (4k−4 CNOTs)</div>
+      <div class="legend-item"><span class="swatch" style="background:#a78bfa"></span>Native H–CX–H → CZ Fusion</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>
+      <span>Re-Synthesis &amp; Lean 4 Certificate</span>
+      <span id="synthTime" style="color: var(--emerald);">— ms</span>
+    </h2>
+
+    <div class="hilbert-bar">
+      The certificate below states equivalence on all 2<sup>127</sup> basis states and is proved by composing rewrite lemmas, not by simulation.
+      To check it, save it and run it through <code>lean</code> against the library in <code>lean/</code>; this page only generates the text.
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <div class="metric-label">Drifted Original</div>
+        <div id="mOrigFid" class="metric-val c-rose">—</div>
+        <div id="mOrigSub" class="metric-sub">—</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Naive SWAP (6k−5)</div>
+        <div id="mNaiveFid" class="metric-val c-amber">—</div>
+        <div id="mNaiveSub" class="metric-sub">—</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Bridge + CZ (estimate)</div>
+        <div id="mResFid" class="metric-val c-emerald">—</div>
+        <div id="mResSub" class="metric-sub">—</div>
+      </div>
+    </div>
+
+    <h2><span>Rewrite Passes Applied</span><span id="gainTag" class="c-cyan"></span></h2>
+    <div id="passList" class="pass-list"></div>
+
+    <h2>
+      <span>Emitted Lean 4 Certificate (not checked here)</span>
+      <button onclick="copyCert()">Copy .lean</button>
+    </h2>
+    <pre id="cert">Loading...</pre>
+  </div>
+</div>
+
+<script>
+let topology = null;
+let deadSet = new Set(["19-20"]);
+let lastCert = "";
+
+const edgeKey = (u, v) => (u < v ? `${u}-${v}` : `${v}-${u}`);
+const parseKey = (k) => k.split("-").map(Number);
+
+async function init() {
+  const res = await fetch("/api/topology");
+  topology = await res.json();
+  renderChip();
+  await recompute();
+}
+
+function renderChip() {
+  const svg = document.getElementById("chip");
+  svg.innerHTML = "";
+  const padX = 48, padY = 44, sx = 56, sy = 44;
+
+  const qPos = {};
+  for (const q of topology.qubits) {
+    qPos[q.id] = { cx: padX + q.x * sx, cy: padY + q.y * sy };
+  }
+
+  // Edges group
+  const gEdges = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  for (const e of topology.edges) {
+    const k = edgeKey(e.u, e.v);
+    const p1 = qPos[e.u], p2 = qPos[e.v];
+
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", p1.cx); line.setAttribute("y1", p1.cy);
+    line.setAttribute("x2", p2.cx); line.setAttribute("y2", p2.cy);
+    line.setAttribute("stroke", "#334155");
+    line.setAttribute("stroke-width", "2.6");
+    line.setAttribute("class", "edge-line");
+    line.setAttribute("id", `edge-${k}`);
+    gEdges.appendChild(line);
+
+    const hit = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    hit.setAttribute("x1", p1.cx); hit.setAttribute("y1", p1.cy);
+    hit.setAttribute("x2", p2.cx); hit.setAttribute("y2", p2.cy);
+    hit.setAttribute("class", "edge-hit");
+    hit.innerHTML = `<title>Coupler (${e.u}, ${e.v}) — err ${(e.err * 100).toFixed(2)}% (click to toggle outage)</title>`;
+    hit.addEventListener("click", () => toggleEdge(k));
+    gEdges.appendChild(hit);
+  }
+  svg.appendChild(gEdges);
+
+  // Qubits group
+  const gNodes = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  for (const q of topology.qubits) {
+    const { cx, cy } = qPos[q.id];
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", cx); c.setAttribute("cy", cy); c.setAttribute("r", "12");
+    c.setAttribute("class", "q-node");
+    gNodes.appendChild(c);
+
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("x", cx); t.setAttribute("y", cy);
+    t.setAttribute("class", "q-text");
+    t.textContent = q.id;
+    gNodes.appendChild(t);
+  }
+  svg.appendChild(gNodes);
+}
+
+function toggleEdge(k) {
+  if (deadSet.has(k)) deadSet.delete(k);
+  else deadSet.add(k);
+  recompute();
+}
+
+function applyPreset(pairs) {
+  deadSet = new Set(pairs.map(([u, v]) => edgeKey(u, v)));
+  recompute();
+}
+
+async function recompute() {
+  const deadList = Array.from(deadSet).map(parseKey);
+  const res = await fetch("/api/resynth", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ dead_couplers: deadList }),
+  });
+  const data = await res.json();
+
+  // Reset edge styles
+  for (const e of topology.edges) {
+    const k = edgeKey(e.u, e.v);
+    const el = document.getElementById(`edge-${k}`);
+    el.classList.remove("edge-dead", "edge-detour", "edge-cz");
+    if (deadSet.has(k)) el.classList.add("edge-dead");
+  }
+
+  const badge = document.getElementById("statusBadge");
+  const stxt = document.getElementById("statusText");
+
+  if (!data.ok) {
+    badge.classList.add("err");
+    stxt.textContent = "Disconnected Graph — No Live Path";
+    document.getElementById("cert").textContent = data.error;
+    return;
+  }
+
+  badge.classList.remove("err");
+  stxt.textContent = `Lean 4 Certificate Emitted (${data.live_couplers}/${data.total_couplers} Live)`;
+  document.getElementById("liveCount").textContent = `${data.live_couplers} / ${data.total_couplers} Live`;
+  document.getElementById("synthTime").textContent = `Synth: ${data.synth_ms} ms`;
+
+  for (const [u, v] of data.detour_edges) {
+    const el = document.getElementById(`edge-${edgeKey(u, v)}`);
+    if (el) el.classList.add("edge-detour");
+  }
+  for (const [u, v] of data.cz_edges) {
+    const el = document.getElementById(`edge-${edgeKey(u, v)}`);
+    if (el) el.classList.add("edge-cz");
+  }
+
+  const m = data.metrics;
+  document.getElementById("mOrigFid").textContent = `${(m.orig.fidelity * 100).toFixed(1)}%`;
+  document.getElementById("mOrigSub").textContent = `${m.orig.two_q} 2Q • ${m.orig.dead_touches} dead hits`;
+  document.getElementById("mNaiveFid").textContent = `${(m.naive.fidelity * 100).toFixed(1)}%`;
+  document.getElementById("mNaiveSub").textContent = `${m.naive.two_q} 2Q • ${m.naive.single_q} 1Q`;
+  document.getElementById("mResFid").textContent = `${(m.resynth.fidelity * 100).toFixed(1)}%`;
+  document.getElementById("mResSub").textContent = `${m.resynth.two_q} 2Q • ${m.resynth.single_q} 1Q`;
+
+  const saved = m.naive.two_q - m.resynth.two_q;
+  const pct = m.naive.two_q > 0 ? ((100 * saved) / m.naive.two_q).toFixed(1) : "0.0";
+  const ratio = m.naive.fidelity > 0 ? (m.resynth.fidelity / m.naive.fidelity).toFixed(2) : "1.00";
+  document.getElementById("gainTag").textContent = `-${saved} CNOTs (-${pct}%) • ${ratio}× fidelity`;
+
+  const pl = document.getElementById("passList");
+  pl.innerHTML = data.passes.map(p => {
+    if (p.kind === "H_CX_H_TO_CZ") {
+      return `<div class="pass-row"><span class="c-cyan">[#${p.chunk}]</span> H–CX–H → CZ(${p.meta.c}, ${p.meta.t}) (−2 H)</div>`;
+    }
+    return `<div class="pass-row"><span class="c-emerald">[#${p.chunk}]</span> ${p.kind}: ${p.meta.hops}-hop q${p.meta.a}→q${p.meta.c} (${p.naive_2q} SWAP → <strong>${p.resynth_2q} Verified</strong>)</div>`;
+  }).join("");
+
+  lastCert = data.lean_certificate;
+  document.getElementById("cert").textContent = lastCert;
+}
+
+function copyCert() {
+  navigator.clipboard.writeText(lastCert);
+}
+
+init();
+</script>
+</body>
+</html>
